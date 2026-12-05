@@ -70,9 +70,9 @@ class CrashService(CasinoService):
         return max(1.0, 1.0 + max(0.0, elapsed_sec) * GROWTH_PER_SECOND)
 
     async def start(self, user_id: int, raw_bet: str | int) -> CrashState:
-        if any(game.user_id == user_id for game in self._games.values()):
-            raise GameStateError("✦ Танд нээлттэй crash тоглоом байна.")
         async with user_lock(user_id), self.db.transaction():
+            if any(game.user_id == user_id for game in self._games.values()):
+                raise GameStateError("✦ Танд нээлттэй crash тоглоом байна.")
             bet = await self._prepare(user_id, raw_bet)
             await self._lock(user_id, bet)
             game = _Game(
@@ -108,16 +108,15 @@ class CrashService(CasinoService):
         *,
         elapsed_sec: float | None = None,
     ) -> CrashState:
-        game = self._require_game(user_id, game_id)
-        elapsed = (
-            time.monotonic() - game.started_at
-            if elapsed_sec is None
-            else float(elapsed_sec)
-        )
-        multiplier = self.multiplier_at(game, elapsed)
-        busted = multiplier >= game.crash_point
-
         async with user_lock(user_id), self.db.transaction():
+            game = self._require_game(user_id, game_id)
+            elapsed = (
+                time.monotonic() - game.started_at
+                if elapsed_sec is None
+                else float(elapsed_sec)
+            )
+            multiplier = self.multiplier_at(game, elapsed)
+            busted = multiplier >= game.crash_point
             if busted:
                 detail = {
                     "multiplier": round(multiplier, 4),

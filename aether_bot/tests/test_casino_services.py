@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import random
 from typing import Any
 
@@ -12,6 +13,7 @@ from core.exceptions import (
     InvalidBetError,
     ValidationError,
 )
+from core.locks import user_lock
 from repositories.log_repo import LogRepository
 from repositories.skill_repo import SkillRepository
 from repositories.user_repo import UserRepository
@@ -373,3 +375,23 @@ async def test_lottery_resumes_outstanding_tickets_after_restart(db: Database) -
     assert await LotteryService(db).current_round() == bought.round_id + 1
     with pytest.raises(ValidationError):
         await first.buy(1, 1, round_id=bought.round_id)
+
+@pytest.mark.parametrize("game", ["blackjack", "minefield", "crash"])
+async def test_concurrent_settlement_pays_once(db, game):
+    if game == "blackjack":
+        service = RiggedBlackjack(db, deck=["8♣", "9♦", "9♥", "10♠"])
+        settle = service.stand
+    elif game == "minefield":
+        service = MinefieldService(db)
+        settle = service.cashout
+    else:
+        service = CrashService(db, rng=StubRng(random_value=0.5))
+        settle = service.cashout
+
+    state = await service.start(1, 100)
+    async with user_lock(1):
+        requests = [asyncio.create_task(settle(1, state.game_id)) for _ in range(2)]
+        await asyncio.sleep(0)
+    results = await asyncio.gather(*requests, return_exceptions=True)
+    assert sum(isinstance(result, GameStateError) for result in results) == 1
+    assert sum(not isinstance(result, BaseException) for result in results) == 1

@@ -88,10 +88,10 @@ class MinefieldService(CasinoService):
     ) -> MinefieldState:
         if not 1 <= int(mines) <= 12:
             raise ValidationError("✦ Бөмбөгийн тоо **1–12** хооронд байх ёстой.")
-        if any(game.user_id == user_id for game in self._games.values()):
-            raise GameStateError("✦ Танд нээлттэй minefield тоглоом байна.")
 
         async with user_lock(user_id), self.db.transaction():
+            if any(game.user_id == user_id for game in self._games.values()):
+                raise GameStateError("✦ Танд нээлттэй minefield тоглоом байна.")
             bet = await self._prepare(user_id, raw_bet)
             await self._lock(user_id, bet)
             bombs = set(self.rng.sample(range(TILES), int(mines)))
@@ -105,14 +105,14 @@ class MinefieldService(CasinoService):
         return self._state(game)
 
     async def reveal(self, user_id: int, game_id: str, tile: int) -> MinefieldState:
-        game = self._require_game(user_id, game_id)
         tile = int(tile)
         if not 0 <= tile < TILES:
             raise ValidationError("✦ Tile нь **0–15** хооронд байх ёстой.")
-        if tile in game.revealed:
-            raise ValidationError("✦ Энэ tile аль хэдийн нээгдсэн.")
 
         async with user_lock(user_id), self.db.transaction():
+            game = self._require_game(user_id, game_id)
+            if tile in game.revealed:
+                raise ValidationError("✦ Энэ tile аль хэдийн нээгдсэн.")
             if tile in game.mines:
                 payout = 0
                 detail = {
@@ -154,8 +154,8 @@ class MinefieldService(CasinoService):
         return state
 
     async def cashout(self, user_id: int, game_id: str) -> MinefieldState:
-        game = self._require_game(user_id, game_id)
         async with user_lock(user_id), self.db.transaction():
+            game = self._require_game(user_id, game_id)
             result = await self._cashout_transaction(game)
             self._games.pop(game_id, None)
             state = self._state_from_result(game, result, auto=False)

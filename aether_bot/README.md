@@ -33,16 +33,15 @@ Create a new Supabase project, open **Connect**, select **Session pooler**
 store it as `DATABASE_URL` in `.env`. The password must be URL-encoded when it
 contains reserved characters. Never commit or paste the completed URL.
 
-For development, set `GUILD_ID` to your test server ID so slash commands sync
-instantly. Without it, commands sync globally and can take up to an hour to
-appear.
+Production runs one Discord gateway client on Railway. Use a separate bot token for local testing. A second client using the production token will process the same messages.
+The admin menu is registered globally. Set `GUILD_ID` to clean up legacy guild registrations on that server.
 
 ### Environment variables
 
 | Variable | Default | Notes |
 | :--- | :--- | :--- |
 | `DISCORD_TOKEN` | — | Required to start the bot |
-| `GUILD_ID` | `0` | `0` = global slash-command sync |
+| `GUILD_ID` | `0` | `0` = no legacy guild cleanup |
 | `DATABASE_URL` | — | Required Supabase Session pooler PostgreSQL URL |
 | `RATE_LIMIT_PER_SECOND` | `45` | Clamped to 1–45; Discord's global limit is 50/s |
 | `DEFAULT_PREFIX` | `a!` | 1–5 characters |
@@ -59,7 +58,7 @@ Player commands are prefix-only. Admin commands are slash-only.
 | RPG | `a!profile`, `a!rank`, `a!leaderboard`, `a!skills`, `a!upgrade`, `a!activate`, `a!shop`, `a!buy`, `a!inventory`, `a!use`, `a!equip` |
 | Casino | `a!slots`, `a!blackjack`, `a!roulette`, `a!minefield`, `a!coinflip`, `a!crash`, `a!lottery` |
 | Games | `a!duel`, `a!adventure`, `a!hunt`, `a!fish`, `a!boss` |
-| Admin | `/admin_economy`, `/admin_jail`, `/admin_shop`, `/admin_skill`, `/admin_config` |
+| Admin | `/admin economy`, `/admin jail`, `/admin shop`, `/admin skill`, `/admin config` |
 
 `a!work`, crime, casino, and game commands reject users who are currently jailed.
 

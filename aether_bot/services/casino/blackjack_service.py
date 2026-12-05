@@ -134,11 +134,11 @@ class BlackjackService(CasinoService):
         )
 
     async def start(self, user_id: int, raw_bet: str | int) -> BlackjackState:
-        if any(game.user_id == user_id for game in self._games.values()):
-            raise GameStateError("✦ Танд нээлттэй blackjack тоглоом байна.")
 
         finished: CasinoResult | None = None
         async with user_lock(user_id), self.db.transaction():
+            if any(game.user_id == user_id for game in self._games.values()):
+                raise GameStateError("✦ Танд нээлттэй blackjack тоглоом байна.")
             bet = await self._prepare(user_id, raw_bet)
             await self._lock(user_id, bet)
             game = _Game(
@@ -167,9 +167,9 @@ class BlackjackService(CasinoService):
         return self._state(game)
 
     async def hit(self, user_id: int, game_id: str) -> BlackjackState:
-        game = self._require_game(user_id, game_id)
         finished: CasinoResult | None = None
         async with user_lock(user_id), self.db.transaction():
+            game = self._require_game(user_id, game_id)
             game.player.append(game.draw())
             total = hand_total(game.player)
             if total > 21:
@@ -182,18 +182,18 @@ class BlackjackService(CasinoService):
         return self._state(game)
 
     async def stand(self, user_id: int, game_id: str) -> BlackjackState:
-        game = self._require_game(user_id, game_id)
         async with user_lock(user_id), self.db.transaction():
+            game = self._require_game(user_id, game_id)
             result = await self._stand_locked(game)
         await self._award_xp(user_id, result.xp)
         return self._finished_state(game, result)
 
     async def double(self, user_id: int, game_id: str) -> BlackjackState:
-        game = self._require_game(user_id, game_id)
-        if len(game.player) != 2:
-            raise ValidationError("✦ Double зөвхөн эхний 2 карттай үед боломжтой.")
         finished: CasinoResult | None = None
         async with user_lock(user_id), self.db.transaction():
+            game = self._require_game(user_id, game_id)
+            if len(game.player) != 2:
+                raise ValidationError("✦ Double зөвхөн эхний 2 карттай үед боломжтой.")
             bet = await self._prepare(user_id, game.bet)
             await self._lock(user_id, bet)
             game.bet += bet
