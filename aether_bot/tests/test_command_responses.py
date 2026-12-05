@@ -49,8 +49,10 @@ async def test_registered_command_response(name, db, monkeypatch):
         reply = AsyncMock()
         if name.startswith("admin_"):
             cmd = app.tree.get_command("admin").get_command(name.removeprefix("admin_"))
-            interaction = SimpleNamespace(guild=guild, response=SimpleNamespace(send_message=reply))
+            interaction = SimpleNamespace(guild=guild, response=SimpleNamespace(defer=AsyncMock()),
+                                          followup=SimpleNamespace(send=reply))
             await cmd.callback(cmd.binding, interaction, *CASES[name])
+            interaction.response.defer.assert_awaited_once_with(ephemeral=True, thinking=True)
         else:
             cmd = app.get_command(name)
             ctx = SimpleNamespace(author=ACTOR, guild=guild, interaction=None,
