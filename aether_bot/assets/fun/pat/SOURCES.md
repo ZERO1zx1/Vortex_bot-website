@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- pat-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/1.gif
+- pat-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/2.gif
+- pat-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/3.gif
+- pat-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/4.gif
+- pat-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/5.gif
+- pat-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/6.gif
+- pat-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/7.gif
+- pat-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/8.gif
+- pat-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/9.gif
+- pat-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/10.gif
+- pat-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/11.gif
+- pat-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/12.gif
+- pat-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/13.gif
+- pat-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/14.gif
+- pat-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/15.gif
+- pat-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/16.gif
+- pat-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/17.gif
+- pat-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/18.gif
+- pat-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/19.gif
+- pat-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pat/20.gif

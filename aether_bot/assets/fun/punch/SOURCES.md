@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- punch-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/punch/1.gif
+- punch-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/punch/2.gif
+- punch-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/punch/3.gif
+- punch-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/punch/4.gif
+- punch-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/punch/5.gif
+- punch-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/punch/6.gif
+- punch-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/punch/7.gif
+- punch-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/punch/8.gif
+- punch-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/punch/9.gif
+- punch-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/punch/10.gif
+- punch-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/punch/11.gif
+- punch-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/punch/12.gif
+- punch-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/punch/13.gif
+- punch-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/punch/14.gif
+- punch-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/punch/15.gif
+- punch-16.gif: https://giphy.com/gifs/jZln1k7P9dO3g2Dgu4
+- punch-17.gif: https://giphy.com/gifs/26xBQhICDaSd5xliE
+- punch-18.gif: https://giphy.com/gifs/8emKva4pMAzKpapnrJ
+- punch-19.gif: https://giphy.com/gifs/3ohzdOXZARMFbaqch2
+- punch-20.gif: https://giphy.com/gifs/3UEPMa0TviwAVZYNak

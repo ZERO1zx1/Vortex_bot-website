@@ -13,6 +13,7 @@ CATEGORY_ORDER: tuple[str, ...] = (
     "start",
     "economy",
     "rpg",
+    "anime",
     "casino",
     "games",
     "system",
@@ -22,6 +23,7 @@ CATEGORY_TITLES: dict[str, str] = {
     "start": "🌠 Эхний аялал",
     "economy": "💠 Зоос ба банк",
     "rpg": "🌌 Дүр ба чадвар",
+    "anime": "🎴 Анимэ дүр ба reaction",
     "casino": "🎰 Казино",
     "games": "🎮 Аялал ба тулаан",
     "system": "🔧 Тохиргоо",
@@ -59,6 +61,35 @@ CATEGORY_COMMANDS: dict[str, list[tuple[str, str]]] = {
         ("a!activate <чадвар>", "Чадвараа идэвхжүүлэх"),
         ("a!rank", "Түвшин, XP-г товч харах"),
     ],
+    "anime": [
+        ("a!characters", "Сугалж болох 30 анимэ дүрийн ID"),
+        ("a!roll", "150 зоосоор дүр сугалах; 15 минутын зайтай"),
+        ("a!dailyroll", "Өдөр бүр нэг дүр үнэгүй сугалах"),
+        ("a!collection", "Цуглуулсан дүрүүдээ харах"),
+        ("a!wish <ID>", "Хүслийн дүр нэмэх эсвэл хасах (5 хүртэл)"),
+        ("a!giftchar @хүн <ID>", "Цуглуулсан дүрээсээ бэлэглэх"),
+        ("a!collectiontop", "Дүр цуглуулагчдын жагсаалт"),
+        ("a!kill @хүн", "Анимэ тулааны GIF"),
+        ("a!hug @хүн", "Тэврэх GIF"),
+        ("a!pat @хүн", "Толгой илэх GIF"),
+        ("a!slap @хүн", "Алгадах GIF"),
+        ("a!punch @хүн", "Цохих GIF"),
+        ("a!kiss @хүн", "Үнсэх GIF"),
+        ("a!cuddle @хүн", "Эрхлүүлэх GIF"),
+        ("a!wave @хүн", "Даллах GIF"),
+        ("a!stare @хүн", "Ширтэх GIF"),
+        ("a!bite @хүн", "Хазах GIF"),
+        ("a!wink @хүн", "Нүд ирмэх GIF"),
+        ("a!blush", "Ичингүйрэх GIF"),
+        ("a!cry", "Уйлах GIF"),
+        ("a!dance", "Бүжиглэх GIF"),
+        ("a!smile", "Инээмсэглэх GIF"),
+        ("a!smug", "Маадгар GIF"),
+        ("a!scared", "Айх GIF"),
+        ("a!sleep", "Унтах GIF"),
+        ("a!mad", "Уурлах GIF"),
+        ("a!pout", "Цорвойх GIF"),
+    ],
     "casino": [
         ("a!slots", "Хүрд эргүүлэх"),
         ("a!blackjack", "Хөзөр нэмж 21-д ойртох"),
@@ -73,7 +104,6 @@ CATEGORY_COMMANDS: dict[str, list[tuple[str, str]]] = {
         ("a!boss", "Босстой хамтран тулалдах"),
         ("a!duel", "Неон сэлэмчинтэй бооцоогүй бэлтгэл хийх"),
         ("a!duel @хүн 100", "100 зоосоор халз тулаанд урих"),
-        ("a!kill @хүн", "Анимэ GIF-тэй хөгжилтэй довтолгоо"),
         ("a!hunt", "Ан хийж олз авах"),
         ("a!fish", "Загас барьж зоос олох"),
     ],
@@ -82,7 +112,6 @@ CATEGORY_COMMANDS: dict[str, list[tuple[str, str]]] = {
         ("a!ping", "Ботын хариу өгөх хугацаа"),
         ("a!settings", "Серверийн тохиргоо харах"),
     ],
-
 }
 
 
@@ -96,7 +125,9 @@ def command_example(name: str, prefix: str) -> str:
 
 
 class HelpView(AetherView):
-    def __init__(self, author_id: int, category: str = "start", prefix: str = "a!") -> None:
+    def __init__(
+        self, author_id: int, category: str = "start", prefix: str = "a!"
+    ) -> None:
         super().__init__(author_id, timeout=300.0)
         self.category = category
         self.prefix = prefix
@@ -135,7 +166,9 @@ class HelpView(AetherView):
 
 def help_embed(category: str, prefix: str = "a!") -> discord.Embed:
     title = CATEGORY_TITLES[category]
-    lines = "\n".join(f"`{prefix}{cmd[2:]}` — {desc}" for cmd, desc in CATEGORY_COMMANDS[category])
+    lines = "\n".join(
+        f"`{prefix}{cmd[2:]}` — {desc}" for cmd, desc in CATEGORY_COMMANDS[category]
+    )
     embed = base_embed(
         f"{title}",
         lines or "Команд нээгдээгүй.",

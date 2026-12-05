@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- smug-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/1.gif
+- smug-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/2.gif
+- smug-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/3.gif
+- smug-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/4.gif
+- smug-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/5.gif
+- smug-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/6.gif
+- smug-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/7.gif
+- smug-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/8.gif
+- smug-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/9.gif
+- smug-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/10.gif
+- smug-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/11.gif
+- smug-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/12.gif
+- smug-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/13.gif
+- smug-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/14.gif
+- smug-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/15.gif
+- smug-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/16.gif
+- smug-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/17.gif
+- smug-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/18.gif
+- smug-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/19.gif
+- smug-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smug/20.gif

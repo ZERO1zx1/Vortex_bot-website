@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- stare-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/1.gif
+- stare-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/2.gif
+- stare-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/3.gif
+- stare-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/4.gif
+- stare-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/5.gif
+- stare-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/6.gif
+- stare-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/7.gif
+- stare-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/8.gif
+- stare-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/9.gif
+- stare-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/10.gif
+- stare-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/11.gif
+- stare-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/12.gif
+- stare-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/13.gif
+- stare-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/14.gif
+- stare-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/15.gif
+- stare-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/16.gif
+- stare-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/17.gif
+- stare-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/18.gif
+- stare-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/19.gif
+- stare-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/stare/20.gif

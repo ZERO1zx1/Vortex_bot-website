@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- hug-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/1.gif
+- hug-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/2.gif
+- hug-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/3.gif
+- hug-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/4.gif
+- hug-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/5.gif
+- hug-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/6.gif
+- hug-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/7.gif
+- hug-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/8.gif
+- hug-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/9.gif
+- hug-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/10.gif
+- hug-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/11.gif
+- hug-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/12.gif
+- hug-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/13.gif
+- hug-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/14.gif
+- hug-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/15.gif
+- hug-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/16.gif
+- hug-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/17.gif
+- hug-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/18.gif
+- hug-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/19.gif
+- hug-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/hug/20.gif

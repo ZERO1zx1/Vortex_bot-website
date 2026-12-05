@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- wave-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/1.gif
+- wave-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/2.gif
+- wave-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/3.gif
+- wave-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/4.gif
+- wave-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/5.gif
+- wave-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/6.gif
+- wave-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/7.gif
+- wave-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/8.gif
+- wave-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/9.gif
+- wave-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/10.gif
+- wave-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/11.gif
+- wave-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/12.gif
+- wave-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/13.gif
+- wave-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/14.gif
+- wave-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/15.gif
+- wave-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/16.gif
+- wave-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/17.gif
+- wave-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/18.gif
+- wave-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/19.gif
+- wave-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wave/20.gif

@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- sleep-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/1.gif
+- sleep-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/2.gif
+- sleep-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/3.gif
+- sleep-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/4.gif
+- sleep-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/5.gif
+- sleep-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/6.gif
+- sleep-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/7.gif
+- sleep-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/8.gif
+- sleep-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/9.gif
+- sleep-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/10.gif
+- sleep-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/11.gif
+- sleep-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/12.gif
+- sleep-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/13.gif
+- sleep-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/14.gif
+- sleep-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/15.gif
+- sleep-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/16.gif
+- sleep-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/17.gif
+- sleep-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/18.gif
+- sleep-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/19.gif
+- sleep-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/sleep/20.gif

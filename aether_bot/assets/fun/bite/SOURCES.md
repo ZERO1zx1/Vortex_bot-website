@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- bite-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/1.gif
+- bite-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/2.gif
+- bite-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/3.gif
+- bite-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/4.gif
+- bite-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/5.gif
+- bite-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/6.gif
+- bite-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/7.gif
+- bite-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/8.gif
+- bite-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/9.gif
+- bite-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/10.gif
+- bite-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/11.gif
+- bite-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/12.gif
+- bite-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/13.gif
+- bite-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/14.gif
+- bite-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/15.gif
+- bite-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/16.gif
+- bite-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/17.gif
+- bite-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/18.gif
+- bite-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/19.gif
+- bite-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/bite/20.gif

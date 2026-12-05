@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- pout-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/1.gif
+- pout-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/2.gif
+- pout-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/3.gif
+- pout-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/4.gif
+- pout-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/5.gif
+- pout-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/6.gif
+- pout-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/7.gif
+- pout-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/8.gif
+- pout-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/9.gif
+- pout-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/10.gif
+- pout-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/11.gif
+- pout-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/12.gif
+- pout-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/13.gif
+- pout-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/14.gif
+- pout-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/15.gif
+- pout-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/16.gif
+- pout-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/17.gif
+- pout-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/18.gif
+- pout-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/19.gif
+- pout-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/pout/20.gif

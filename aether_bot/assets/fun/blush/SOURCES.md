@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- blush-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/1.gif
+- blush-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/2.gif
+- blush-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/3.gif
+- blush-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/4.gif
+- blush-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/5.gif
+- blush-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/6.gif
+- blush-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/7.gif
+- blush-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/8.gif
+- blush-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/9.gif
+- blush-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/10.gif
+- blush-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/11.gif
+- blush-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/12.gif
+- blush-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/13.gif
+- blush-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/14.gif
+- blush-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/15.gif
+- blush-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/16.gif
+- blush-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/17.gif
+- blush-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/18.gif
+- blush-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/19.gif
+- blush-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/blush/20.gif

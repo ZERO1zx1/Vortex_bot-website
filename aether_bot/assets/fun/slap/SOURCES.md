@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- slap-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/1.gif
+- slap-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/2.gif
+- slap-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/3.gif
+- slap-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/4.gif
+- slap-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/5.gif
+- slap-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/6.gif
+- slap-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/7.gif
+- slap-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/8.gif
+- slap-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/9.gif
+- slap-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/10.gif
+- slap-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/11.gif
+- slap-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/12.gif
+- slap-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/13.gif
+- slap-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/14.gif
+- slap-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/15.gif
+- slap-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/16.gif
+- slap-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/17.gif
+- slap-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/18.gif
+- slap-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/19.gif
+- slap-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/slap/20.gif

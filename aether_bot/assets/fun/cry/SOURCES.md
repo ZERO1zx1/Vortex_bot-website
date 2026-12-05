@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- cry-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/1.gif
+- cry-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/2.gif
+- cry-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/3.gif
+- cry-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/4.gif
+- cry-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/5.gif
+- cry-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/6.gif
+- cry-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/7.gif
+- cry-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/8.gif
+- cry-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/9.gif
+- cry-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/10.gif
+- cry-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/11.gif
+- cry-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/12.gif
+- cry-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/13.gif
+- cry-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/14.gif
+- cry-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/15.gif
+- cry-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/16.gif
+- cry-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/17.gif
+- cry-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/18.gif
+- cry-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/19.gif
+- cry-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cry/20.gif

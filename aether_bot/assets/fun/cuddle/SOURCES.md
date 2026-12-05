@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- cuddle-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/1.gif
+- cuddle-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/2.gif
+- cuddle-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/3.gif
+- cuddle-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/4.gif
+- cuddle-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/5.gif
+- cuddle-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/6.gif
+- cuddle-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/7.gif
+- cuddle-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/8.gif
+- cuddle-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/9.gif
+- cuddle-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/10.gif
+- cuddle-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/11.gif
+- cuddle-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/12.gif
+- cuddle-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/13.gif
+- cuddle-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/14.gif
+- cuddle-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/15.gif
+- cuddle-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/16.gif
+- cuddle-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/17.gif
+- cuddle-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/18.gif
+- cuddle-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/19.gif
+- cuddle-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/cuddle/21.gif

@@ -10,6 +10,7 @@ from typing import Any, Protocol
 
 from core.database import Database
 from core.event_bus import EventBus
+from repositories.character_repo import CharacterRepository
 from repositories.cooldown_repo import CooldownRepository
 from repositories.guild_repo import GuildRepository
 from repositories.log_repo import LogRepository
@@ -31,6 +32,7 @@ from services.games.adventure_service import AdventureService
 from services.games.boss_service import BossService
 from services.games.duel_service import DuelService
 from services.games.hunt_fish_service import HuntFishService
+from services.rpg.character_service import CharacterService
 from services.rpg.inventory_service import InventoryService
 from services.rpg.level_service import LevelService
 from services.rpg.shop_service import ShopService
@@ -50,6 +52,10 @@ class AetherBotProtocol(Protocol):
     def logs(self) -> LogRepository: ...
     @property
     def cooldowns(self) -> CooldownRepository: ...
+    @property
+    def character_repo(self) -> CharacterRepository: ...
+    @property
+    def characters(self) -> CharacterService: ...
     @property
     def shop_repo(self) -> ShopRepository: ...
     @property

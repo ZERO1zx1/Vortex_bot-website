@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- mad-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/1.gif
+- mad-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/2.gif
+- mad-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/3.gif
+- mad-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/4.gif
+- mad-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/5.gif
+- mad-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/6.gif
+- mad-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/7.gif
+- mad-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/8.gif
+- mad-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/9.gif
+- mad-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/10.gif
+- mad-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/11.gif
+- mad-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/12.gif
+- mad-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/13.gif
+- mad-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/14.gif
+- mad-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/15.gif
+- mad-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/16.gif
+- mad-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/17.gif
+- mad-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/18.gif
+- mad-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/19.gif
+- mad-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/mad/20.gif

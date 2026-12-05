@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- wink-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/1.gif
+- wink-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/2.gif
+- wink-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/3.gif
+- wink-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/4.gif
+- wink-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/5.gif
+- wink-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/6.gif
+- wink-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/7.gif
+- wink-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/8.gif
+- wink-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/9.gif
+- wink-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/10.gif
+- wink-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/11.gif
+- wink-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/12.gif
+- wink-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/13.gif
+- wink-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/14.gif
+- wink-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/15.gif
+- wink-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/16.gif
+- wink-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/17.gif
+- wink-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/18.gif
+- wink-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/19.gif
+- wink-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/wink/20.gif

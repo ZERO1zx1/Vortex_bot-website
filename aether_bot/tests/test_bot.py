@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from discord import app_commands
 from discord.ext import commands
 
 import bot as bot_module
@@ -18,6 +19,7 @@ EXPECTED_COGS = {
     "Crime",
     "Profile",
     "Skills",
+    "Characters",
     "Shop",
     "Inventory",
     "Slots",
@@ -67,6 +69,19 @@ async def test_bot_loads_all_cogs(tmp_path: Path, monkeypatch) -> None:
         assert set(app.cogs) == EXPECTED_COGS
         names = {command.name for command in app.commands}
         assert {
+            "kill",
+            "hug",
+            "pat",
+            "slap",
+            "punch",
+            "kiss",
+            "roll",
+            "dailyroll",
+            "collection",
+            "wish",
+            "giftchar",
+        } <= names
+        assert {
             "help",
             "ping",
             "balance",
@@ -79,9 +94,17 @@ async def test_bot_loads_all_cogs(tmp_path: Path, monkeypatch) -> None:
         } <= names
         for command in app.commands:
             assert not isinstance(command, commands.HybridCommand)
-        group, = app.tree.get_commands()
+        (group,) = app.tree.get_commands()
+        assert isinstance(group, app_commands.Group)
         assert group.name == "admin"
-        assert {command.name for command in group.commands} == {"economy", "jail", "shop", "skill", "config"}
+        assert {command.name for command in group.commands} == {
+            "economy",
+            "jail",
+            "shop",
+            "skill",
+            "config",
+        }
+        assert group.default_permissions is not None
         assert group.default_permissions.administrator
     finally:
         await app.db.close()

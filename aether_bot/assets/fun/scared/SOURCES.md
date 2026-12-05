@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- scared-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/1.gif
+- scared-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/2.gif
+- scared-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/3.gif
+- scared-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/4.gif
+- scared-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/5.gif
+- scared-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/6.gif
+- scared-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/7.gif
+- scared-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/8.gif
+- scared-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/9.gif
+- scared-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/10.gif
+- scared-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/11.gif
+- scared-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/12.gif
+- scared-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/13.gif
+- scared-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/14.gif
+- scared-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/15.gif
+- scared-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/16.gif
+- scared-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/17.gif
+- scared-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/18.gif
+- scared-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/19.gif
+- scared-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/scared/20.gif

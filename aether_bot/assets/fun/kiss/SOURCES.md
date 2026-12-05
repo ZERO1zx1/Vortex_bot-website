@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- kiss-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/1.gif
+- kiss-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/2.gif
+- kiss-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/3.gif
+- kiss-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/4.gif
+- kiss-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/5.gif
+- kiss-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/6.gif
+- kiss-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/7.gif
+- kiss-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/8.gif
+- kiss-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/9.gif
+- kiss-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/10.gif
+- kiss-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/11.gif
+- kiss-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/12.gif
+- kiss-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/13.gif
+- kiss-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/14.gif
+- kiss-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/15.gif
+- kiss-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/16.gif
+- kiss-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/17.gif
+- kiss-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/18.gif
+- kiss-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/19.gif
+- kiss-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/kiss/20.gif

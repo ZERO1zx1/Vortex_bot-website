@@ -1,0 +1,21 @@
+Anime reaction GIFs from https://github.com/ZekaiDev/anime-reaction-gif
+- smile-01.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/1.gif
+- smile-02.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/2.gif
+- smile-03.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/3.gif
+- smile-04.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/4.gif
+- smile-05.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/5.gif
+- smile-06.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/6.gif
+- smile-07.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/7.gif
+- smile-08.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/8.gif
+- smile-09.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/9.gif
+- smile-10.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/10.gif
+- smile-11.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/11.gif
+- smile-12.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/12.gif
+- smile-13.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/13.gif
+- smile-14.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/14.gif
+- smile-15.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/15.gif
+- smile-16.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/16.gif
+- smile-17.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/17.gif
+- smile-18.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/18.gif
+- smile-19.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/19.gif
+- smile-20.gif: https://github.com/ZekaiDev/anime-reaction-gif/blob/main/smile/20.gif

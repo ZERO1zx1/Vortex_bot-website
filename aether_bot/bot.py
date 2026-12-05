@@ -20,6 +20,7 @@ import config
 from core.database import Database
 from core.event_bus import EventBus
 from core.rate_limiter import install_http_guard
+from repositories.character_repo import CharacterRepository
 from repositories.cooldown_repo import CooldownRepository
 from repositories.guild_repo import GuildRepository
 from repositories.log_repo import LogRepository
@@ -41,6 +42,7 @@ from services.games.adventure_service import AdventureService
 from services.games.boss_service import BossService
 from services.games.duel_service import DuelService
 from services.games.hunt_fish_service import HuntFishService
+from services.rpg.character_service import CharacterService
 from services.rpg.inventory_service import InventoryService
 from services.rpg.level_service import LevelService
 from services.rpg.shop_service import ShopService
@@ -60,6 +62,7 @@ COGS = (
     "cogs.rpg.skills",
     "cogs.rpg.shop",
     "cogs.rpg.inventory",
+    "cogs.rpg.characters",
     "cogs.casino.slots",
     "cogs.casino.blackjack",
     "cogs.casino.roulette",
@@ -106,8 +109,16 @@ class AetherBot(commands.Bot):
         self.guild_repo = GuildRepository(self.db)
         self.logs = LogRepository(self.db)
         self.cooldowns = CooldownRepository(self.db)
+        self.character_repo = CharacterRepository(self.db)
         self.shop_repo = ShopRepository(self.db)
         self.skill_repo = SkillRepository(self.db)
+        self.characters = CharacterService(
+            self.db,
+            users=self.user_repo,
+            characters=self.character_repo,
+            cooldowns=self.cooldowns,
+            logs=self.logs,
+        )
 
         self.wallet = WalletService(
             self.db, users=self.user_repo, guilds=self.guild_repo, logs=self.logs
@@ -269,7 +280,13 @@ class AetherBot(commands.Bot):
             log.info("%s глобал команд sync хийлээ", len(synced))
             if config.GUILD_ID:
                 guild = discord.Object(id=config.GUILD_ID)
-                legacy_names = {"admin_economy", "admin_jail", "admin_shop", "admin_skill", "admin_config"}
+                legacy_names = {
+                    "admin_economy",
+                    "admin_jail",
+                    "admin_shop",
+                    "admin_skill",
+                    "admin_config",
+                }
                 for command in await self.tree.fetch_commands(guild=guild):
                     if command.name in legacy_names:
                         await command.delete()

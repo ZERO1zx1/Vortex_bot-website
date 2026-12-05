@@ -56,11 +56,21 @@ Player commands are prefix-only. Admin commands are slash-only.
 | System | `a!help`, `a!ping`, `a!settings` |
 | Economy | `a!balance`, `a!deposit`, `a!withdraw`, `a!transfer`, `a!daily`, `a!work`, `a!crime`, `a!rob`, `a!jail`, `a!bail` |
 | RPG | `a!profile`, `a!rank`, `a!leaderboard`, `a!skills`, `a!upgrade`, `a!activate`, `a!shop`, `a!buy`, `a!inventory`, `a!use`, `a!equip` |
+| Anime collection | `a!characters`, `a!roll`, `a!dailyroll`, `a!collection`, `a!wish`, `a!giftchar`, `a!collectiontop` |
+| Anime reactions | `a!kill`, `a!hug`, `a!pat`, `a!slap`, `a!punch`, `a!kiss`, `a!cuddle`, `a!blush`, `a!cry`, `a!dance`, `a!smile`, `a!smug`, `a!wave`, `a!scared`, `a!sleep`, `a!stare`, `a!bite`, `a!mad`, `a!pout`, `a!wink` |
 | Casino | `a!slots`, `a!blackjack`, `a!roulette`, `a!minefield`, `a!coinflip`, `a!crash`, `a!lottery` |
 | Games | `a!duel`, `a!adventure`, `a!hunt`, `a!fish`, `a!boss` |
 | Admin | `/admin economy`, `/admin jail`, `/admin shop`, `/admin skill`, `/admin config` |
 
 `a!work`, crime, casino, and game commands reject users who are currently jailed.
+
+Anime collection has 30 named characters across 12 series. `a!roll` costs 150 coins
+with a 15-minute cooldown. `a!dailyroll` is free once per 24 hours. Duplicate
+rolls return 40 coins, and `a!wish <id>` gives up to five chosen characters a
+threefold weight boost. `a!giftchar @member <id>` transfers one owned copy.
+Every reaction action has 20 distinct local GIFs. The bot cycles through all
+20 before repeating one in that action. Fan-made character references and GIFs
+are not affiliated with the anime rights holders.
 
 Valid skill IDs are defined in `core/skill_catalog.py`:
 `golden_touch`, `lucky_star`, `merchants_eye`, `shadow_step`,
