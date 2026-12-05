@@ -6,10 +6,9 @@ from typing import Any
 
 import discord
 
-from core.exceptions import ValidationError
 from services.casino.roulette_service import RouletteService
-from ui.common.base import AetherView, refresh_panel, respond_error
-from ui.common.modals import BetModal
+from ui.common.base import AetherView, refresh_panel
+from ui.common.modals import BetModal, RouletteNumberModal
 from ui.embeds import base_embed, roulette_embed
 
 
@@ -68,15 +67,7 @@ class RouletteView(AetherView):
             view=self,
         )
 
-    async def _play_number(self, interaction: discord.Interaction, value: str) -> None:
-        try:
-            number = int(value.strip())
-        except ValueError:
-            await respond_error(
-                interaction,
-                ValidationError("✦ Тооны тэмдэг бүрийг үнэлж болохгүй."),
-            )
-            return
+    async def _play_number(self, interaction: discord.Interaction, value: str, number: int) -> None:
         result = await self.service.play(
             interaction.user.id, value, "number", number=number
         )
@@ -151,9 +142,4 @@ class RouletteView(AetherView):
     async def number_button(
         self, interaction: discord.Interaction, button: discord.ui.Button[Any]
     ) -> None:
-        async def submit(it: discord.Interaction, value: str) -> None:
-            await self._play_number(it, value)
-
-        await interaction.response.send_modal(
-            BetModal(game="Roulette", callback=submit)
-        )
+        await interaction.response.send_modal(RouletteNumberModal(self._play_number))

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import random
+from datetime import timedelta
+from unittest.mock import AsyncMock
 
 import pytest
 
@@ -34,10 +36,12 @@ def _wire(db: Database) -> tuple[EventBus, LevelService, IncomeService]:
     return bus, level, income
 
 
-async def test_daily_reward_streak_and_cooldown(db: Database) -> None:
+async def test_daily_reward_streak_and_cooldown(db: Database, monkeypatch) -> None:
     _, _, income = _wire(db)
+    lock = AsyncMock(wraps=db.advisory_xact_lock)
+    monkeypatch.setattr(db, "advisory_xact_lock", lock)
     result = await income.daily(1)
-    assert db.advisory_locks == [1]  # type: ignore[attr-defined]
+    lock.assert_awaited_once_with(1)
     assert result.streak == 1
     assert result.reward >= 250
     assert result.xp == 40
@@ -52,10 +56,7 @@ async def test_daily_reward_streak_and_cooldown(db: Database) -> None:
 async def test_daily_streak_increases_after_a_day(db: Database) -> None:
     users = UserRepository(db)
     await users.get_or_create(1)
-    await users.set_daily(1, 1, to_db(utcnow().replace(microsecond=0)))
-    await db.execute(
-        "UPDATE users SET last_daily_at = datetime('now', '-25 hours') WHERE user_id = 1"
-    )
+    await users.set_daily(1, 1, to_db(utcnow() - timedelta(hours=25)))
     _, _, income = _wire(db)
     result = await income.daily(1)
     assert result.streak == 2

@@ -33,7 +33,13 @@ async def check_not_jailed(ctx: commands.Context[Any]) -> bool:
 
 def not_jailed() -> Any:
     """Prefix командыг шоронгоос хамгаалах decorator."""
-    return commands.check(check_not_jailed)
+    async def predicate(ctx: commands.Context[Any]) -> bool:
+        try:
+            return await check_not_jailed(ctx)
+        except JailedError as exc:
+            raise commands.CheckFailure(exc.user_message) from exc
+
+    return commands.check(predicate)
 
 
 async def check_is_admin(interaction: Any) -> bool:

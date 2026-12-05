@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+import config
 from core.database import Database
 from core.exceptions import (
     ActionCooldownError,
@@ -141,9 +142,12 @@ async def test_boss_damage_cooldown_and_kill(db: Database) -> None:
 
     await users.get_or_create(2)
     await users.set_level_xp(2, 3, 0)
-    service._states["chrome_wyrm"].hp = 100
+    await service.logs.record_game("boss", 1, "win", detail={"boss": "chrome_wyrm", "next_hp": 100})
+    assert (await BossService(db).status("CHROME_WYRM")).hp == 100
     kill = await service.attack(2, "chrome_wyrm")
     assert kill.killed is True
+    assert kill.hp_left == 0
+    assert kill.damage == 325
     assert kill.reward == 1_500
     assert kill.xp == 100
     assert kill.wallet == 2_000
@@ -225,6 +229,8 @@ async def test_duel_defend_and_critical(db: Database) -> None:
     assert state.turn_id == 2
     state = await service.attack(duel_id, 2)
     assert state.challenger_hp == 75  # 50 damage → хагас
+    state = await service.attack(duel_id, 1)
+    assert state.opponent_hp == 45  # guarded hit charges a +5 counter
 
     skills_repo = SkillRepository(db)
     await skills_repo.set_activation(
@@ -268,3 +274,27 @@ async def test_duel_accept_requires_funds(db: Database) -> None:
     with pytest.raises(InsufficientFundsError):
         await service.accept(state.duel_id, 2)
     assert (await users.get(1)).wallet == 500  # type: ignore[union-attr]
+
+
+async def test_burst_trades_success_chance_for_more_coins(db: Database) -> None:
+    service = AdventureService(db, rng=StubRng(random_value=0.30, int_value=200))
+    assert (await service.explore(701, "neon_cavern")).success
+    assert not (await service.explore(702, "neon_cavern", burst=True)).success
+    service.rng = StubRng(random_value=0.80, int_value=200)
+    result = await service.explore(703, "neon_cavern", burst=True)
+    assert (result.reward, result.wallet, result.xp) == (300, 800, 25)
+    with pytest.raises(ActionCooldownError):
+        await service.explore(703, "neon_cavern")
+
+
+async def test_boss_guard_counter(db: Database) -> None:
+    users = UserRepository(db)
+    await users.get_or_create(1)
+    await users.set_level_xp(1, 3, 0)
+    service = BossService(db, users=users, rng=StubRng(int_value=200))
+    guard = await service.attack(1, "chrome_wyrm", defend=True)
+    assert guard.damage == 130
+    assert guard.hp_left == 4870
+    assert guard.cooldown_sec == config.BOSS_COOLDOWN_SEC // 2
+    with pytest.raises(ActionCooldownError):
+        await service.attack(1, "chrome_wyrm")

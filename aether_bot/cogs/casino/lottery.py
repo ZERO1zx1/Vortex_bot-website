@@ -21,7 +21,7 @@ class Lottery(commands.Cog):
     async def lottery(
         self,
         ctx: commands.Context,
-        action: str = "info",
+        action: str = "panel",
         quantity: int = 1,
     ) -> None:
         action = action.lower()

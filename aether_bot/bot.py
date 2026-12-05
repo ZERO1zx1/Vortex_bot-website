@@ -27,6 +27,7 @@ from repositories.shop_repo import ShopRepository
 from repositories.skill_repo import SkillRepository
 from repositories.user_repo import UserRepository
 from services.casino.blackjack_service import BlackjackService
+from services.casino.coinflip_service import CoinflipService
 from services.casino.crash_service import CrashService
 from services.casino.lottery_service import LotteryService
 from services.casino.minefield_service import MinefieldService
@@ -178,6 +179,14 @@ class AetherBot(commands.Bot):
             wallet=self.wallet,
             event_bus=self.event_bus,
         )
+        self.coinflip = CoinflipService(
+            self.db,
+            users=self.user_repo,
+            logs=self.logs,
+            skills=self.skills,
+            wallet=self.wallet,
+            event_bus=self.event_bus,
+        )
         self.roulette = RouletteService(
             self.db,
             users=self.user_repo,
@@ -255,16 +264,14 @@ class AetherBot(commands.Bot):
             for extension in COGS:
                 await self.load_extension(extension)
 
+            synced = await self.tree.sync()
+            log.info("%s глобал команд sync хийлээ", len(synced))
             if config.GUILD_ID:
                 guild = discord.Object(id=config.GUILD_ID)
-                self.tree.copy_global_to(guild=guild)
-                synced = await self.tree.sync(guild=guild)
-                log.info(
-                    "Guild %s руу %s команд sync хийлээ", config.GUILD_ID, len(synced)
-                )
-            else:
-                synced = await self.tree.sync()
-                log.info("%s глобал команд sync хийлээ", len(synced))
+                legacy_names = {"admin_economy", "admin_jail", "admin_shop", "admin_skill", "admin_config"}
+                for command in await self.tree.fetch_commands(guild=guild):
+                    if command.name in legacy_names:
+                        await command.delete()
         except BaseException:
             await self.db.close()
             raise
@@ -289,6 +296,7 @@ def main() -> None:
     )
     try:
         token = config.require_token()
+        config.require_database_url()
     except config.ConfigError as exc:
         raise SystemExit(f"Тохиргооны алдаа: {exc}") from exc
 

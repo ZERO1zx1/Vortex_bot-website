@@ -679,7 +679,7 @@ def boss_status_embed(status: BossStatus) -> discord.Embed:
         name="🪙 Kill reward", value=f"**{format_number(status.boss.coin_reward)}** ⛃"
     )
     embed.add_field(name="✨ XP", value=f"**{status.boss.xp_reward}**")
-    embed.add_field(name="⚔️ Attack", value=f"**{status.boss.attack}**")
+    embed.add_field(name="Хуяг", value="Цуурсан · гэмтэл +25%" if status.hp * 2 <= status.max_hp else "Бүтэн · 50% аминд хүрэхэд цуурна")
     return embed
 
 
@@ -687,17 +687,19 @@ def boss_attack_embed(attack: BossAttack, display_name: str) -> discord.Embed:
     color = config.SUCCESS if attack.killed else config.CYAN
     embed = base_embed(
         f"⚔️ {display_name} → {attack.boss.icon} {attack.boss.name}",
-        f"**{format_number(attack.damage)}** damage"
-        + (" · **CRITICAL!**" if attack.critical else ""),
+        f"**{format_number(attack.damage)}** гэмтэл"
+        + (" · **Аянгын ир!**" if attack.critical else ""),
         color=color,
     )
     embed.add_field(
         name="❤️ HP үлдсэн",
         value=f"**{format_number(attack.hp_left)}** / {format_number(attack.boss.hp)}",
     )
+    if 0 < attack.hp_left <= attack.boss.hp // 2:
+        embed.add_field(name="Хуяг цуурлаа", value="Багийн дараагийн цохилтууд 25% илүү гэмтэл өгнө.")
     if attack.killed:
         embed.add_field(
-            name="🏆 Kill reward", value=f"**{format_number(attack.reward)}** ⛃"
+            name="🏆 Ялалтын шагнал", value=f"**{format_number(attack.reward)}** ⛃"
         )
         embed.add_field(name="👛 Wallet", value=f"**{format_number(attack.wallet)}** ⛃")
     embed.add_field(name="✨ XP", value=f"**+{attack.xp}**")
@@ -721,8 +723,8 @@ def duel_embed(state: DuelState, challenger: str, opponent: str) -> discord.Embe
         )
     color = config.SUCCESS if state.status == "done" else config.PRIMARY
     embed = base_embed(
-        "⚔️ Aether Duel",
-        f"**{challenger}** vs **{opponent}**",
+        "🥋 Неон дожо · Бэлтгэл" if state.training else "⚔️ Халз тулаан",
+        f"**{challenger}** ⚔️ **{opponent}**",
         color=color,
     )
     embed.add_field(
@@ -740,11 +742,16 @@ def duel_embed(state: DuelState, challenger: str, opponent: str) -> discord.Embe
     if state.status == "done":
         embed.add_field(
             name="🏆 Ялагч",
-            value=f"<@{state.winner_id}> · +{format_number(state.payout)} ⛃",
+            value=(challenger if state.winner_id == state.challenger_id else opponent) if state.training else f"<@{state.winner_id}> · +{format_number(state.payout)} ⛃",
         )
+    elif state.training:
+        intents = {"attack": "Саран зүсэлтээр довтолно.", "defend": "Хаалтаа өргөнө.", "skill": "Аянгын ирээр дайрна."}
+        embed.add_field(name="Багшийн дараагийн мэх", value=intents[state.opponent_intent], inline=False)
+        embed.set_footer(text="Бооцоогүй бэлтгэл · Цохилт хааж Аянгын ирээ цэнэглээрэй.")
+        return embed
     else:
         embed.add_field(name="🎯 Ээлж", value=f"<@{state.turn_id}>", inline=False)
-    embed.set_footer(text="✦ Aether System • Attack / Skill / Defend")
+    embed.set_footer(text="Одон хаалт гэмтлийг таллаж, дараагийн цохилтод +5 өгнө. Аянгын ир цэнэг зарцуулна.")
     return embed
 
 

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 from discord.ext import commands
 
 from cogs._bot_types import AetherBotProtocol
@@ -18,21 +20,22 @@ class System(commands.Cog):
     def __init__(self, bot: commands.Bot) -> None:
         self.bot: AetherBotProtocol = bot  # type: ignore[assignment]
 
-    @commands.command(name="help", aliases=["h"])
-    async def help(self, ctx: commands.Context, category: str = "economy") -> None:
+    @commands.command(name="help", aliases=["h", "start", "эхлэх", "тусламж"])
+    async def help(self, ctx: commands.Context, category: str = "start") -> None:
         key = category.lower()
         if key not in CATEGORY_TITLES:
-            key = "economy"
-        embed = help_embed(key)
-        view = HelpView(ctx.author.id, category=key)
+            key = "start"
+        embed = help_embed(key, ctx.clean_prefix)
+        view = HelpView(ctx.author.id, category=key, prefix=ctx.clean_prefix)
         await send_view(ctx, embed=embed, view=view)
 
     @commands.command(name="ping")
     async def ping(self, ctx: commands.Context) -> None:
-        latency = int(self.bot.latency * 1000) if self.bot.latency else 0
+        latency = self.bot.latency
+        reading = f"{round(latency * 1000)} ms" if math.isfinite(latency) else "Хэмжиж байна…"
         embed = base_embed(
             "⏱️ Aether Ping",
-            f"Нүр бийрт `{latency}` ms",
+            f"Хариу өгөх хугацаа · {reading}",
             color=0x2ECC71,
         )
         await send_embed(ctx, embed)
@@ -55,7 +58,7 @@ class System(commands.Cog):
             name="🧾 Tax", value=f"**{settings.tax_pct * 100:.1f}%**", inline=True
         )
         embed.add_field(name="🪪 Log channel", value=f"#{channel_name}", inline=False)
-        embed.set_footer(text="✦ Aether System • a!admin_config log_channel")
+        embed.set_footer(text="✦ Aether System • /admin config")
         await send_embed(ctx, embed)
 
 

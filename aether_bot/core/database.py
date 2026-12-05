@@ -271,19 +271,25 @@ class Database:
             await connection.fetchval(
                 "SELECT pg_advisory_xact_lock($1)", 0x4145544845524442
             )
-            await connection.execute(
-                """
-                CREATE TABLE IF NOT EXISTS schema_migrations (
-                    version INTEGER PRIMARY KEY,
-                    name TEXT NOT NULL,
-                    checksum TEXT NOT NULL,
-                    applied_at TIMESTAMPTZ NOT NULL DEFAULT now()
+            rls_enabled = await connection.fetchval(
+                "SELECT relrowsecurity FROM pg_class "
+                "WHERE oid = to_regclass('schema_migrations')"
+            )
+            if rls_enabled is None:
+                await connection.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS schema_migrations (
+                        version INTEGER PRIMARY KEY,
+                        name TEXT NOT NULL,
+                        checksum TEXT NOT NULL,
+                        applied_at TIMESTAMPTZ NOT NULL DEFAULT now()
+                    )
+                    """
                 )
-                """
-            )
-            await connection.execute(
-                "ALTER TABLE schema_migrations ENABLE ROW LEVEL SECURITY"
-            )
+            if not rls_enabled:
+                await connection.execute(
+                    "ALTER TABLE schema_migrations ENABLE ROW LEVEL SECURITY"
+                )
             applied = {
                 int(row["version"]): (row["name"], row["checksum"])
                 for row in await connection.fetch(

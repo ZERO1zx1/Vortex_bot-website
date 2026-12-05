@@ -56,12 +56,9 @@ class LotteryService(CasinoService):
     ) -> None:
         super().__init__(db, users=users, logs=logs, wallet=wallet, **kwargs)
         self.lottery = lottery or LotteryRepository(db)
-        self._round: int | None = None
 
     async def current_round(self) -> int:
-        if self._round is None:
-            self._round = await self.lottery.max_round() + 1
-        return self._round
+        return await self.lottery.current_round()
 
     async def info(self, round_id: int | None = None) -> LotteryInfo:
         round_id = await self.current_round() if round_id is None else round_id
@@ -88,9 +85,12 @@ class LotteryService(CasinoService):
             minimum=1,
             maximum=config.LOTTERY_MAX_TICKETS_PER_ROUND,
         )
-        round_id = await self.current_round() if round_id is None else round_id
-
         async with user_lock("lottery"), user_lock(user_id), self.db.transaction():
+            await self.db.advisory_xact_lock(-1)
+            active_round = await self.current_round()
+            if round_id is not None and round_id != active_round:
+                raise ValidationError("✦ Энэ сугалаа хаагдсан байна. Цэсээ шинэчилнэ үү.")
+            round_id = active_round
             owned = await self.lottery.count_user(user_id, round_id)
             if owned + quantity_value > config.LOTTERY_MAX_TICKETS_PER_ROUND:
                 raise ValidationError(
@@ -108,8 +108,9 @@ class LotteryService(CasinoService):
         return await self.info(round_id)
 
     async def draw(self, round_id: int | None = None) -> LotteryDraw:
-        round_id = await self.current_round() if round_id is None else round_id
         async with user_lock("lottery"), self.db.transaction():
+            await self.db.advisory_xact_lock(-1)
+            round_id = await self.current_round() if round_id is None else round_id
             tickets = await self.lottery.tickets(round_id)
             if not tickets:
                 raise ValidationError("✦ Энэ round-д зарагдсан тасалбар байхгүй.")
@@ -140,7 +141,6 @@ class LotteryService(CasinoService):
                     },
                 )
             await self.lottery.clear_round(round_id)
-            self._round = round_id + 1
 
         await self._award_xp(winner_id, 10)
         return LotteryDraw(

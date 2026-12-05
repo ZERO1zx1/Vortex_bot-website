@@ -79,12 +79,18 @@ class LotteryRepository:
         )
         return [int(row["user_id"]) for row in rows]
 
-    async def max_round(self) -> int:
-        return int(
-            await self.db.fetchval(
-                "SELECT COALESCE(MAX(round_id), 0) FROM lottery_tickets", (), 0
+    async def current_round(self) -> int:
+        # Resume unsold draws first, including rounds left behind by older bots.
+        return int(await self.db.fetchval(
+            """
+            SELECT COALESCE(
+                (SELECT MIN(round_id) FROM lottery_tickets),
+                (SELECT MAX(CAST(metadata ->> 'round' AS BIGINT)) + 1
+                   FROM transactions WHERE source = 'lottery_win'),
+                1
             )
-        )
+            """
+        ))
 
     async def clear_round(self, round_id: int) -> int:
         return await self.db.execute(

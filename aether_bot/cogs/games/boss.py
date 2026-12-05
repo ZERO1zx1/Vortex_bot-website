@@ -34,7 +34,7 @@ class Boss(commands.Cog):
                 return
         else:
             if not available:
-                await maybe_error(ctx, AetherError("✦ 단 main_boss"))
+                await maybe_error(ctx, AetherError(f"Chrome Wyrm 3-р түвшинд нээгдэнэ. Одоо {ctx.clean_prefix}adventure бичээд аяллаас XP аваарай."))
                 return
             status = await self.bot.boss.status(available[0].boss_id)
         boss_ids = [b.boss_id for b in available]

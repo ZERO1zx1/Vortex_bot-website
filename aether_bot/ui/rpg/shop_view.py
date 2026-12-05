@@ -53,6 +53,7 @@ class ShopView(AetherView):
         self.item_select: discord.ui.Select[Any] = discord.ui.Select(
             placeholder="🛒 Item сонгох...",
             options=self._item_options(),
+            disabled=not self.items,
             custom_id="shop_item",
             row=1,
         )
@@ -69,7 +70,7 @@ class ShopView(AetherView):
                 and item.item_id == self.selected.item_id,
             )
             for item in self.items[:25]
-        ]
+        ] or [discord.SelectOption(label="Энэ ангилалд бараа алга", value="empty")]
 
     async def _current_embed(self, user_id: int) -> discord.Embed:
         user = await self.wallet.balance(user_id)
@@ -97,6 +98,7 @@ class ShopView(AetherView):
         )
         self.selected = None
         self.item_select.options = self._item_options()
+        self.item_select.disabled = not self.items
         self.buy_button.disabled = True
         await refresh_panel(
             interaction,

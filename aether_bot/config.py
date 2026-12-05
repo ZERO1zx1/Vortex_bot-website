@@ -8,18 +8,19 @@ from __future__ import annotations
 import os
 from collections.abc import Mapping
 from dataclasses import dataclass
+from pathlib import Path
 from urllib.parse import urlsplit
+
+BASE_DIR = Path(__file__).resolve().parent
 
 try:  # python-dotenv заавал биш (Docker/CI дээр env шууд ирж болно)
     from dotenv import load_dotenv
 
-    load_dotenv()
+    load_dotenv(BASE_DIR.parent / ".env")
+    load_dotenv(BASE_DIR / ".env")
 except ImportError:  # pragma: no cover
     pass
 
-from pathlib import Path
-
-BASE_DIR = Path(__file__).resolve().parent
 MIGRATIONS_DIR = BASE_DIR / "migrations"
 
 

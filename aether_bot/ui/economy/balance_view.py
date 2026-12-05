@@ -101,7 +101,7 @@ class BalanceView(AetherView):
         async def submit(
             it: discord.Interaction, recipient_id: int, value: str
         ) -> None:
-            result = await self.wallet.transfer(it.user.id, recipient_id, value)
+            result = await self.wallet.transfer(it.user.id, recipient_id, value, guild_id=it.guild_id)
             embed = base_embed(
                 "💸 Aether Transfer",
                 f"<@{recipient_id}> руу **{format_number(result.net)}** ⛃ илгээгдлээ.",

@@ -10,6 +10,7 @@ from ui.common.base import AetherView, refresh_panel
 from ui.embeds import base_embed
 
 CATEGORY_ORDER: tuple[str, ...] = (
+    "start",
     "economy",
     "rpg",
     "casino",
@@ -18,67 +19,86 @@ CATEGORY_ORDER: tuple[str, ...] = (
 )
 
 CATEGORY_TITLES: dict[str, str] = {
-    "economy": "💠 Economy",
-    "rpg": "🌌 RPG",
-    "casino": "🎰 Casino",
-    "games": "🎮 Games",
-    "system": "🔧 System",
+    "start": "🌠 Эхний аялал",
+    "economy": "💠 Зоос ба банк",
+    "rpg": "🌌 Дүр ба чадвар",
+    "casino": "🎰 Казино",
+    "games": "🎮 Аялал ба тулаан",
+    "system": "🔧 Тохиргоо",
 }
 
 CATEGORY_COMMANDS: dict[str, list[tuple[str, str]]] = {
+    "start": [
+        ("a!profile", "Дүрийнхээ түвшин, XP-г хар."),
+        ("a!daily", "Өдрийн шагналаа ав."),
+        ("a!adventure", "Neon Cavern руу орж тулааны аргаа сонго."),
+        ("a!boss", "3-р түвшинд Chrome Wyrm-тэй тулалд."),
+    ],
     "economy": [
-        ("a!balance", "Wallet/Bank/Level олон горийг шинжлэх"),
-        ("a!deposit", "Bank руу мөнгө шилжүүлэх"),
-        ("a!withdraw", "Wallet руу буцаана"),
-        ("a!transfer @user <Огтвор>", "Гаднаас мөнгө илгээнэ"),
-        ("a!daily", "24цүүсийн хишиглах"),
-        ("a!work", "Ажил хийлт"),
-        ("a!crime <id>", "Гэмт хэрэг хийлт"),
-        ("a!rob @user", "Хулгайлалт (Shield-ээр хамгаалагдвал)"),
-        ("a!jail", "Шоронгийн статус"),
-        ("a!bail", "Батлан даалтаар гарах"),
+        ("a!balance", "Хэтэвч, банкны үлдэгдэл харах"),
+        ("a!deposit 100", "Банкинд 100 зоос хийх"),
+        ("a!withdraw 100", "Банкнаас 100 зоос авах"),
+        ("a!transfer @хүн 100", "Тоглогчид 100 зоос илгээх"),
+        ("a!daily", "Өдрийн шагнал авах"),
+        ("a!work", "Ажлаа сонгоод зоос олох"),
+        ("a!crime", "Эрсдэлтэй даалгавар сонгох"),
+        ("a!rob @хүн", "Өөр тоглогчоос зоос хулгайлахыг оролдох"),
+        ("a!jail", "Хоригдсон хугацаагаа харах"),
+        ("a!bail", "Барьцаа төлж суллагдах"),
     ],
     "rpg": [
-        ("a!profile [member]", "Профайл"),
-        ("a!rank", "Түвшингийн хүлээлт"),
-        ("a!leaderboard", "Ашгийн хүрсэн дээрх"),
-        ("a!skills", "Skill tree"),
-        ("a!upgrade <skill_id>", "SP ашиглан сайжруулах"),
-        ("a!activate <skill_id>", "Active skill идэвхжүүлэх"),
-        ("a!shop", "Домогт эд зүйлс"),
-        ("a!buy <item_id> [тоо]", "Худалдаж авах"),
-        ("a!inventory", "Inventory"),
-        ("a!use <item_id>", "Item ашиглах"),
-        ("a!equip <title_id>", "Title зүүх"),
+        ("a!profile", "Дүрийн үзүүлэлт"),
+        ("a!leaderboard", "Тоглогчдын жагсаалт"),
+        ("a!skills", "Чадвараа сонгож хөгжүүлэх"),
+        ("a!shop", "Бараа сонгож авах"),
+        ("a!inventory", "Цүнхээ нээх"),
+        ("a!buy <бараа> 1", "Нэг ширхэг бараа авах"),
+        ("a!use <бараа>", "Цүнхнээс эд зүйл хэрэглэх"),
+        ("a!equip <цол>", "Цол зүүх"),
+        ("a!upgrade <чадвар>", "Чадварт оноо зарцуулах"),
+        ("a!activate <чадвар>", "Чадвараа идэвхжүүлэх"),
+        ("a!rank", "Түвшин, XP-г товч харах"),
     ],
     "casino": [
-        ("a!slots [Бооцоо]", "Slots — 5 шугам"),
-        ("a!blackjack [Бооцоо]", "Blackjack Hit/Stand/Double"),
-        ("a!roulette [Бооцоо]", "Roulette — Red/Black/Even/Odd/Number"),
-        ("a!minefield [Бооцоо]", "Minefield — 4×4 бөмбөг"),
-        ("a!coinflip [Бооцоо] heads/tails", "Төлрүүлэх"),
-        ("a!crash [Бооцоо]", "Crash — үржүүлэгч өсөх гүн"),
-        ("a!lottery", "Сугалааны тасалбар"),
+        ("a!slots", "Хүрд эргүүлэх"),
+        ("a!blackjack", "Хөзөр нэмж 21-д ойртох"),
+        ("a!roulette", "Рулетийн бооцоо сонгох"),
+        ("a!minefield", "Минагүй нүд нээх"),
+        ("a!coinflip 100 heads", "100 зоосоор сүлд буухыг таах"),
+        ("a!crash", "Үржүүлэгч унахаас өмнө зоосоо авах"),
+        ("a!lottery", "Сугалааны мэдээлэл харах"),
     ],
     "games": [
-        ("a!duel @user <Бооцоо>", "1v1 паксал"),
-        ("a!adventure", "Dungeon ажиллах"),
-        ("a!hunt", "Мингян амжилттай"),
-        ("a!fish", "Загас барьтай"),
-        ("a!boss", "World Boss ажиллах"),
+        ("a!adventure", "Бүс, тулааны арга сонгох"),
+        ("a!boss", "Босстой хамтран тулалдах"),
+        ("a!duel", "Неон сэлэмчинтэй бооцоогүй бэлтгэл хийх"),
+        ("a!duel @хүн 100", "100 зоосоор халз тулаанд урих"),
+        ("a!hunt", "Ан хийж олз авах"),
+        ("a!fish", "Загас барьж зоос олох"),
     ],
     "system": [
-        ("a!help [category]", "Энэ мэдээлэл"),
-        ("a!ping", "Ботын latency-г шалгана"),
-        ("a!settings", "Guild тохиргоо (Нууцлалхүүдэд)"),
+        ("a!help", "Командын цэс нээх"),
+        ("a!ping", "Ботын хариу өгөх хугацаа"),
+        ("a!settings", "Серверийн тохиргоо харах"),
     ],
+
 }
 
 
+def command_example(name: str, prefix: str) -> str:
+    for entries in CATEGORY_COMMANDS.values():
+        for example, _ in entries:
+            usage = example.removeprefix("a!")
+            if usage.split()[0] == name:
+                return prefix + usage
+    return prefix + name
+
+
 class HelpView(AetherView):
-    def __init__(self, author_id: int, category: str = "economy") -> None:
+    def __init__(self, author_id: int, category: str = "start", prefix: str = "a!") -> None:
         super().__init__(author_id, timeout=300.0)
         self.category = category
+        self.prefix = prefix
         self.category_select: discord.ui.Select[Any] = discord.ui.Select(
             placeholder="🗂️ Категори сонгох...",
             options=self._options(),
@@ -104,7 +124,7 @@ class HelpView(AetherView):
     async def _select(self, interaction: discord.Interaction) -> None:
         self.category = self.category_select.values[0]
         self._sync()
-        embed = help_embed(self.category)
+        embed = help_embed(self.category, self.prefix)
         await refresh_panel(interaction, embed=embed, view=self)
 
     def select(self, category: str) -> None:
@@ -112,11 +132,11 @@ class HelpView(AetherView):
         self._sync()
 
 
-def help_embed(category: str) -> discord.Embed:
+def help_embed(category: str, prefix: str = "a!") -> discord.Embed:
     title = CATEGORY_TITLES[category]
-    lines = "\n".join(f"{cmd} — {desc}" for cmd, desc in CATEGORY_COMMANDS[category])
+    lines = "\n".join(f"`{prefix}{cmd[2:]}` — {desc}" for cmd, desc in CATEGORY_COMMANDS[category])
     embed = base_embed(
-        f"{title} — Aether Commands",
+        f"{title}",
         lines or "Команд нээгдээгүй.",
         color=0x8A2BE2,
     )

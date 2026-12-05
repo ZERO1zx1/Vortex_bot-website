@@ -42,8 +42,8 @@ class Adventure(commands.Cog):
             ctx.author.id, self.bot.adventure, dungeons, ctx.author.display_name
         )
         embed = base_embed(
-            "🗺️ dungeon сонгох",
-            "Доорхыг сонгох: амжилттай бол олз авна.",
+            "⚔️ Неон хотын цаана",
+            "Хаалганы цаана дайсан хүлээж байна. Тандалт хийвэл ялах боломж өндөр. Аянгын ирээр дайрвал ялах боломж 15 нэгж хувиар буурах ч ялалтын олз 50% өснө.",
             color=0x8A2BE2,
         )
         await send_view(ctx, embed=embed, view=view)

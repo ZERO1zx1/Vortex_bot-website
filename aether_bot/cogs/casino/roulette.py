@@ -19,11 +19,11 @@ class Roulette(commands.Cog):
     @commands.command(name="roulette", aliases=["rou"])
     @not_jailed()
     async def roulette(
-        self, ctx: commands.Context, bet: str | None = None, bet_type: str = "red"
+        self, ctx: commands.Context, bet: str | None = None, bet_type: str = "red", number: int | None = None
     ) -> None:
         if bet is not None:
             try:
-                result = await self.bot.roulette.play(ctx.author.id, bet, bet_type)
+                result = await self.bot.roulette.play(ctx.author.id, bet, bet_type, number=number)
             except AetherError as exc:
                 await maybe_error(ctx, exc)
                 return

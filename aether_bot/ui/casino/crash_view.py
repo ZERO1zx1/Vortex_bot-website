@@ -31,9 +31,9 @@ class CrashView(AetherView):
 
     def _sync(self) -> None:
         active = self.state is not None and self.state.active
-        self.start_button.disabled = active
+        self.start_button.disabled = self.state is not None
         self.cashout_button.disabled = not active
-        self.again_button.disabled = not active
+        self.again_button.disabled = self.state is None or active
 
     async def _start_or_again(
         self, interaction: discord.Interaction, value: str

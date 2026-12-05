@@ -23,11 +23,11 @@ class _CallbackModal(discord.ui.Modal):
     def __init__(self, *, title: str) -> None:
         super().__init__(title=title)
 
-    async def on_error(  # type: ignore[override]
+    async def on_error(
         self,
         interaction: discord.Interaction,
         error: Exception,
-        item: discord.ui.Item[Any],
+        item: discord.ui.Item[Any] | None = None,
     ) -> None:
         await respond_error(interaction, error)
 
@@ -45,8 +45,8 @@ class _CallbackModal(discord.ui.Modal):
 def _parse_user_id(raw: str) -> int:
     text = raw.strip()
     if text.startswith("<@") and text.endswith(">"):
-        text = text[2:-1].lstrip("!&")
-    if not text.isdigit():
+        text = text[2:-1].removeprefix("!")
+    if not text.isascii() or not text.isdecimal() or not 0 < int(text) <= 2**63 - 1:
         raise ValidationError("✦ Хэрэглэгчийн ID эсвэл mention бичнэ үү.")
     return int(text)
 
@@ -191,3 +191,19 @@ class BioModal(_CallbackModal):
 
     async def on_submit(self, interaction: discord.Interaction) -> None:
         await self._invoke(interaction, value=str(self.bio.value or ""))
+
+class RouletteNumberModal(_CallbackModal):
+    def __init__(self, callback: Callable[[discord.Interaction, str, int], Awaitable[None]]):
+        super().__init__(title="Рулет · Тоон дээр бооцоо тавих")
+        self._callback = callback
+        self.amount: discord.ui.TextInput[Any] = discord.ui.TextInput(label="Бооцоо", placeholder="100")
+        self.number: discord.ui.TextInput[Any] = discord.ui.TextInput(label="Сонгох тоо", placeholder="0–36", max_length=2)
+        self.add_item(self.amount)
+        self.add_item(self.number)
+
+    async def on_submit(self, interaction: discord.Interaction) -> None:
+        number = self.number.value.strip()
+        if not number.isascii() or not number.isdecimal() or int(number) > 36:
+            await respond_error(interaction, ValidationError("Рулетийн тоо 0–36 байна."))
+            return
+        await self._invoke(interaction, value=self.amount.value, number=int(number))

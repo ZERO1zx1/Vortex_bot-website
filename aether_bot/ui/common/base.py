@@ -49,6 +49,11 @@ class AetherView(discord.ui.View):
             log.debug("Permission хариу илгээж чадсангүй", exc_info=True)
         return False
 
+    async def on_error(
+        self, interaction: discord.Interaction, error: Exception, item: discord.ui.Item[Any]
+    ) -> None:
+        await respond_error(interaction, error)
+
     async def on_timeout(self) -> None:
         for child in self.children:
             child.disabled = True  # type: ignore[attr-defined]

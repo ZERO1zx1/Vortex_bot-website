@@ -203,6 +203,19 @@ class LogRepository:
             )
         )
 
+    async def boss_hp(self, boss_id: str, full_hp: int) -> int:
+        value = await self.db.fetchval(
+            """
+            SELECT CAST(detail ->> 'next_hp' AS INTEGER)
+              FROM game_logs
+             WHERE kind = 'boss' AND detail ->> 'boss' = ?
+               AND detail ->> 'next_hp' IS NOT NULL
+             ORDER BY log_id DESC LIMIT 1
+            """,
+            (boss_id,),
+        )
+        return full_hp if value is None else int(value)
+
     async def recent_games(self, user_id: int, limit: int = 10) -> list[GameLogRow]:
         rows = await self.db.fetchall(
             """

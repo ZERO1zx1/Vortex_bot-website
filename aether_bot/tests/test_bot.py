@@ -78,13 +78,9 @@ async def test_bot_loads_all_cogs(tmp_path: Path, monkeypatch) -> None:
         } <= names
         for command in app.commands:
             assert not isinstance(command, commands.HybridCommand)
-        for name in (
-            "admin_economy",
-            "admin_jail",
-            "admin_shop",
-            "admin_skill",
-            "admin_config",
-        ):
-            assert app.tree.get_command(name) is not None
+        group, = app.tree.get_commands()
+        assert group.name == "admin"
+        assert {command.name for command in group.commands} == {"economy", "jail", "shop", "skill", "config"}
+        assert group.default_permissions.administrator
     finally:
         await app.db.close()

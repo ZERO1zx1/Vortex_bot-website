@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import random
 import secrets
+from copy import deepcopy
 from dataclasses import dataclass, field
 
 import config
@@ -33,6 +34,7 @@ from utils.validators import parse_quantity
 STARTING_HP = 100
 WIN_XP = 30
 LOSE_XP = 10
+TRAINING_PATTERN = ("attack", "defend", "skill")
 
 
 @dataclass(slots=True)
@@ -41,9 +43,13 @@ class _Duel:
     challenger_id: int
     opponent_id: int
     bet: int
+    training: bool = False
+    training_round: int = 0
+    technique_ready: bool = True
     status: str = "pending"  # pending | active | done | declined
     hp: dict[int, int] = field(default_factory=dict)
     defending: set[int] = field(default_factory=set)
+    counter_ready: set[int] = field(default_factory=set)
     turn_id: int = 0
     log: list[str] = field(default_factory=list)
     winner_id: int | None = None
@@ -67,6 +73,9 @@ class DuelState:
     payout: int = 0
     wallet: int = 0
     xp: int = 0
+    training: bool = False
+    opponent_intent: str = ""
+    technique_ready: bool = True
     message: str = ""
     log: tuple[str, ...] = ()
 
@@ -112,9 +121,22 @@ class DuelService:
             payout=duel.payout,
             wallet=duel.wallet,
             xp=duel.xp_winner,
+            training=duel.training,
+            opponent_intent=TRAINING_PATTERN[duel.training_round % len(TRAINING_PATTERN)] if duel.training else "",
+            technique_ready=duel.technique_ready,
             message=message,
             log=tuple(duel.log[-3:]),
         )
+
+    def train(self, user_id: int, trainer_id: int) -> DuelState:
+        duel = _Duel(
+            duel_id=secrets.token_hex(8), challenger_id=user_id, opponent_id=trainer_id,
+            bet=0, training=True, status="active", turn_id=user_id,
+            hp={user_id: STARTING_HP, trainer_id: STARTING_HP},
+            log=["Илдээ сугал. Багш эхний цохилтоо бэлдэж байна."],
+        )
+        self._duels[duel.duel_id] = duel
+        return self._state(duel)
 
     async def challenge(
         self, challenger_id: int, opponent_id: int, raw_bet: str | int
@@ -156,14 +178,13 @@ class DuelService:
         if user_id != duel.opponent_id:
             raise ValidationError("✦ Зөвхөн уригдсан тоглогч хүлээн авна.")
 
-        async with (
-            multi_user_lock(duel.challenger_id, duel.opponent_id),
-            self.db.transaction(),
-        ):
-            await self.wallet.lock_funds(
-                duel.challenger_id, duel.bet, source="duel_bet"
-            )
-            await self.wallet.lock_funds(duel.opponent_id, duel.bet, source="duel_bet")
+        async with multi_user_lock(duel.challenger_id, duel.opponent_id):
+            duel = self._require(duel_id)
+            if duel.status != "pending":
+                raise GameStateError("Урилгын төлөв өөрчлөгдсөн байна.")
+            async with self.db.transaction():
+                for player in (duel.challenger_id, duel.opponent_id):
+                    await self.wallet.lock_funds(player, duel.bet, source="duel_bet")
             duel.status = "active"
             duel.log.append("🔥 Duel эхэллээ.")
         return self._state(duel)
@@ -172,52 +193,35 @@ class DuelService:
         duel = self._require(duel_id)
         if user_id != duel.opponent_id:
             raise ValidationError("✦ Зөвхөн уригдсан тоглогч татгалзана.")
-        if duel.status != "pending":
-            raise GameStateError()
-        duel.status = "declined"
-        duel.log.append("✖️ Урилга татгалзагдлаа.")
-        self._duels.pop(duel_id, None)
+        async with multi_user_lock(duel.challenger_id, duel.opponent_id):
+            duel = self._require(duel_id)
+            if duel.status != "pending":
+                raise GameStateError()
+            duel.status = "declined"
+            duel.log.append("✖️ Урилга татгалзагдлаа.")
+            self._duels.pop(duel_id, None)
         return self._state(duel)
 
     async def cancel(self, duel_id: str, user_id: int) -> DuelState:
-        """Идэвх байгаа duel-ийн бооцогоог хоёулангаа буцааж, duel-ийг цуцлана.
-
-        Идэвхтэй болоход бооцогоонуудыг `duel_cancel`-аар буцаана; UI
-        on_timeout-д үр ашиглахаас хойш үүссэн далд бооцоо алдахад бүхэл
-        системдэл ашиглахгүй бөгөөс, `wallet.release` нь `InsufficientFundsError`-г
-        шиддэг гэж, үүссэн далд бооцоо бүрд ашиглаж чадсанаас зөрчиж болохгүй.
-        """
-        _ = user_id
+        """Close an invitation or refund both players once on expiry."""
         duel = self._require(duel_id)
-        if duel.status not in {"pending", "active"}:
-            raise GameStateError("✦ Duel эхэлсэн эсвэл тогтол үгүй байна.")
-        if duel.status == "pending":
-            # Урилга бэлэнгүй: ямарч мөнгө үржүүлээгүй.
+        if user_id not in (duel.challenger_id, duel.opponent_id):
+            raise ValidationError("Зөвхөн оролцогч тулааныг цуцална.")
+        async with multi_user_lock(duel.challenger_id, duel.opponent_id):
+            duel = self._require(duel_id)
+            if duel.status not in {"pending", "active"}:
+                raise GameStateError("Тулаан аль хэдийн дууссан.")
+            if duel.status == "active" and not duel.training:
+                async with self.db.transaction():
+                    for uid in (duel.challenger_id, duel.opponent_id):
+                        await self.wallet.release(uid, duel.bet, source="duel_cancel", metadata={"duel_id": duel_id})
+                        other = duel.opponent_id if uid == duel.challenger_id else duel.challenger_id
+                        await self.logs.record_game(
+                            "duel", uid, "flee", opponent_id=other,
+                            detail={"duel_id": duel_id, "bet": duel.bet},
+                        )
             duel.status = "declined"
-            duel.log.append("✖️ Duel цуцлагдана.")
-            self._duels.pop(duel_id, None)
-            return self._state(duel)
-        async with (
-            multi_user_lock(duel.challenger_id, duel.opponent_id),
-            self.db.transaction(),
-        ):
-            for uid in (duel.challenger_id, duel.opponent_id):
-                amount = duel.bet
-                await self.wallet.release(
-                    uid, amount, source="duel_cancel", metadata={"duel_id": duel_id}
-                )
-                await self.logs.record_game(
-                    "duel",
-                    uid,
-                    "flee",
-                    opponent_id=duel.opponent_id,
-                    reward_coin=0,
-                    reward_xp=0,
-                    detail={"duel_id": duel_id, "bet": amount},
-                )
-            duel.status = "declined"
-            duel.winner_id = None
-            duel.log.append("✖️ Duel цуцлагдлаа.")
+            duel.log.append("Тулаан цуцлагдлаа.")
             self._duels.pop(duel_id, None)
         return self._state(duel)
 
@@ -234,52 +238,69 @@ class DuelService:
             raise ValidationError(
                 "✦ `attack`, `defend`, `skill`-ийн нэгийг сонгоно уу."
             )
-        target_id = (
-            duel.opponent_id if user_id == duel.challenger_id else duel.challenger_id
-        )
-
-        finished: DuelState | None = None
-        async with (
-            multi_user_lock(duel.challenger_id, duel.opponent_id),
-            self.db.transaction(),
-        ):
-            message: str
-            if move == "defend":
-                duel.defending.add(user_id)
-                message = "🛡️ Хамгаалалтад орлоо."
-            else:
-                critical = False
+        async with multi_user_lock(duel.challenger_id, duel.opponent_id):
+            duel = self._require(duel_id)
+            if duel.status != "active" or user_id != duel.turn_id:
+                raise GameStateError("✦ Энэ ээлж дууссан байна.")
+            # Publish the new turn only after all its coin and skill writes commit.
+            next_turn = deepcopy(duel)
+            if next_turn.training:
                 if move == "skill":
-                    if not await self.skills.consume_charge(user_id, "critical_strike"):
-                        raise SkillNotUsableError(
-                            "✦ Critical Strike цэнэг идэвхгүй байна."
-                        )
-                    critical = True
-                damage = self.rng.randint(10, 22)
-                if critical:
-                    damage = int(damage * 1.5)
-                if target_id in duel.defending:
-                    damage = max(1, damage // 2)
-                    duel.defending.discard(target_id)
-                duel.hp[target_id] = max(0, duel.hp[target_id] - damage)
-                message = (
-                    f"💥 **{damage}** damage"
-                    + (" (Critical!)" if critical else "")
-                    + f" → <@{target_id}>"
-                )
-
-            duel.log.append(message)
-            if duel.hp[target_id] <= 0:
-                finished = await self._finish_locked(duel, user_id)
+                    if not next_turn.technique_ready:
+                        raise SkillNotUsableError("Одон хаалтаар цохилт хааж Аянгын ирээ цэнэглэнэ үү.")
+                    next_turn.technique_ready = False
+                self._move(next_turn, move)
+                if next_turn.winner_id is None:
+                    intent = TRAINING_PATTERN[next_turn.training_round % len(TRAINING_PATTERN)]
+                    self._move(next_turn, intent)
+                    next_turn.training_round += 1
             else:
-                duel.turn_id = target_id
+                async with self.db.transaction():
+                    if move == "skill" and not await self.skills.consume_charge(user_id, "critical_strike"):
+                        raise SkillNotUsableError("Аянгын ир цэнэггүй байна. Critical Strike чадвараа идэвхжүүлээрэй.")
+                    self._move(next_turn, move)
+                    if next_turn.winner_id is not None:
+                        await self._finish_locked(next_turn, next_turn.winner_id)
 
-        if finished is not None:
-            await self._award_xp(duel)
-            return finished
-        return self._state(duel, message=message)
+            if next_turn.winner_id is None:
+                self._duels[duel_id] = next_turn
+            else:
+                self._duels.pop(duel_id, None)
+        if next_turn.winner_id is not None and not next_turn.training:
+            await self._award_xp(next_turn)
+        return self._state(next_turn, message=next_turn.log[-1])
 
-    async def _finish_locked(self, duel: _Duel, winner_id: int) -> DuelState:
+    def _move(self, duel: _Duel, move: str) -> None:
+        actor = duel.turn_id
+        target = duel.opponent_id if actor == duel.challenger_id else duel.challenger_id
+        if move == "defend":
+            duel.defending.add(actor)
+            message = f"🛡️ <@{actor}> одон хаалтаа өргөлөө."
+        else:
+            damage = self.rng.randint(10, 22)
+            technique = "Аянгын ир" if move == "skill" else "Саран зүсэлт"
+            if move == "skill":
+                damage = damage * 3 // 2
+            if actor in duel.counter_ready:
+                damage += 5
+                technique += " · сөрөг ир +5"
+                duel.counter_ready.remove(actor)
+            if target in duel.defending:
+                damage = max(1, damage // 2)
+                duel.defending.remove(target)
+                duel.counter_ready.add(target)
+                if duel.training and target == duel.challenger_id:
+                    duel.technique_ready = True
+            duel.hp[target] = max(0, duel.hp[target] - damage)
+            message = f"<@{actor}> · {technique} → <@{target}> **{damage}** гэмтэл"
+            if duel.hp[target] == 0:
+                duel.winner_id = actor
+                duel.status = "done"
+        duel.log.append(message)
+        del duel.log[:-3]
+        duel.turn_id = target
+
+    async def _finish_locked(self, duel: _Duel, winner_id: int) -> None:
         loser_id = (
             duel.opponent_id if winner_id == duel.challenger_id else duel.challenger_id
         )
@@ -314,8 +335,6 @@ class DuelService:
             reward_xp=LOSE_XP,
             detail={"bet": duel.bet},
         )
-        self._duels.pop(duel.duel_id, None)
-        return self._state(duel, message="✦ Duel дууслаа.")
 
     async def _award_xp(self, duel: _Duel) -> None:
         if self.bus is None or duel.winner_id is None:

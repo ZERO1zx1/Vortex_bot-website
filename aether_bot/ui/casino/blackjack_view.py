@@ -33,7 +33,7 @@ class BlackjackView(AetherView):
         active = self.state.status == "active"
         self.hit_button.disabled = not active
         self.stand_button.disabled = not active
-        self.double_button.disabled = active and len(self.state.player_cards) != 2
+        self.double_button.disabled = not active or len(self.state.player_cards) != 2
         self.again_button.disabled = active
 
     async def _update_panel(self, interaction: discord.Interaction) -> None:
@@ -56,7 +56,7 @@ class BlackjackView(AetherView):
         await self._update_panel(interaction)
 
     @discord.ui.button(
-        label="⏸️ Орлох",
+        label="✋ Зогсох",
         style=discord.ButtonStyle.primary,
         custom_id="blackjack_stand",
     )
@@ -67,7 +67,7 @@ class BlackjackView(AetherView):
         await self._update_panel(interaction)
 
     @discord.ui.button(
-        label="🍀 Double",
+        label="🍀 Бооцоог хоёр дахин өсгөх",
         style=discord.ButtonStyle.danger,
         custom_id="blackjack_double",
     )

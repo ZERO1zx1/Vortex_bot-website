@@ -13,6 +13,7 @@ log = logging.getLogger(__name__)
 from services.games.duel_service import DuelService, DuelState
 from ui.common.base import AetherView, refresh_panel, respond_error
 from ui.embeds import duel_embed
+from ui.games.combat_media import show_move
 
 
 class DuelView(AetherView):
@@ -30,6 +31,10 @@ class DuelView(AetherView):
         self.service = duel_service
         self.challenger_name = challenger_name
         self.opponent_name = opponent_name
+        if duel.training:
+            self.remove_item(self.accept_button)
+            self.remove_item(self.decline_button)
+        self._sync()
 
     async def _update_panel(self, interaction: discord.Interaction) -> None:
         self._sync()
@@ -44,7 +49,7 @@ class DuelView(AetherView):
         self.decline_button.disabled = self.duel.status != "pending"
         active = self.duel.status == "active"
         self.attack_button.disabled = not active
-        self.skill_button.disabled = not active
+        self.skill_button.disabled = not active or (self.duel.training and not self.duel.technique_ready)
         self.defend_button.disabled = not active
 
     async def accept(self, interaction: discord.Interaction) -> None:
@@ -83,6 +88,7 @@ class DuelView(AetherView):
         if interaction.user.id != self.duel.turn_id:
             await respond_error(interaction, GameStateError("✦ Одоо таны ээлж биш."))
             return
+        await interaction.response.defer()
         try:
             self.duel = await self.service.attack(
                 self.duel.duel_id, interaction.user.id, move
@@ -90,7 +96,9 @@ class DuelView(AetherView):
         except AetherError as exc:
             await respond_error(interaction, exc)
             return
-        await self._update_panel(interaction)
+        self._sync()
+        embed = duel_embed(self.duel, self.challenger_name, self.opponent_name)
+        await show_move(interaction, "duel", move, embed, self)
 
     @discord.ui.button(
         label="✅ Хүлээн авах",
@@ -113,7 +121,7 @@ class DuelView(AetherView):
         await self.decline(interaction)
 
     @discord.ui.button(
-        label="💥 Довтлох",
+        label="⚔️ Саран зүсэлт",
         style=discord.ButtonStyle.primary,
         custom_id="duel_attack",
         row=1,
@@ -124,7 +132,7 @@ class DuelView(AetherView):
         await self._attack(interaction, "attack")
 
     @discord.ui.button(
-        label="💥 Critical Strike",
+        label="⚡ Аянгын ир",
         style=discord.ButtonStyle.success,
         custom_id="duel_skill",
         row=1,
@@ -135,7 +143,7 @@ class DuelView(AetherView):
         await self._attack(interaction, "skill")
 
     @discord.ui.button(
-        label="🛡️ Хамгаалах",
+        label="🛡️ Одон хаалт",
         style=discord.ButtonStyle.secondary,
         custom_id="duel_defend",
         row=1,
@@ -146,7 +154,7 @@ class DuelView(AetherView):
         await self._attack(interaction, "defend")
 
     async def on_timeout(self) -> None:
-        if self.duel.status == "active":
+        if self.duel.status in {"active", "pending"}:
             try:
                 duel = await self.service.cancel(
                     self.duel.duel_id, self.duel.challenger_id

@@ -59,12 +59,6 @@ def load_bosses() -> list[BossDef]:
     return [BossDef.from_dict(row) for row in load_dict("rpg/bosses.json")["bosses"]]
 
 
-@dataclass(slots=True)
-class _Runtime:
-    boss: BossDef
-    hp: int
-
-
 @dataclass(frozen=True, slots=True)
 class BossStatus:
     boss: BossDef
@@ -110,35 +104,31 @@ class BossService:
         self.skills = skills or SkillService(db, user_repo=self.users)
         self.bus = event_bus
         self.rng = rng or random.Random()
-        self._states: dict[str, _Runtime] = {}
 
-    def _runtime(self, boss_id: str) -> _Runtime:
-        runtime = self._states.get(boss_id)
-        if runtime is None:
-            boss = next(
-                (item for item in load_bosses() if item.boss_id == boss_id.lower()),
-                None,
-            )
-            if boss is None:
-                raise BossNotFoundError()
-            runtime = self._states[boss_id] = _Runtime(boss=boss, hp=boss.hp)
-        return runtime
+    @staticmethod
+    def _boss(boss_id: str) -> BossDef:
+        for boss in load_bosses():
+            if boss.boss_id == boss_id.lower():
+                return boss
+        raise BossNotFoundError()
 
     @staticmethod
     def bosses_for(level: int) -> list[BossDef]:
         return [boss for boss in load_bosses() if level >= boss.min_level]
 
     async def status(self, boss_id: str) -> BossStatus:
-        runtime = self._runtime(boss_id)
-        return BossStatus(boss=runtime.boss, hp=runtime.hp, max_hp=runtime.boss.hp)
+        boss = self._boss(boss_id)
+        hp = await self.logs.boss_hp(boss.boss_id, boss.hp)
+        return BossStatus(boss=boss, hp=hp, max_hp=boss.hp)
 
     async def attack(
-        self, user_id: int, boss_id: str, *, use_skill: bool = False
+        self, user_id: int, boss_id: str, *, use_skill: bool = False, defend: bool = False
     ) -> BossAttack:
         async with user_lock("boss"), user_lock(user_id), self.db.transaction():
             user = await self.users.get_or_create(user_id)
-            runtime = self._runtime(boss_id)
-            if user.level < runtime.boss.min_level:
+            await self.db.advisory_xact_lock(-2)
+            boss = self._boss(boss_id)
+            if user.level < boss.min_level:
                 raise BossNotFoundError()
             remaining = await self.cooldowns.remaining(user_id, "boss")
             if remaining > 0:
@@ -152,22 +142,27 @@ class BossService:
                 damage = int(damage * 1.5)
                 critical = True
 
-            runtime.hp = max(0, runtime.hp - damage)
-            killed = runtime.hp == 0
+            if defend:
+                damage //= 2
+            cooldown = config.BOSS_COOLDOWN_SEC // 2 if defend else config.BOSS_COOLDOWN_SEC
+            hp = await self.logs.boss_hp(boss.boss_id, boss.hp)
+            if hp * 2 <= boss.hp:
+                damage += damage // 4  # Cracked armour during the second phase.
+            remaining_hp = max(0, hp - damage)
+            killed = remaining_hp == 0
             reward = 0
             xp = 5
             wallet = user.wallet
             if killed:
-                reward = runtime.boss.coin_reward
-                xp = runtime.boss.xp_reward
+                reward = boss.coin_reward
+                xp = boss.xp_reward
                 wallet = await self.wallet.credit(
                     user_id,
                     reward,
                     "boss_kill",
-                    metadata={"boss": runtime.boss.boss_id},
+                    metadata={"boss": boss.boss_id},
                 )
-                runtime.hp = runtime.boss.hp  # шинэ boss spawn
-            await self.cooldowns.set_for(user_id, "boss", config.BOSS_COOLDOWN_SEC)
+            await self.cooldowns.set_for(user_id, "boss", cooldown)
             await self.logs.record_game(
                 "boss",
                 user_id,
@@ -175,22 +170,25 @@ class BossService:
                 reward_coin=reward,
                 reward_xp=xp,
                 detail={
-                    "boss": runtime.boss.boss_id,
+                    "boss": boss.boss_id,
                     "damage": damage,
                     "critical": critical,
+                    "guard_counter": defend,
+                    "next_hp": boss.hp if killed else remaining_hp,
                 },
             )
+
 
         if self.bus is not None:
             await self.bus.publish(XPGained(user_id=user_id, amount=xp, source="boss"))
         return BossAttack(
-            boss=runtime.boss,
+            boss=boss,
             damage=damage,
-            hp_left=runtime.hp,
+            hp_left=remaining_hp,
             killed=killed,
             reward=reward,
             xp=xp,
             wallet=wallet,
-            cooldown_sec=config.BOSS_COOLDOWN_SEC,
+            cooldown_sec=cooldown,
             critical=critical,
         )

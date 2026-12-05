@@ -24,14 +24,18 @@ class AdventureView(AetherView):
         self.service = service
         self.display_name = display_name
         self.select: discord.ui.Select[Any] = discord.ui.Select(
-            placeholder="🗺️ Dungeon сонгох...",
+            placeholder="Бүс болон тулааны аргаа сонго",
             options=[
                 discord.SelectOption(
-                    label=f"{dungeon.icon} {dungeon.name}",
-                    value=dungeon.dungeon_id,
-                    description=dungeon.description[:100],
+                    label=f"{dungeon.name} · {style}",
+                    value=f"{dungeon.dungeon_id}:{mode}",
+                    description=f"Амжилт {1 - dungeon.danger - penalty:.0%} · {loot}",
                 )
-                for dungeon in dungeons[:25]
+                for dungeon in dungeons[:12]
+                for mode, style, penalty, loot in (
+                    ("normal", "Тандалт", 0.0, "Ердийн олз"),
+                    ("burst", "Аянгын ир", 0.15, "Ялбал 50% илүү зоос"),
+                )
             ],
             custom_id="adventure_select",
         )
@@ -39,9 +43,10 @@ class AdventureView(AetherView):
         self.add_item(self.select)
 
     async def _select(self, interaction: discord.Interaction) -> None:
+        dungeon_id, mode = self.select.values[0].split(":")
         try:
             result = await self.service.explore(
-                interaction.user.id, self.select.values[0]
+                interaction.user.id, dungeon_id, burst=mode == "burst"
             )
         except AetherError as exc:
             await respond_error(interaction, exc)
@@ -54,7 +59,7 @@ class AdventureView(AetherView):
         )
 
     @discord.ui.button(
-        label="🗺️ Dungeon схема",
+        label="🗺️ Бүсүүдийн тухай",
         style=discord.ButtonStyle.secondary,
         custom_id="adventure_info",
         row=1,
@@ -75,7 +80,7 @@ def _info_embed(level: int, lines: str) -> discord.Embed:
     from ui.embeds import base_embed
 
     embed = base_embed(
-        f"🗺️ dungeon схема — Lv.{level}",
+        f"🗺️ Аяллын бүсүүд — Lv.{level}",
         lines,
         color=0x8A2BE2,
     )

@@ -30,6 +30,7 @@ class InventoryView(AetherView):
         self.item_select: discord.ui.Select[Any] = discord.ui.Select(
             placeholder="🧰 Item сонгох...",
             options=self._item_options(),
+            disabled=not rows,
             custom_id="inventory_select",
         )
         self.item_select.callback = self._select_item  # type: ignore[method-assign]
@@ -60,15 +61,7 @@ class InventoryView(AetherView):
                     description=item.description[:100],
                 )
             )
-        return options
-
-    async def _update_panel(self, interaction: discord.Interaction) -> None:
-        self.rows = await self.inventory.inventory(interaction.user.id)
-        self.item_select.options = self._item_options()
-        self.selected = None
-        self.use_button.disabled = True
-        embed = inventory_embed(self.rows, [], self.display_name)
-        await refresh_panel(interaction, embed=embed, view=self)
+        return options or [discord.SelectOption(label="Цүнх хоосон", value="empty")]
 
     async def _select_item(self, interaction: discord.Interaction) -> None:
         self.selected = self.item_select.values[0]
@@ -96,12 +89,13 @@ class InventoryView(AetherView):
         if self.selected is None:
             return
         result = await self.inventory.use(interaction.user.id, self.selected)
+        self.selected = None
+        self.use_button.disabled = True
+        self.rows = await self.inventory.inventory(interaction.user.id)
+        self.item_select.options = self._item_options()
+        self.item_select.disabled = not self.rows
         await refresh_panel(
             interaction,
             embed=use_item_embed(result, self.display_name),
             view=self,
         )
-        self.selected = None
-        self.use_button.disabled = True
-        self.rows = await self.inventory.inventory(interaction.user.id)
-        self.item_select.options = self._item_options()

@@ -22,11 +22,18 @@ class Duel(commands.Cog):
     async def duel(
         self,
         ctx: commands.Context,
-        member: discord.Member,
+        member: discord.Member | None = None,
         bet: str = "100",
     ) -> None:
         try:
-            state = await self.bot.duel.challenge(ctx.author.id, member.id, bet)
+            if member is None:
+                state = self.bot.duel.train(ctx.author.id, ctx.me.id)
+                opponent = "Неон сэлэмчин"
+            elif member.bot:
+                raise AetherError(f"Ганцаараа бэлтгэл хийх бол `{ctx.clean_prefix}duel` гэж бичээрэй.")
+            else:
+                state = await self.bot.duel.challenge(ctx.author.id, member.id, bet)
+                opponent = member.display_name
         except AetherError as exc:
             await maybe_error(ctx, exc)
             return
@@ -34,11 +41,11 @@ class Duel(commands.Cog):
             state,
             self.bot.duel,
             ctx.author.display_name,
-            member.display_name,
+            opponent,
         )
         await send_view(
             ctx,
-            embed=duel_embed(state, ctx.author.display_name, member.display_name),
+            embed=duel_embed(state, ctx.author.display_name, opponent),
             view=view,
         )
 

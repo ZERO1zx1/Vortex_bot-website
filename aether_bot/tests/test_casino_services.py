@@ -360,3 +360,16 @@ async def test_lottery_repository_ticket_counts(db: Database) -> None:
     await service.buy(1, 2)
     info = await service.info()
     assert info.participants[0].tickets == 2
+
+
+async def test_lottery_resumes_outstanding_tickets_after_restart(db: Database) -> None:
+    first = LotteryService(db)
+    bought = await first.buy(1, 1)
+    restarted = LotteryService(db)
+    assert (await restarted.info()).round_id == bought.round_id
+    assert await restarted.my_tickets(1) == 1
+    draw = await restarted.draw()
+    assert draw.winner_id == 1
+    assert await LotteryService(db).current_round() == bought.round_id + 1
+    with pytest.raises(ValidationError):
+        await first.buy(1, 1, round_id=bought.round_id)

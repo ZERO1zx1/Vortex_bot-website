@@ -90,7 +90,7 @@ class AdventureService:
     def dungeons_for(level: int) -> list[DungeonDef]:
         return [dungeon for dungeon in load_dungeons() if level >= dungeon.min_level]
 
-    async def explore(self, user_id: int, dungeon_id: str) -> AdventureResult:
+    async def explore(self, user_id: int, dungeon_id: str, *, burst: bool = False) -> AdventureResult:
         dungeon = next(
             (item for item in load_dungeons() if item.dungeon_id == dungeon_id.lower()),
             None,
@@ -103,12 +103,15 @@ class AdventureService:
             if remaining > 0:
                 raise ActionCooldownError("adventure", remaining)
 
-            success = self.rng.random() >= dungeon.danger
+            danger = dungeon.danger + (0.15 if burst else 0.0)
+            success = self.rng.random() >= danger
             reward = (
                 self.rng.randint(dungeon.min_reward, dungeon.max_reward)
                 if success
                 else 0
             )
+            if burst:
+                reward = reward * 3 // 2
             xp = dungeon.xp if success else 5
             wallet = user.wallet
             if reward > 0:
@@ -127,7 +130,7 @@ class AdventureService:
                 "win" if success else "loss",
                 reward_coin=reward,
                 reward_xp=xp,
-                detail={"dungeon": dungeon.dungeon_id},
+                detail={"dungeon": dungeon.dungeon_id, "burst": burst},
             )
 
         if xp > 0 and self.bus is not None:
@@ -142,8 +145,9 @@ class AdventureService:
             wallet=wallet,
             cooldown_sec=config.ADVENTURE_COOLDOWN_SEC,
             message=(
-                f"✦ **{dungeon.name}**-ыг амжилттай гатлав."
+                ("⚡ Аянгын ир цахилаа! " if burst else "✦ Зам нээгдлээ! ")
+                + f"Чи **{dungeon.name}**-ыг гаталлаа."
                 if success
-                else f"✦ **{dungeon.name}**-д баригдлаа."
+                else f"**{dungeon.name}**-ын хаалга хаагдав. Чи ухарч, 5 XP авлаа."
             ),
         )

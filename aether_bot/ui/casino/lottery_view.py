@@ -6,10 +6,11 @@ from typing import Any
 
 import discord
 
+from core.exceptions import ValidationError
 from services.casino.lottery_service import LotteryService
 from ui.common.base import AetherView, refresh_panel
 from ui.common.modals import BuyQuantityModal
-from ui.embeds import lottery_embed
+from ui.embeds import lottery_draw_embed, lottery_embed
 
 
 class LotteryView(AetherView):
@@ -40,31 +41,31 @@ class LotteryView(AetherView):
     ) -> None:
         info = await self.service.info()
         bought = await self.service.my_tickets(interaction.user.id)
-        remaining = max(1, info.max_per_user - bought)
-        price = info.price
+        if bought >= info.max_per_user:
+            raise ValidationError("Энэ сугалаанд авах тасалбарын дээд тоонд хүрсэн байна.")
 
         async def submit(it: discord.Interaction, value: str) -> None:
-            await self.service.buy(it.user.id, value)
+            await self.service.buy(it.user.id, value, round_id=info.round_id)
             await self._update_panel(it)
 
         await interaction.response.send_modal(
             BuyQuantityModal(
                 item_name="Тасалбар",
                 callback=submit,
-                price=price * max(1, remaining),
+                price=info.price,
             )
         )
 
     @discord.ui.button(
-        label="🎉 Дүртээс сугалах",
+        label="🎉 Ялагч тодруулах",
         style=discord.ButtonStyle.primary,
         custom_id="lottery_draw",
     )
     async def draw_button(
         self, interaction: discord.Interaction, button: discord.ui.Button[Any]
     ) -> None:
-        await self.service.draw()
-        await self._update_panel(interaction)
+        draw = await self.service.draw()
+        await refresh_panel(interaction, embed=lottery_draw_embed(draw), view=self)
 
     @discord.ui.button(
         label="📜 Статистик",
