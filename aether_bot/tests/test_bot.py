@@ -10,6 +10,7 @@ from tests.fakes.database import SqliteTestDatabase
 
 EXPECTED_COGS = {
     "System",
+    "Fun",
     "SystemEvents",
     "Admin",
     "Wallet",

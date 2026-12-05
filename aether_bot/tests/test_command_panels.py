@@ -101,3 +101,64 @@ async def test_practice_duel_plays_all_moves_without_spending(player):
     assert view.duel.training and view.duel.technique_ready
     await view.on_timeout()
     assert await player.app.wallet.balance(actor.id) == before
+
+
+async def test_balance_modals_change_the_expected_accounts(player):
+    actor = player.actor
+    before = await player.app.wallet.balance(actor.id)
+    view = await player.open("balance")
+    await click(view, "balance_dep", actor, fields=["50"])
+    deposited = await player.app.wallet.balance(actor.id)
+    assert deposited.wallet == before.wallet - 50
+    assert deposited.bank == before.bank + 50
+    await click(view, "balance_wd", actor, fields=["50"])
+    assert await player.app.wallet.balance(actor.id) == before
+
+
+async def test_shop_purchase_and_inventory_use(player):
+    actor = player.actor
+    view = await player.open("shop")
+    await click(view, "shop_item", actor, option="xp_potion_2x")
+    await click(view, "shop_buy", actor, fields=["1"])
+    assert any(row.item.item_id == "xp_potion_2x" for row in await player.app.inventory.inventory(actor.id))
+    inventory = await player.open("inventory")
+    await click(inventory, "inventory_select", actor, option="xp_potion_2x")
+    await click(inventory, "inventory_use", actor)
+    assert not any(row.item.item_id == "xp_potion_2x" for row in await player.app.inventory.inventory(actor.id))
+
+
+async def test_skill_upgrade_and_activation(player):
+    actor = player.actor
+    view = await player.open("skills")
+    await click(view, "skill_select", actor, option="critical_strike")
+    await click(view, "skill_upgrade", actor)
+    await click(view, "skill_activate", actor)
+    assert view.activate_button.disabled
+
+
+async def test_casino_finished_buttons_and_replay(player):
+    actor = player.actor
+    blackjack_state = await player.app.blackjack.start(actor.id, 100)
+    from ui.casino.blackjack_view import BlackjackView
+    blackjack = BlackjackView(actor.id, player.app.blackjack, blackjack_state, actor.display_name)
+    if blackjack_state.status == "active":
+        await click(blackjack, "blackjack_stand", actor)
+    assert blackjack.again_button.disabled is False
+    await click(blackjack, "blackjack_again", actor, fields=["100"])
+
+    crash = await player.open("crash")
+    await click(crash, "crash_start", actor, fields=["100"])
+    await click(crash, "crash_cashout", actor)
+    assert crash.again_button.disabled is False
+    await click(crash, "crash_again", actor, fields=["100"])
+    await crash.on_timeout()
+
+    state = await player.app.minefield.start(actor.id, 100)
+    from ui.casino.minefield_view import MinefieldView
+    minefield = MinefieldView(actor.id, player.app.minefield, state, actor.display_name)
+    safe = next(tile for tile in range(16) if tile not in state.bombs)
+    await click(minefield, f"minefield_{safe}", actor)
+    await click(minefield, "minefield_cashout", actor)
+    assert minefield.again_button.disabled is False
+    await click(minefield, "minefield_again", actor, fields=["100"])
+    await minefield.on_timeout()

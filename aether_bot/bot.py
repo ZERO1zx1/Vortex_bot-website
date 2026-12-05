@@ -50,6 +50,7 @@ log = logging.getLogger(__name__)
 
 COGS = (
     "cogs.system.help",
+    "cogs.system.fun",
     "cogs.system.events",
     "cogs.system.admin",
     "cogs.economy.wallet",

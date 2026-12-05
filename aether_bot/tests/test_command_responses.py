@@ -7,12 +7,12 @@ import pytest
 
 import bot as bot_module
 
-ACTOR = SimpleNamespace(id=11, display_name="Ari")
-PARTNER = SimpleNamespace(id=22, display_name="Sora", bot=False)
+ACTOR = SimpleNamespace(id=11, display_name="Ari", mention="<@11>")
+PARTNER = SimpleNamespace(id=22, display_name="Sora", mention="<@22>", bot=False)
 CASES = {
     **dict.fromkeys(["help", "ping", "settings", "balance", "daily", "work", "crime", "jail", "bail", "profile", "rank", "leaderboard", "skills", "shop", "inventory", "slots", "blackjack", "roulette", "minefield", "coinflip", "crash", "lottery", "adventure", "hunt", "fish", "boss"], ()),
     "deposit": ("100",), "withdraw": ("50",), "transfer": (PARTNER, "100"),
-    "rob": (PARTNER,), "duel": (PARTNER,), "upgrade": ("critical_strike",),
+    "rob": (PARTNER,), "kill": (PARTNER,), "duel": (PARTNER,), "upgrade": ("critical_strike",),
     "activate": ("critical_strike",), "buy": ("xp_potion_2x",),
     "use": ("xp_potion_2x",), "equip": ("cyber_ronin_title",),
     "admin_economy": (PARTNER, "grant", 100), "admin_jail": (PARTNER, "imprison", 10, 50),
