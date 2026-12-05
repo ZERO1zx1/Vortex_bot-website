@@ -52,7 +52,8 @@ async def test_registered_command_response(name, db, monkeypatch):
             interaction = SimpleNamespace(guild=guild, response=SimpleNamespace(defer=AsyncMock()),
                                           followup=SimpleNamespace(send=reply))
             await cmd.callback(cmd.binding, interaction, *CASES[name])
-            interaction.response.defer.assert_awaited_once_with(ephemeral=True, thinking=True)
+            interaction.response.defer.assert_awaited_once_with(ephemeral=False, thinking=True)
+            assert reply.await_args.kwargs["ephemeral"] is False
         else:
             cmd = app.get_command(name)
             ctx = SimpleNamespace(author=ACTOR, guild=guild, interaction=None,

@@ -49,7 +49,7 @@ class Admin(commands.Cog):
         action: str,
         amount: int = 0,
     ) -> None:
-        await interaction.response.defer(ephemeral=True, thinking=True)
+        await interaction.response.defer(ephemeral=False, thinking=True)
         try:
             if action in {"grant", "remove"} and amount <= 0:
                 raise ValueError("Зоосны дүнг эерэг бүхэл тоогоор оруулна уу")
@@ -87,7 +87,7 @@ class Admin(commands.Cog):
         await interaction.followup.send(
             "✦ **Aether Admin: Economy**",
             embed=_embed("✦ Admin Economy", lines),
-            ephemeral=True,
+            ephemeral=False,
         )
 
     @admin.command(name="jail", description="Хорих, суллах эсвэл төлөв харах")
@@ -106,7 +106,7 @@ class Admin(commands.Cog):
         bail: int | None = None,
         reason: str = "admin",
     ) -> None:
-        await interaction.response.defer(ephemeral=True, thinking=True)
+        await interaction.response.defer(ephemeral=False, thinking=True)
         try:
             if action == "imprison":
                 result = await self.bot.jail.imprison(
@@ -142,7 +142,7 @@ class Admin(commands.Cog):
             await respond_error(interaction, AetherError(f"✦ {exc}."))
             return
         await interaction.followup.send(
-            embed=_embed("✦ Admin Jail", lines), ephemeral=True
+            embed=_embed("✦ Admin Jail", lines), ephemeral=False
         )
 
     @admin.command(name="shop", description="Тоглогчид бараа өгөх")
@@ -154,7 +154,7 @@ class Admin(commands.Cog):
         item_id: str,
         quantity: int = 1,
     ) -> None:
-        await interaction.response.defer(ephemeral=True, thinking=True)
+        await interaction.response.defer(ephemeral=False, thinking=True)
         try:
             await self.bot.shop.grant_item(member.id, item_id, quantity)
         except AetherError as exc:
@@ -169,7 +169,7 @@ class Admin(commands.Cog):
                     ("📦 Quantity", str(quantity)),
                 ],
             ),
-            ephemeral=True,
+            ephemeral=False,
         )
 
     @admin.command(name="skill", description="Чадварын оноо болон чадварыг удирдах")
@@ -185,7 +185,7 @@ class Admin(commands.Cog):
         action: str,
         amount: int = 1,
     ) -> None:
-        await interaction.response.defer(ephemeral=True, thinking=True)
+        await interaction.response.defer(ephemeral=False, thinking=True)
         try:
             if action == "grant_sp":
                 if amount < 1:
@@ -211,7 +211,7 @@ class Admin(commands.Cog):
             await respond_error(interaction, AetherError(f"✦ {exc}."))
             return
         await interaction.followup.send(
-            embed=_embed("✦ Admin Skill", lines), ephemeral=True
+            embed=_embed("✦ Admin Skill", lines), ephemeral=False
         )
 
     @admin.command(name="config", description="Серверийн тохиргоог өөрчлөх")
@@ -227,7 +227,7 @@ class Admin(commands.Cog):
         key: str,
         value: str,
     ) -> None:
-        await interaction.response.defer(ephemeral=True, thinking=True)
+        await interaction.response.defer(ephemeral=False, thinking=True)
         if interaction.guild is None:
             await respond_error(interaction, AetherError("✦ Guild контекст байхгүй."))
             return
@@ -258,7 +258,7 @@ class Admin(commands.Cog):
             ))
             return
         await interaction.followup.send(
-            embed=_embed("✦ Admin Config", lines), ephemeral=True
+            embed=_embed("✦ Admin Config", lines), ephemeral=False
         )
 
 
