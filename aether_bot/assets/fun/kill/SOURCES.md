@@ -1,7 +1,22 @@
 Anime GIF sources
 
 - kill-01.gif https://giphy.com/gifs/funny-anime-cukVTCemUG0kU
-- kill-02.gif https://giphy.com/gifs/xBZ2blnSq7yvbaOD1a
+- kill-02.gif https://giphy.com/gifs/gkC8aSZpZoF0G6EdZ8
 - kill-03.gif https://giphy.com/gifs/meme-pillow-cursed-technique-u4G75tJV0RtqJWjrpg
 - kill-04.gif https://giphy.com/gifs/mahoraga-meme-jujitsu-kaisen-iDjHbxB0hBETsPeA48
 - kill-05.gif https://giphy.com/gifs/naruto-shippuden-bleach-nzp4suTaR5fJS
+- kill-06.gif https://giphy.com/gifs/IRuCgM18tIlRC
+- kill-07.gif https://giphy.com/gifs/W22Cc3e29sLdIlbQcE
+- kill-08.gif https://giphy.com/gifs/myVuWJswYhUbsciZxp
+- kill-09.gif https://giphy.com/gifs/NY3tXwOBUwQYq7lbXx
+- kill-10.gif https://giphy.com/gifs/bj3G8Qe75ERGesE3cu
+- kill-11.gif https://giphy.com/gifs/l3fQeGeJ6M3BiVwBi
+- kill-12.gif https://giphy.com/gifs/13SRQ3BrtlBurS
+- kill-13.gif https://giphy.com/gifs/cxmjDjmEdtFTDVTYLq
+- kill-14.gif https://giphy.com/gifs/u04twPXMGqajK
+- kill-15.gif https://giphy.com/gifs/3ohzdDRYentEsr4OzK
+- kill-16.gif https://giphy.com/gifs/AhuULvcupAMCbsMmDI
+- kill-17.gif https://giphy.com/gifs/12n2skyAAjOGhq
+- kill-18.gif https://giphy.com/gifs/SHdljrmCggNdzvb3Wk
+- kill-19.gif https://giphy.com/gifs/1QXBllMyrIqRO
+- kill-20.gif https://giphy.com/gifs/l4Ep9lz3FSszY9sqI
