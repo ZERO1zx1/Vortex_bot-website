@@ -6,10 +6,9 @@ import random
 from contextlib import closing
 from pathlib import Path
 
+import config
 import discord
 from discord.ext import commands
-
-import config
 
 REACTION_TEXT = {
     "kill": "⚔️ тулаанд дуудав",
@@ -54,6 +53,10 @@ def reaction(action: str) -> commands.Command:
     ) -> None:
         await self._react(ctx, action, member)
 
+    # discord.py detects Cog methods from __qualname__. Factory-created callbacks
+    # otherwise leave ctx in the parsed user arguments and reject bare commands.
+    invoke.__name__ = action
+    invoke.__qualname__ = f"Fun.{action}"
     return commands.command(name=action)(invoke)
 
 

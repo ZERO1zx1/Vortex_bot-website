@@ -25,3 +25,9 @@ def test_each_reaction_plays_each_clip_once_per_cycle() -> None:
         assert len(set(first)) == len(set(second)) == 20
         assert first[-1] != second[0]
         assert set(first) == set(second)
+
+
+def test_reaction_commands_do_not_parse_context_as_user_argument() -> None:
+    for action in REACTION_TEXT:
+        command = getattr(Fun, action)
+        assert list(command.params) == ["member"]
