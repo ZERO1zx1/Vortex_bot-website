@@ -60,6 +60,7 @@ class MinefieldView(AetherView):
 
     def _make_reveal(self, tile: int):
         async def reveal(interaction: discord.Interaction) -> None:
+            await interaction.response.defer()
             state = await self.service.reveal(self.author_id, self.state.game_id, tile)
             self.state = state
             self._sync()
@@ -72,6 +73,7 @@ class MinefieldView(AetherView):
         return reveal
 
     async def _on_cashout(self, interaction: discord.Interaction) -> None:
+        await interaction.response.defer()
         state = await self.service.cashout(self.author_id, self.state.game_id)
         self.state = state
         self._sync()

@@ -52,6 +52,7 @@ class BlackjackView(AetherView):
     async def hit_button(
         self, interaction: discord.Interaction, button: discord.ui.Button[Any]
     ) -> None:
+        await interaction.response.defer()
         self.state = await self.service.hit(interaction.user.id, self.state.game_id)
         await self._update_panel(interaction)
 
@@ -63,6 +64,7 @@ class BlackjackView(AetherView):
     async def stand_button(
         self, interaction: discord.Interaction, button: discord.ui.Button[Any]
     ) -> None:
+        await interaction.response.defer()
         self.state = await self.service.stand(interaction.user.id, self.state.game_id)
         await self._update_panel(interaction)
 
@@ -74,6 +76,7 @@ class BlackjackView(AetherView):
     async def double_button(
         self, interaction: discord.Interaction, button: discord.ui.Button[Any]
     ) -> None:
+        await interaction.response.defer()
         self.state = await self.service.double(interaction.user.id, self.state.game_id)
         await self._update_panel(interaction)
 
