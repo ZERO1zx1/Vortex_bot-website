@@ -39,3 +39,8 @@ ALTER TABLE character_wishes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE character_rolls ENABLE ROW LEVEL SECURITY;
 ALTER TABLE character_gifts ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON character_collection, character_wishes, character_rolls, character_gifts FROM anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON character_collection, character_wishes, character_rolls, character_gifts TO aether_runtime;
+CREATE POLICY aether_bot_access ON character_collection FOR ALL TO aether_runtime USING (true) WITH CHECK (true);
+CREATE POLICY aether_bot_access ON character_wishes FOR ALL TO aether_runtime USING (true) WITH CHECK (true);
+CREATE POLICY aether_bot_access ON character_rolls FOR ALL TO aether_runtime USING (true) WITH CHECK (true);
+CREATE POLICY aether_bot_access ON character_gifts FOR ALL TO aether_runtime USING (true) WITH CHECK (true);
