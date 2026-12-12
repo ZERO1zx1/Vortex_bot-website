@@ -45,6 +45,8 @@ CASES = {
             "npc",
             "story",
             "materials",
+            "enemies",
+            "combat",
             "hunt",
             "fish",
             "boss",
@@ -105,6 +107,14 @@ CASES = {
     "giftchar": (PARTNER, "naruto"),
     "start": ("vanguard",),
     "travel": ("cyber-ruins",),
+    "fight": ("street-drone",),
+    "attack": (),
+    "defend": (),
+    "ability": (),
+    "flee": (),
+    "challenge": (PARTNER,),
+    "accept": ("",),
+    "combatlog": ("",),
 }
 
 
@@ -138,8 +148,23 @@ async def test_registered_command_response(name, db, monkeypatch):
             await app.character_repo.add_copy(ACTOR.id, "naruto")
         if name == "bail":
             await app.jail.imprison(ACTOR.id, minutes=5, bail_cost=50)
-        if name in {"travel", "explore", "npc"}:
+        if name in {"travel", "explore", "npc", "enemies", "fight"}:
             await app.world.start(ACTOR.id, "vanguard")
+        if name in {"challenge", "accept", "combatlog"}:
+            await app.world.start(ACTOR.id, "vanguard")
+            await app.world.start(PARTNER.id, "ranger")
+        arguments = CASES[name]
+        if name in {"attack", "defend", "ability", "flee"}:
+            await app.world.start(ACTOR.id, "vanguard")
+            await app.combat.start_pve(ACTOR.id, "street-drone", 900011, "Ari")
+        if name == "accept":
+            session_id = await app.combat.challenge(PARTNER.id, ACTOR.id, 900022)
+            arguments = (session_id,)
+        if name == "combatlog":
+            session_id = await app.combat.challenge(PARTNER.id, ACTOR.id, 900023)
+            await app.combat.accept(session_id, ACTOR.id, 900024, "Ari")
+            await app.combat.act(session_id, PARTNER.id, 900025, "flee")
+            arguments = (session_id,)
         guild = SimpleNamespace(id=33)
         reply = AsyncMock()
         if name.startswith("admin_"):
@@ -149,7 +174,7 @@ async def test_registered_command_response(name, db, monkeypatch):
                 response=SimpleNamespace(defer=AsyncMock()),
                 followup=SimpleNamespace(send=reply),
             )
-            await cmd.callback(cmd.binding, interaction, *CASES[name])
+            await cmd.callback(cmd.binding, interaction, *arguments)
             interaction.response.defer.assert_awaited_once_with(
                 ephemeral=False, thinking=True
             )
@@ -164,7 +189,7 @@ async def test_registered_command_response(name, db, monkeypatch):
                 message=SimpleNamespace(id=100000 + ACTOR.id),
                 reply=reply,
             )
-            await cmd.callback(cmd.cog, ctx, *CASES[name])
+            await cmd.callback(cmd.cog, ctx, *arguments)
         reply.assert_awaited_once()
         assert isinstance(reply.await_args.kwargs.get("embed"), discord.Embed)
     finally:

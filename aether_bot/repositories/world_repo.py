@@ -108,3 +108,12 @@ class WorldRepository:
             "WHERE user_id = ? ORDER BY material_id",
             (user_id,),
         )
+
+    async def pending_experience(self) -> list[Row]:
+        return await self.db.fetchall(
+            "SELECT e.message_id, e.user_id, e.xp_awarded "
+            "FROM world_encounters e LEFT JOIN xp_awards x "
+            "ON x.idempotency_key = ('world-explore:' || CAST(e.user_id AS TEXT) || ':' || "
+            "CAST(e.message_id AS TEXT)) WHERE x.idempotency_key IS NULL "
+            "ORDER BY e.created_at, e.message_id"
+        )

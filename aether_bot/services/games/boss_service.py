@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import random
+import re
 from dataclasses import dataclass
 from typing import Any
 
@@ -56,7 +57,24 @@ class BossDef:
 
 
 def load_bosses() -> list[BossDef]:
-    return [BossDef.from_dict(row) for row in load_dict("rpg/bosses.json")["bosses"]]
+    bosses = [BossDef.from_dict(row) for row in load_dict("rpg/bosses.json")["bosses"]]
+    identifiers = [item.boss_id for item in bosses]
+    if len(identifiers) != len(set(identifiers)):
+        raise ValueError("Boss IDs must be unique")
+    for boss in bosses:
+        if (
+            re.fullmatch(r"[a-z0-9]+(?:_[a-z0-9]+)*", boss.boss_id) is None
+            or not boss.name.strip()
+            or not boss.icon.strip()
+            or boss.min_level < 1
+            or boss.min_level > config.MAX_LEVEL
+            or boss.hp <= 0
+            or boss.attack <= 0
+            or boss.coin_reward < 0
+            or boss.xp_reward < 0
+        ):
+            raise ValueError(f"Boss reward or definition is invalid: {boss.boss_id}")
+    return bosses
 
 
 @dataclass(frozen=True, slots=True)

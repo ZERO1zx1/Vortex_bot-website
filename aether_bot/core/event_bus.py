@@ -41,6 +41,7 @@ class XPGained(Event):
     amount: int
     source: str  # 'chat' | 'work' | 'daily' | 'casino' | 'duel' | 'adventure'
     multiplier: float = 1.0
+    idempotency_key: str | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -50,6 +51,7 @@ class LevelUp(Event):
     new_level: int
     skill_points_awarded: int
     coins_awarded: int
+    idempotency_key: str | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

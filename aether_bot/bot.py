@@ -42,6 +42,7 @@ from services.economy.wager_recovery import WagerRecoveryService
 from services.economy.wallet_service import WalletService
 from services.games.adventure_service import AdventureService
 from services.games.boss_service import BossService
+from services.games.combat_service import CombatService
 from services.games.duel_service import DuelService
 from services.games.hunt_fish_service import HuntFishService
 from services.rpg.character_service import CharacterService
@@ -78,6 +79,7 @@ COGS = (
     "cogs.games.adventure",
     "cogs.games.hunt_fish",
     "cogs.games.boss",
+    "cogs.games.combat",
 )
 
 
@@ -120,6 +122,12 @@ class AetherBot(commands.Bot):
             users=self.user_repo,
             world=self.world_repo,
             cooldowns=self.cooldowns,
+            event_bus=self.event_bus,
+        )
+        self.combat = CombatService(
+            self.db,
+            world=self.world,
+            users=self.user_repo,
             event_bus=self.event_bus,
         )
         self.shop_repo = ShopRepository(self.db)
@@ -284,6 +292,18 @@ class AetherBot(commands.Bot):
     async def setup_hook(self) -> None:
         await self.db.connect()
         try:
+            expired_combats = await self.combat.recover_expired()
+            if expired_combats:
+                log.warning(
+                    "Restart recovery: %s combat session хугацаа дууссан",
+                    expired_combats,
+                )
+            recovered_world_xp = await self.world.recover_pending_experience()
+            if recovered_world_xp:
+                log.warning(
+                    "Restart recovery: %s exploration XP event-ийг боловсрууллаа",
+                    recovered_world_xp,
+                )
             refunded_wagers = await self.wager_recovery.recover_open_wagers()
             if refunded_wagers:
                 log.warning(

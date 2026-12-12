@@ -22,14 +22,16 @@ from repositories.log_repo import LogRepository
 from repositories.skill_repo import SkillRepository
 from repositories.user_repo import UserRepository
 from repositories.wager_repo import WagerRepository
+from services.games import adventure_service, boss_service
 from services.games.adventure_service import AdventureService, load_dungeons
-from services.games.boss_service import BossService
+from services.games.boss_service import BossService, load_bosses
 from services.games.duel_service import DuelService
 from services.games.hunt_fish_service import (
     FISH_TABLE,
     HUNT_TABLE,
     HuntFishService,
 )
+from ui.games.boss_view import BossView
 from utils.time_utils import to_db, utcnow
 
 
@@ -86,13 +88,69 @@ async def test_adventure_success_and_failure(db: Database) -> None:
 
 
 async def test_adventure_level_gate_and_catalog(db: Database) -> None:
-    assert len(load_dungeons()) == 4
+    dungeons = load_dungeons()
+    assert len(dungeons) >= 20
+    assert len({item.dungeon_id for item in dungeons}) == len(dungeons)
+    assert all(0 <= item.danger < 1 for item in dungeons)
+    assert all(item.min_reward <= item.max_reward for item in dungeons)
     service = AdventureService(db)
     with pytest.raises(DungeonNotFoundError):
         await service.explore(1, "astral_gate")
     with pytest.raises(DungeonNotFoundError):
         await service.explore(1, "unknown")
     assert [d.dungeon_id for d in service.dungeons_for(1)] == ["neon_cavern"]
+
+
+def test_boss_catalog_has_fifteen_unique_progression_entries() -> None:
+    bosses = load_bosses()
+
+    assert len(bosses) >= 15
+    assert len({boss.boss_id for boss in bosses}) == len(bosses)
+    assert all(boss.hp > 0 and boss.attack > 0 for boss in bosses)
+
+
+def test_dungeon_loader_rejects_duplicate_catalog_ids(monkeypatch) -> None:
+    dungeon = {
+        "dungeon_id": "test_vault",
+        "name": "Test Vault",
+        "icon": "🏚️",
+        "description": "A test location.",
+        "min_level": 1,
+        "danger": 0.2,
+        "min_reward": 10,
+        "max_reward": 20,
+        "xp": 5,
+    }
+    monkeypatch.setattr(
+        adventure_service, "load_dict", lambda _: {"dungeons": [dungeon, dungeon]}
+    )
+
+    with pytest.raises(ValueError, match="unique"):
+        adventure_service.load_dungeons()
+
+
+def test_boss_loader_rejects_invalid_reward_values(monkeypatch) -> None:
+    boss = {
+        "boss_id": "test_boss",
+        "name": "Test Boss",
+        "icon": "👹",
+        "description": "A test boss.",
+        "min_level": 1,
+        "hp": 100,
+        "attack": 10,
+        "coin_reward": -1,
+        "xp_reward": 5,
+    }
+    monkeypatch.setattr(boss_service, "load_dict", lambda _: {"bosses": [boss]})
+
+    with pytest.raises(ValueError, match="reward"):
+        boss_service.load_bosses()
+
+
+async def test_boss_selector_contains_only_level_unlocked_bosses(db: Database) -> None:
+    view = BossView(["chrome_wyrm"], BossService(db), "Ari")
+
+    assert {option.value for option in view.select.options} == {"chrome_wyrm"}
 
 
 # ── Hunt / Fish ──────────────────────────────────────────────────────────

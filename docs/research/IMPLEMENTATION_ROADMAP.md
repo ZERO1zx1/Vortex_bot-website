@@ -1,23 +1,24 @@
 # Aether 2.0 хэрэгжүүлэлтийн дараалал
 
-Энэ roadmap нь user-ийн өгсөн 12 үе шаттай дарааллыг хадгална. Бүх том feature-д
-unit, migration/integration, permission болон idempotency regression шаардана.
+Энэ roadmap нь user-ийн өгсөн 12 үе шат, дарааллыг яг хадгална. Төлөв нь
+production rollout гэсэн утга агуулахгүй; зөвхөн энэ салбарын баталгаатай
+хэрэгжилтийг тэмдэглэнэ.
 
 | Үе | Агуулга | Үр дүнгийн босго | Төлөв |
 |---|---|---|---|
-| 0. Audit + research | Суурь архитектур, CI, Postgres, API, competitor, media шалгалт | Эх сурвалжтай audit, baseline шалгалт | Дууссан; Postgres орчны хязгаар тэмдэглэсэн |
-| 1. CI stabilization | Формат, lint, type, disposable PostgreSQL migration replay | Workflow бүх шалгалтыг эхлүүлж, бүх шалгалт pass | Энэ салбарт засаж байна |
-| 2. Shared core | Guild prefix TTL cache, transaction/idempotency болон recovery суурь | Нэг message тутмын DB query багасах; crash refund давхцахгүй | Эхний хэсэг хэрэгжинэ |
-| 3. Player Hub | `a!menu`, `a!start`, `a!status`, `a!dashboard`; profile → skills/inventory | Owner check, тесттэй навигаци, хуучин command хэвээр | Эхний slice хэрэгжинэ |
-| 4. Character + world | 6 class, level 200, validated 10-region catalog, travel/discovery | Additive migration, character data хадгалах, data-driven balancing | Төлөвлөсөн |
-| 5. Combat | UI-гүй engine, enemy AI, status, combat log, persisted recovery | Seeded deterministic result, double reward үгүй, restart tests | Төлөвлөсөн; wager refund нь session continuation биш |
-| 6. Quest | EventBus progress, chain, prerequisites, claim idempotency | Эхний story/daily/weekly set + duplicate claim concurrency test | Төлөвлөсөн |
-| 7. Profession/crafting | 8 profession, resource, recipes, atomic inventory/currency | Recipe catalog validation, rollback, source/sink model | Төлөвлөсөн |
-| 8. Social | Guild, party, raid, friendship, safe trade | Role/ownership checks, paired transaction, audit history | Төлөвлөсөн |
-| 9. Collection/achievement | Collection filters/showcase, 60 achievements, titles | 100+ licensed/original definitions, legacy state preserved | Төлөвлөсөн |
-| 10. Performance/observability | p50/p95, query count, RAM, active session, startup, image size | Reproducible before/after report | Хэмжилт дутуу |
-| 11. Release | Localization, security, regression, deployment runbook | PR review; production rollout separate owner approval | Төлөвлөсөн |
+| 1. Audit + research | Бүтэн repository, CI, Postgres, Discord API, competitor, asset шалгалт | Эх сурвалжтай audit, baseline үр дүн | Хэрэгжүүлсэн; audit/research docs нэмсэн |
+| 2. CI stabilization | Формат, lint, type, disposable PostgreSQL migration replay | Workflow бүх quality check-ийг эхлүүлнэ | Workflow локалд бэлэн; GitHub CI хараахан баталгаажаагүй |
+| 3. Shared core | Wager recovery, prefix TTL cache, XP idempotency, transaction/recovery | Давхар refund/reward үгүй | Wager болон XP outbox хэсэг хэрэгжсэн; олон replica fencing үлдсэн |
+| 4. Player Hub | `a!menu`, `a!start`, `a!status`, `a!dashboard`; profile shortcuts | Owner check, legacy command хадгалах | Одоогийн help/profile view дээр суурилсан эхний slice хэрэгжсэн |
+| 5. Character + world | 6 class, level 200, 10 region, persistent discovery | Additive migration, хуучин ахиц хадгалах | Суурь хэрэгжсэн; equipment/build/prestige үлдсэн |
+| 6. Combat | PvE/PvP turn engine, enemy AI, status, action log, persistence | Timeout/restart recovery, duplicate reward, deterministic unit tests | Нэг enemy/хоёр тоглогчийн engine хэрэгжсэн; co-op, gear modifiers, wave/raid үлдсэн |
+| 7. Quest | EventBus progress, chain, prerequisite, claim idempotency | 50 quest, concurrency tests | Хийгдээгүй |
+| 8. Profession/crafting | 8 profession, resource, recipe, atomic inventory/currency | Catalog validation, rollback, source/sink model | Хийгдээгүй |
+| 9. Guild/social | Guild, party, raid, friendship, safe trade | Role/ownership checks, paired transaction, audit | Хийгдээгүй |
+| 10. Collection/achievement | 100+ licensed/original collection, 60 achievements, titles | Source manifest, legacy state, exactly-once unlock | Existing collection сайжруулалт болон achievement хөдөлгүүр хийгдээгүй |
+| 11. Performance/observability | p50/p95, query, RAM, active session, startup, image size | Давтагдах benchmark report | Хийх хэмжилт үлдсэн; одоогийн report-д missing гэж тэмдэглэсэн |
+| 12. Regression + docs + release | Localization, security, regression, deployment notes | Review хийх draft PR; production өөрчлөлт тусдаа зөвшөөрөлтэй | Локал validation/документ дуусах, draft PR үүсгэх ажил үргэлжилж байна |
 
-Эхний салбарын ажлын хязгаар нь audit-ийн баталгаатай CI болон reliability
-асуудлыг засах, мөн одоо байгаа profile view-ийг нэг Hub command-оор нээх явдал.
-Бүх Aether 2.0 системийг хэрэгжүүлсэн гэж энэ roadmap үзүүлэхгүй.
+Combat болон dungeon/boss каталогийн reward values нь economy simulation-аар
+хараахан тэнцвэржээгүй. PostgreSQL migration replay нь зөвхөн disposable CI
+service-д ажиллах зориулалттай; production database руу энэ салбараас холбогдохгүй.

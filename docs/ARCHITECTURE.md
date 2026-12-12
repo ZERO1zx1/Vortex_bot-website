@@ -15,17 +15,20 @@ cogs → ui → services → repositories → core/database
 - `repositories/` — параметртэй SQL ба мөрийг domain хэлбэрт хувиргах.
 - `core/database.py` — asyncpg pool, shared transaction, migration checksum.
 - `migrations/` — өөрчлөгдөшгүй, дараалсан PostgreSQL schema migration.
-- `data/rpg/` — class ба region-ийн schema шалгалттай JSON catalog.
+- `data/rpg/` — class, region, enemy, ability, dungeon, boss catalog.
 
 ## Runtime эхлэх урсгал
 
 1. `Database.connect()` TLS pool үүсгэж, шинэ migration-уудыг advisory lock дор
    нэг нэгээр нь хэрэглэнэ.
-2. `WagerRecoveryService` нээлттэй interactive wager-уудыг тоглоомоор нь
+2. `CombatService` хугацаа дууссан session-уудыг хааж, хүлээгдэж буй XP reward
+   outbox-ийг idempotency key-гаар хүргэнэ. `WorldService` exploration XP outbox-ийг
+   мөн сэргээнэ.
+3. `WagerRecoveryService` нээлттэй interactive wager-уудыг тоглоомоор нь
    бүлэглэж, тухайн бүлгийн бүх тоглогчид refund болон ledger төлөвийн шинэчлэлийг
    нэг transaction-д хийнэ.
-3. HTTP rate guard, cog-ууд ачаалагдаж, slash admin group sync хийгдэнэ.
-4. `AetherBot.close()` DB pool-ийг хаана.
+4. HTTP rate guard, cog-ууд ачаалагдаж, slash admin group sync хийгдэнэ.
+5. `AetherBot.close()` DB pool-ийг хаана.
 
 ## Transaction ба санхүүгийн бүртгэл
 
@@ -37,8 +40,13 @@ cogs → ui → services → repositories → core/database
 
 Blackjack, Minefield, Crash, Duel-ийн тоглох төлөв одоогоор process memory-д
 байна. `open_game_wagers` нь бүх session-ийг хадгалж сэргээхгүй: процесс дахин
-эхлэхэд үлдсэн stake-ийг буцаана. Тулааны HP, карт, мина, crash point-ийг
-үргэлжлүүлэн сэргээх нь тусдаа дараагийн шат. Одоогийн зохиомж нэг runtime
+эхлэхэд үлдсэн stake-ийг буцаана. Шинэ RPG combat нь Discord-оос тусгаарласан
+`CombatEngine`, JSON state хадгалдаг `CombatRepository`, session удирддаг
+`CombatService`-тэй. PvE болон зөвшилцсөн PvP session, ээлжийн үйлдэл, action
+message ID, XP reward outbox нэг PostgreSQL transaction-д хадгалагдана.
+15 минут идэвхгүй үед session хугацаа дуусч, оролцогчийн түгжээг суллана.
+Restart хийсний дараа хугацаа дуусаагүй session-ийг үргэлжлүүлж болно.
+Одоогийн зохиомж нэг runtime
 байхыг таамаглана; олон replica/rolling overlap-д leader fencing нэмээгүй.
 
 ## Prefix ба DB ачаалал
@@ -69,6 +77,7 @@ startup үед бүтэц ба ID давхардлыг шалгана. `a!travel
 | `003_open_game_wagers.sql` | Interactive wager-ийн open/settled/refunded ledger |
 | `004_world_profiles.sql` | Сонгосон дүрийн class/region ба нээлтийн бүртгэл; хуучин дүрийг backfill хийхгүй |
 | `005_world_exploration.sql` | Encounter-ийн давталтын хамгаалалт, story, бүсийн материалын бүртгэл |
+| `006_combat_engine.sql` | XP idempotency ledger, combat session/action/active participant/reward outbox |
 
 Аль хэдийн хэрэглэсэн migration-ийг засахгүй. Сүүлийн өөрчлөлт нь additive,
 шинэ файл. `schema_migrations` checksum зөрвөл startup зориуд алдаа өгнө.

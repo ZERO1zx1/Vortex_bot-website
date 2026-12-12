@@ -31,6 +31,7 @@ from services.economy.jail_service import JailService
 from services.economy.wallet_service import WalletService
 from services.games.adventure_service import AdventureService
 from services.games.boss_service import BossService
+from services.games.combat_service import CombatService
 from services.games.duel_service import DuelService
 from services.games.hunt_fish_service import HuntFishService
 from services.rpg.character_service import CharacterService
@@ -104,6 +105,8 @@ class AetherBotProtocol(Protocol):
     def huntfish(self) -> HuntFishService: ...
     @property
     def boss(self) -> BossService: ...
+    @property
+    def combat(self) -> CombatService: ...
 
     @property
     def tree(self) -> Any: ...

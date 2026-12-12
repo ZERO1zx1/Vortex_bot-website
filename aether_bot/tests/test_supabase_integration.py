@@ -53,7 +53,7 @@ async def test_fresh_supabase_schema_and_seed() -> None:
 
     async with Database(test_url, migrations_dir=config.MIGRATIONS_DIR, ssl=ssl) as db:
         assert await db.fetchval("SELECT COUNT(*) FROM shop_items") == 6
-        assert await db.fetchval("SELECT COUNT(*) FROM schema_migrations") == 5
+        assert await db.fetchval("SELECT COUNT(*) FROM schema_migrations") == 6
         assert await db.fetchval("SELECT COUNT(*) FROM open_game_wagers") == 0
         assert (
             await db.fetchval(
@@ -67,6 +67,11 @@ async def test_fresh_supabase_schema_and_seed() -> None:
             "player_discoveries",
             "player_materials",
             "world_encounters",
+            "xp_awards",
+            "combat_sessions",
+            "active_combatants",
+            "combat_actions",
+            "combat_rewards",
         ):
             assert (
                 await db.fetchval(
@@ -74,6 +79,28 @@ async def test_fresh_supabase_schema_and_seed() -> None:
                     (table,),
                 )
                 is True
+            )
+        expected_privileges = (
+            ("xp_awards", "SELECT", True),
+            ("xp_awards", "INSERT", True),
+            ("xp_awards", "UPDATE", False),
+            ("combat_sessions", "UPDATE", True),
+            ("combat_sessions", "DELETE", False),
+            ("active_combatants", "DELETE", True),
+            ("active_combatants", "UPDATE", False),
+            ("combat_actions", "INSERT", True),
+            ("combat_actions", "UPDATE", False),
+            ("combat_actions", "DELETE", False),
+            ("combat_rewards", "UPDATE", True),
+            ("combat_rewards", "DELETE", False),
+        )
+        for table, privilege, expected in expected_privileges:
+            assert (
+                await db.fetchval(
+                    "SELECT has_table_privilege(?, ?, ?)",
+                    ("aether_runtime", f"public.{table}", privilege),
+                )
+                is expected
             )
         assert (
             await db.fetchval(

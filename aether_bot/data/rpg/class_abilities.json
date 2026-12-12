@@ -1,0 +1,8 @@
+[
+  {"id":"shield-bash","class_id":"vanguard","name":"Shield Bash","description":"Хүчтэй цохилт өгч дайсныг нэг ээлж саатуулна.","mana_cost":12,"power":2.2,"element":"neutral","effect":"stun","cooldown_rounds":2},
+  {"id":"umbral-cut","class_id":"assassin","name":"Umbral Cut","description":"Сүүдрийн огтлолт өгч дайсанд хоёр ээлжийн bleed тавина.","mana_cost":14,"power":2.0,"element":"shadow","effect":"bleed","cooldown_rounds":2},
+  {"id":"aether-bolt","class_id":"arcanist","name":"Aether Bolt","description":"Aether цацраг илгээж дайсны довтолгоог сулруулна.","mana_cost":18,"power":2.2,"element":"arcane","effect":"weaken","cooldown_rounds":2},
+  {"id":"sanctuary","class_id":"guardian","name":"Sanctuary","description":"Өөрийгөө эдгээж, дараагийн цохилтыг хаана.","mana_cost":16,"power":0.0,"element":"light","effect":"heal_guard","cooldown_rounds":3},
+  {"id":"piercing-shot","class_id":"ranger","name":"Piercing Shot","description":"Байны хамгаалалтыг үл тоон онож, хүнд цохилт өгнө.","mana_cost":12,"power":2.0,"element":"nature","effect":"pierce","cooldown_rounds":2},
+  {"id":"overload","class_id":"technomancer","name":"Overload","description":"Цахилгаан цохилт өгч дайсны хамгаалалтыг сулруулна.","mana_cost":18,"power":1.8,"element":"tech","effect":"weaken","cooldown_rounds":2}
+]

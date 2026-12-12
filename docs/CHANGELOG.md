@@ -19,6 +19,12 @@
 - Бүс тус бүрийн NPC, story scene, 20 resource, 20 enemy definition, hidden
   location; cooldown-той, message ID-аар давтагдахгүй `a!explore`, `a!npc`,
   `a!story`, `a!materials`.
+- Persistent PvE болон зөвшилцсөн PvP turn-based combat, class ability,
+  status effects, enemy AI, action log, restart resume, 15 минутын timeout;
+  XP reward outbox болон idempotency ledger.
+- 50 region enemy, 20 dungeon, 15 original world boss catalog; `a!enemies`,
+  `a!fight`, `a!combat`, `a!attack`, `a!defend`, `a!ability`, `a!flee`,
+  `a!challenge`, `a!accept`, `a!combatlog`.
 - Үндсэн `docs/` deliverables ба research баримтууд.
 
 ### Зассан
@@ -30,6 +36,6 @@
 
 ### Хийгдээгүй
 
-Class-specific combat, quest/profession/guild/party/marketplace/achievement
-хөдөлгүүр, full combat session persistence, media optimization болон
-production rollout.
+Combat co-op/raid wave, equipment modifiers, quest/profession/guild/party/
+marketplace/achievement хөдөлгүүр, economy simulation, media optimization,
+CI-д remote migration replay нотолгоо болон production rollout.

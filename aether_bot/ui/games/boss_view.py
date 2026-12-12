@@ -33,6 +33,7 @@ class BossView(AetherView):
                 description=f"HP {boss.hp:,} · +{boss.coin_reward:,} ⛃"[:100],
             )
             for boss in BossView.available_bosses()
+            if boss.boss_id in self.boss_ids
         ]
         if options:
             self.select: discord.ui.Select[Any] = discord.ui.Select(

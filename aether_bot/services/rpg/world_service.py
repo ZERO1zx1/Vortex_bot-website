@@ -313,6 +313,25 @@ class WorldService:
             if str(row["material_id"]) in RESOURCE_BY_ID
         ]
 
+    async def recover_pending_experience(self) -> int:
+        if self.bus is None:
+            return 0
+        pending = await self.world.pending_experience()
+        recovered = 0
+        for row in pending:
+            user_id = int(row["user_id"])
+            message_id = int(row["message_id"])
+            successes = await self.bus.publish(
+                XPGained(
+                    user_id=user_id,
+                    amount=int(row["xp_awarded"]),
+                    source="world_explore",
+                    idempotency_key=f"world-explore:{user_id}:{message_id}",
+                )
+            )
+            recovered += int(successes > 0)
+        return recovered
+
     async def start(
         self, user_id: int, class_id: str, region_id: str = "neon-district"
     ) -> PlayerProfile:
@@ -379,6 +398,7 @@ class WorldService:
 
     async def explore(self, user_id: int, message_id: int) -> ExplorationResult:
         story_scene: str | None = None
+        xp_event_amount = 0
         result: ExplorationResult | None = None
         async with user_lock(user_id), self.db.transaction():
             await self.db.advisory_xact_lock(user_id)
@@ -391,6 +411,7 @@ class WorldService:
                 region_id = str(previous["region_id"])
                 encounter_type = str(previous["encounter_type"])
                 encounter_id = str(previous["encounter_id"])
+                xp_event_amount = int(previous["xp_awarded"])
                 text, material_id = self._encounter_text(
                     CONTENT_BY_REGION[region_id], encounter_type, encounter_id
                 )
@@ -439,6 +460,7 @@ class WorldService:
                     await self.world.add_material(user_id, material_id, 1)
 
                 xp_awarded = config.WORLD_EXPLORE_XP
+                xp_event_amount = xp_awarded
                 await self.cooldowns.set_for(
                     user_id,
                     "world_explore",
@@ -463,34 +485,35 @@ class WorldService:
                 )
 
         assert result is not None
-        if result.replayed:
-            return result
         if self.bus is not None:
-            await self.bus.publish(
-                WorldEncountered(
-                    user_id=user_id,
-                    region_id=result.region_id,
-                    encounter_type=result.encounter_type,
-                    encounter_id=result.encounter_id,
-                )
-            )
-            if result.material_id is not None:
+            if not result.replayed:
                 await self.bus.publish(
-                    ResourceCollected(
-                        user_id=user_id, resource_id=result.material_id, amount=1
+                    WorldEncountered(
+                        user_id=user_id,
+                        region_id=result.region_id,
+                        encounter_type=result.encounter_type,
+                        encounter_id=result.encounter_id,
                     )
                 )
-            if result.story_scene is not None:
+                if result.material_id is not None:
+                    await self.bus.publish(
+                        ResourceCollected(
+                            user_id=user_id, resource_id=result.material_id, amount=1
+                        )
+                    )
+                if result.story_scene is not None:
+                    await self.bus.publish(
+                        StoryDiscovered(user_id=user_id, region_id=result.region_id)
+                    )
+            if xp_event_amount:
                 await self.bus.publish(
-                    StoryDiscovered(user_id=user_id, region_id=result.region_id)
+                    XPGained(
+                        user_id=user_id,
+                        amount=xp_event_amount,
+                        source="world_explore",
+                        idempotency_key=f"world-explore:{user_id}:{message_id}",
+                    )
                 )
-            await self.bus.publish(
-                XPGained(
-                    user_id=user_id,
-                    amount=result.xp_awarded,
-                    source="world_explore",
-                )
-            )
         return result
 
     @staticmethod

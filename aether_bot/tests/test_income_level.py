@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock
 import pytest
 
 from core.database import Database
-from core.event_bus import EventBus
+from core.event_bus import EventBus, XPGained
 from core.exceptions import ActionCooldownError, JobNotFoundError
 from repositories.log_repo import LogRepository
 from repositories.user_repo import UserRepository
@@ -88,6 +88,34 @@ async def test_level_up_awards_sp_and_coins(db: Database) -> None:
     assert user and user.level == 2  # type: ignore[union-attr]
     assert user and user.skill_points == 2  # type: ignore[union-attr]
     assert user and user.wallet == 900  # type: ignore[union-attr]
+
+
+async def test_idempotent_xp_event_cannot_award_twice(db: Database) -> None:
+    users = UserRepository(db)
+    bus = EventBus()
+    level = LevelService(db, users=users, event_bus=bus)
+    level.subscribe(bus)
+    event = XPGained(
+        user_id=77,
+        amount=100,
+        source="combat",
+        idempotency_key="combat:test-session:77",
+    )
+
+    assert await bus.publish(event) == 1
+    assert await bus.publish(event) == 1
+    user = await users.get(77)
+    assert user is not None
+    assert (user.level, user.xp, user.skill_points, user.wallet) == (2, 0, 2, 900)
+    assert await db.fetchval("SELECT COUNT(*) FROM xp_awards") == 1
+
+    with pytest.raises(ValueError, match="өөр XP event"):
+        await level.award_xp(
+            77,
+            101,
+            source="combat",
+            idempotency_key="combat:test-session:77",
+        )
 
 
 async def test_level_progress(db: Database) -> None:

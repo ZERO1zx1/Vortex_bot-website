@@ -34,6 +34,7 @@ EXPECTED_COGS = {
     "Adventure",
     "HuntFish",
     "Boss",
+    "Combat",
 }
 
 
@@ -91,6 +92,16 @@ async def test_bot_loads_all_cogs(tmp_path: Path, monkeypatch) -> None:
             "npc",
             "story",
             "materials",
+            "enemies",
+            "fight",
+            "combat",
+            "attack",
+            "defend",
+            "ability",
+            "flee",
+            "challenge",
+            "accept",
+            "combatlog",
         } <= names
         assert {
             "help",

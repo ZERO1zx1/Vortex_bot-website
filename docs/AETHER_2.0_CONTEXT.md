@@ -31,17 +31,22 @@
 9. Зургаан JSON class, 10 түвшинтэй region, persistent travel/discovery,
    NPC/story/hidden location, 20 enemy/resource definition, idempotent explore.
 10. `a!start` нь class сонгох onboarding; меню `a!menu`/`a!help` дээр хэвээр.
+11. Persistent combat engine: 50 enemy, 6 class ability, PvE, зөвшилцсөн PvP,
+    turn/status/element/AI/log, action message idempotency, 15 минутын timeout,
+    restart resume, exactly-once XP outbox. `a!enemies`, `a!fight`, `a!combat`,
+    `a!attack`, `a!defend`, `a!ability`, `a!flee`, `a!challenge`, `a!accept`,
+    `a!combatlog`.
+12. Dungeon catalog 20, world boss catalog 15; unlocked boss-уудын selector.
+    Эдгээр нь existing adventure roll ба shared boss service-ээр тоглоно.
 
 ## Баталгаатай үлдсэн ажил
 
 - CI-ийн PostgreSQL migration replay-г GitHub Actions дээр баталгаажуулах.
 - `TEST_REPORT.md`-ийн эцсийн локал/remote үр дүнг бөглөх.
-- `aether_bot/docs/ARCHITECTURE.md` хуучин architecture snapshot байж магадгүй;
-  root `docs/ARCHITECTURE.md`-г canonical баримт болгох.
-- Complete session persistence/restart resume болон олон replica leader
-  fencing.
-- Region enemy-г combat engine-тэй холбох; quest, 8 profession/crafting,
-  guild/party/trade, collection 100+, achievements 60+.
+- Co-op/multi-enemy combat, equipment modifiers, multi-wave dungeon/raid,
+  PostgreSQL cross-process contention and leader fencing.
+- Quest (50+), 8 profession/crafting, guild/party/trade, collection 100+,
+  achievements 60+, economy simulation, performance/media benchmarks.
 - Performance report-д command latency, RAM, startup, Docker хэмжээ болон
   media compression benchmark нэмэх.
 - Draft PR нээж, review/CI-ийн хариуг баримтжуулах; merge/deploy хийхгүй.
