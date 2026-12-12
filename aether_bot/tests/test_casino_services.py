@@ -376,6 +376,7 @@ async def test_lottery_resumes_outstanding_tickets_after_restart(db: Database) -
     with pytest.raises(ValidationError):
         await first.buy(1, 1, round_id=bought.round_id)
 
+
 @pytest.mark.parametrize("game", ["blackjack", "minefield", "crash"])
 async def test_concurrent_settlement_pays_once(db, game):
     if game == "blackjack":

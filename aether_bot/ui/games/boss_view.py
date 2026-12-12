@@ -60,23 +60,27 @@ class BossView(AetherView):
         status = await self.service.status(self.selected)
         await refresh_panel(interaction, embed=boss_status_embed(status), view=self)
 
-    async def _attack(
-        self, interaction: discord.Interaction, *, move: str
-    ) -> None:
+    async def _attack(self, interaction: discord.Interaction, *, move: str) -> None:
         if self.selected is None:
             await interaction.response.send_message("✦ Boss сонгохгүй байна.")
             return
         await interaction.response.defer()
         try:
             attack = await self.service.attack(
-                interaction.user.id, self.selected, use_skill=move == "skill", defend=move == "defend"
+                interaction.user.id,
+                self.selected,
+                use_skill=move == "skill",
+                defend=move == "defend",
             )
         except AetherError as exc:
             await respond_error(interaction, exc)
             return
         embed = boss_attack_embed(attack, interaction.user.display_name)
         if move == "defend":
-            embed.add_field(name="Одон хаалт", value=f"Довтолгоог хааж сөрөн цохилоо. Дахин оролцох хүртэл {attack.cooldown_sec // 60} минут.")
+            embed.add_field(
+                name="Одон хаалт",
+                value=f"Довтолгоог хааж сөрөн цохилоо. Дахин оролцох хүртэл {attack.cooldown_sec // 60} минут.",
+            )
         await show_move(interaction, "boss", move, embed, self)
 
     @discord.ui.button(
@@ -99,7 +103,11 @@ class BossView(AetherView):
     ) -> None:
         await self._attack(interaction, move="skill")
 
-    @discord.ui.button(label="🛡️ Одон хаалт", style=discord.ButtonStyle.secondary, custom_id="boss_guard")
+    @discord.ui.button(
+        label="🛡️ Одон хаалт",
+        style=discord.ButtonStyle.secondary,
+        custom_id="boss_guard",
+    )
     async def guard_button(
         self, interaction: discord.Interaction, button: discord.ui.Button[Any]
     ) -> None:

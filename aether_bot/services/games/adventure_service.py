@@ -90,7 +90,9 @@ class AdventureService:
     def dungeons_for(level: int) -> list[DungeonDef]:
         return [dungeon for dungeon in load_dungeons() if level >= dungeon.min_level]
 
-    async def explore(self, user_id: int, dungeon_id: str, *, burst: bool = False) -> AdventureResult:
+    async def explore(
+        self, user_id: int, dungeon_id: str, *, burst: bool = False
+    ) -> AdventureResult:
         dungeon = next(
             (item for item in load_dungeons() if item.dungeon_id == dungeon_id.lower()),
             None,

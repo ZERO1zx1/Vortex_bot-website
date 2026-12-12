@@ -33,6 +33,7 @@ async def check_not_jailed(ctx: commands.Context[Any]) -> bool:
 
 def not_jailed() -> Any:
     """Prefix командыг шоронгоос хамгаалах decorator."""
+
     async def predicate(ctx: commands.Context[Any]) -> bool:
         try:
             return await check_not_jailed(ctx)

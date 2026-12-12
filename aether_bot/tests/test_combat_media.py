@@ -14,7 +14,7 @@ from ui.games.combat_media import show_move
 @pytest.mark.parametrize("move", ["attack", "defend", "skill"])
 async def test_move_replaces_previous_clip(group: str, move: str) -> None:
     async def check_upload(*, embed, attachments, view):
-        clip, = attachments
+        (clip,) = attachments
         assert clip.fp.read(3) == b"GIF"
         assert f"/{group}/{move}/{group}-{move}-" in str(clip.fp.name)
         assert embed.image.url == f"attachment://{clip.filename}"
@@ -24,7 +24,13 @@ async def test_move_replaces_previous_clip(group: str, move: str) -> None:
         app_permissions=discord.Permissions(attach_files=True),
         edit_original_response=AsyncMock(side_effect=check_upload),
     )
-    await show_move(cast(discord.Interaction, interaction), group, move, discord.Embed(), discord.ui.View())
+    await show_move(
+        cast(discord.Interaction, interaction),
+        group,
+        move,
+        discord.Embed(),
+        discord.ui.View(),
+    )
     interaction.edit_original_response.assert_awaited_once()
 
 

@@ -36,11 +36,13 @@ class Admin(commands.Cog):
         self.bot: AetherBotProtocol = bot  # type: ignore[assignment]
 
     @admin.command(name="economy", description="Зоос өгөх, хасах эсвэл үлдэгдэл харах")
-    @app_commands.choices(action=[
-        app_commands.Choice(name="Зоос өгөх", value="grant"),
-        app_commands.Choice(name="Зоос хасах", value="remove"),
-        app_commands.Choice(name="Үлдэгдэл харах", value="balance"),
-    ])
+    @app_commands.choices(
+        action=[
+            app_commands.Choice(name="Зоос өгөх", value="grant"),
+            app_commands.Choice(name="Зоос хасах", value="remove"),
+            app_commands.Choice(name="Үлдэгдэл харах", value="balance"),
+        ]
+    )
     @is_admin()
     async def admin_economy(
         self,
@@ -91,11 +93,13 @@ class Admin(commands.Cog):
         )
 
     @admin.command(name="jail", description="Хорих, суллах эсвэл төлөв харах")
-    @app_commands.choices(action=[
-        app_commands.Choice(name="Хорих", value="imprison"),
-        app_commands.Choice(name="Суллах", value="release"),
-        app_commands.Choice(name="Төлөв харах", value="status"),
-    ])
+    @app_commands.choices(
+        action=[
+            app_commands.Choice(name="Хорих", value="imprison"),
+            app_commands.Choice(name="Суллах", value="release"),
+            app_commands.Choice(name="Төлөв харах", value="status"),
+        ]
+    )
     @is_admin()
     async def admin_jail(
         self,
@@ -173,10 +177,12 @@ class Admin(commands.Cog):
         )
 
     @admin.command(name="skill", description="Чадварын оноо болон чадварыг удирдах")
-    @app_commands.choices(action=[
-        app_commands.Choice(name="Чадварын оноо өгөх", value="grant_sp"),
-        app_commands.Choice(name="Чадвар шинэчлэх", value="reset"),
-    ])
+    @app_commands.choices(
+        action=[
+            app_commands.Choice(name="Чадварын оноо өгөх", value="grant_sp"),
+            app_commands.Choice(name="Чадвар шинэчлэх", value="reset"),
+        ]
+    )
     @is_admin()
     async def admin_skill(
         self,
@@ -215,11 +221,13 @@ class Admin(commands.Cog):
         )
 
     @admin.command(name="config", description="Серверийн тохиргоог өөрчлөх")
-    @app_commands.choices(key=[
-        app_commands.Choice(name="Командын угтвар", value="prefix"),
-        app_commands.Choice(name="Шилжүүлгийн татвар", value="tax"),
-        app_commands.Choice(name="Бүртгэлийн суваг", value="log_channel"),
-    ])
+    @app_commands.choices(
+        key=[
+            app_commands.Choice(name="Командын угтвар", value="prefix"),
+            app_commands.Choice(name="Шилжүүлгийн татвар", value="tax"),
+            app_commands.Choice(name="Бүртгэлийн суваг", value="log_channel"),
+        ]
+    )
     @is_admin()
     async def admin_config(
         self,
@@ -245,17 +253,30 @@ class Admin(commands.Cog):
                 lines = [("Шилжүүлгийн татвар", f"{percent:g}%")]
             elif key == "log_channel":
                 raw = value.strip().removeprefix("<#").removesuffix(">")
-                channel = interaction.guild.get_channel(int(raw)) if raw.isdecimal() else None
+                channel = (
+                    interaction.guild.get_channel(int(raw)) if raw.isdecimal() else None
+                )
                 if channel is None and raw.lower() not in {"off", "none"}:
-                    raise ValueError("Энэ серверийн сувгийг сонгоно уу. Салгах бол `off` гэж бичнэ.")
-                await self.bot.guild_repo.set_log_channel(guild_id, channel.id if channel else None)
-                lines = [("Бүртгэлийн суваг", channel.mention if channel else "Салгасан")]
+                    raise ValueError(
+                        "Энэ серверийн сувгийг сонгоно уу. Салгах бол `off` гэж бичнэ."
+                    )
+                await self.bot.guild_repo.set_log_channel(
+                    guild_id, channel.id if channel else None
+                )
+                lines = [
+                    ("Бүртгэлийн суваг", channel.mention if channel else "Салгасан")
+                ]
             else:
                 raise ValueError("Угтвар, татвар эсвэл бүртгэлийн суваг сонгоно уу.")
         except ValueError as exc:
-            await respond_error(interaction, AetherError(
-                "Татварыг 0–50 хүртэлх тоогоор өгнө үү." if key == "tax" else str(exc)
-            ))
+            await respond_error(
+                interaction,
+                AetherError(
+                    "Татварыг 0–50 хүртэлх тоогоор өгнө үү."
+                    if key == "tax"
+                    else str(exc)
+                ),
+            )
             return
         await interaction.followup.send(
             embed=_embed("✦ Admin Config", lines), ephemeral=False

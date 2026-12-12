@@ -30,7 +30,9 @@ class Duel(commands.Cog):
                 state = self.bot.duel.train(ctx.author.id, ctx.me.id)
                 opponent = "Неон сэлэмчин"
             elif member.bot:
-                raise AetherError(f"Ганцаараа бэлтгэл хийх бол `{ctx.clean_prefix}duel` гэж бичээрэй.")
+                raise AetherError(
+                    f"Ганцаараа бэлтгэл хийх бол `{ctx.clean_prefix}duel` гэж бичээрэй."
+                )
             else:
                 state = await self.bot.duel.challenge(ctx.author.id, member.id, bet)
                 opponent = member.display_name

@@ -89,7 +89,9 @@ class LotteryService(CasinoService):
             await self.db.advisory_xact_lock(-1)
             active_round = await self.current_round()
             if round_id is not None and round_id != active_round:
-                raise ValidationError("✦ Энэ сугалаа хаагдсан байна. Цэсээ шинэчилнэ үү.")
+                raise ValidationError(
+                    "✦ Энэ сугалаа хаагдсан байна. Цэсээ шинэчилнэ үү."
+                )
             round_id = active_round
             owned = await self.lottery.count_user(user_id, round_id)
             if owned + quantity_value > config.LOTTERY_MAX_TICKETS_PER_ROUND:

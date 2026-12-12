@@ -679,7 +679,12 @@ def boss_status_embed(status: BossStatus) -> discord.Embed:
         name="🪙 Kill reward", value=f"**{format_number(status.boss.coin_reward)}** ⛃"
     )
     embed.add_field(name="✨ XP", value=f"**{status.boss.xp_reward}**")
-    embed.add_field(name="Хуяг", value="Цуурсан · гэмтэл +25%" if status.hp * 2 <= status.max_hp else "Бүтэн · 50% аминд хүрэхэд цуурна")
+    embed.add_field(
+        name="Хуяг",
+        value="Цуурсан · гэмтэл +25%"
+        if status.hp * 2 <= status.max_hp
+        else "Бүтэн · 50% аминд хүрэхэд цуурна",
+    )
     return embed
 
 
@@ -696,7 +701,10 @@ def boss_attack_embed(attack: BossAttack, display_name: str) -> discord.Embed:
         value=f"**{format_number(attack.hp_left)}** / {format_number(attack.boss.hp)}",
     )
     if 0 < attack.hp_left <= attack.boss.hp // 2:
-        embed.add_field(name="Хуяг цуурлаа", value="Багийн дараагийн цохилтууд 25% илүү гэмтэл өгнө.")
+        embed.add_field(
+            name="Хуяг цуурлаа",
+            value="Багийн дараагийн цохилтууд 25% илүү гэмтэл өгнө.",
+        )
     if attack.killed:
         embed.add_field(
             name="🏆 Ялалтын шагнал", value=f"**{format_number(attack.reward)}** ⛃"
@@ -742,16 +750,30 @@ def duel_embed(state: DuelState, challenger: str, opponent: str) -> discord.Embe
     if state.status == "done":
         embed.add_field(
             name="🏆 Ялагч",
-            value=(challenger if state.winner_id == state.challenger_id else opponent) if state.training else f"<@{state.winner_id}> · +{format_number(state.payout)} ⛃",
+            value=(challenger if state.winner_id == state.challenger_id else opponent)
+            if state.training
+            else f"<@{state.winner_id}> · +{format_number(state.payout)} ⛃",
         )
     elif state.training:
-        intents = {"attack": "Саран зүсэлтээр довтолно.", "defend": "Хаалтаа өргөнө.", "skill": "Аянгын ирээр дайрна."}
-        embed.add_field(name="Багшийн дараагийн мэх", value=intents[state.opponent_intent], inline=False)
-        embed.set_footer(text="Бооцоогүй бэлтгэл · Цохилт хааж Аянгын ирээ цэнэглээрэй.")
+        intents = {
+            "attack": "Саран зүсэлтээр довтолно.",
+            "defend": "Хаалтаа өргөнө.",
+            "skill": "Аянгын ирээр дайрна.",
+        }
+        embed.add_field(
+            name="Багшийн дараагийн мэх",
+            value=intents[state.opponent_intent],
+            inline=False,
+        )
+        embed.set_footer(
+            text="Бооцоогүй бэлтгэл · Цохилт хааж Аянгын ирээ цэнэглээрэй."
+        )
         return embed
     else:
         embed.add_field(name="🎯 Ээлж", value=f"<@{state.turn_id}>", inline=False)
-    embed.set_footer(text="Одон хаалт гэмтлийг таллаж, дараагийн цохилтод +5 өгнө. Аянгын ир цэнэг зарцуулна.")
+    embed.set_footer(
+        text="Одон хаалт гэмтлийг таллаж, дараагийн цохилтод +5 өгнө. Аянгын ир цэнэг зарцуулна."
+    )
     return embed
 
 

@@ -42,7 +42,9 @@ class LotteryView(AetherView):
         info = await self.service.info()
         bought = await self.service.my_tickets(interaction.user.id)
         if bought >= info.max_per_user:
-            raise ValidationError("Энэ сугалаанд авах тасалбарын дээд тоонд хүрсэн байна.")
+            raise ValidationError(
+                "Энэ сугалаанд авах тасалбарын дээд тоонд хүрсэн байна."
+            )
 
         async def submit(it: discord.Interaction, value: str) -> None:
             await self.service.buy(it.user.id, value, round_id=info.round_id)

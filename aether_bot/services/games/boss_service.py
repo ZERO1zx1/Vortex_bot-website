@@ -122,7 +122,12 @@ class BossService:
         return BossStatus(boss=boss, hp=hp, max_hp=boss.hp)
 
     async def attack(
-        self, user_id: int, boss_id: str, *, use_skill: bool = False, defend: bool = False
+        self,
+        user_id: int,
+        boss_id: str,
+        *,
+        use_skill: bool = False,
+        defend: bool = False,
     ) -> BossAttack:
         async with user_lock("boss"), user_lock(user_id), self.db.transaction():
             user = await self.users.get_or_create(user_id)
@@ -144,7 +149,9 @@ class BossService:
 
             if defend:
                 damage //= 2
-            cooldown = config.BOSS_COOLDOWN_SEC // 2 if defend else config.BOSS_COOLDOWN_SEC
+            cooldown = (
+                config.BOSS_COOLDOWN_SEC // 2 if defend else config.BOSS_COOLDOWN_SEC
+            )
             hp = await self.logs.boss_hp(boss.boss_id, boss.hp)
             if hp * 2 <= boss.hp:
                 damage += damage // 4  # Cracked armour during the second phase.
@@ -177,7 +184,6 @@ class BossService:
                     "next_hp": boss.hp if killed else remaining_hp,
                 },
             )
-
 
         if self.bus is not None:
             await self.bus.publish(XPGained(user_id=user_id, amount=xp, source="boss"))

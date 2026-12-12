@@ -82,9 +82,12 @@ class Database:
         self,
         database_url: str,
         migrations_dir: str | Path | None = None,
+        *,
+        ssl: str | bool = "require",
     ) -> None:
         self.database_url = database_url
         self.migrations_dir = Path(migrations_dir) if migrations_dir else None
+        self.ssl = ssl
         self._pool: asyncpg.Pool | None = None
         self._connect_lock = asyncio.Lock()
         self._migration_lock = asyncio.Lock()
@@ -106,7 +109,7 @@ class Database:
                 dsn=self.database_url,
                 min_size=1,
                 max_size=10,
-                ssl="require",
+                ssl=self.ssl,
                 statement_cache_size=0,
             )
             try:

@@ -49,7 +49,9 @@ class DuelView(AetherView):
         self.decline_button.disabled = self.duel.status != "pending"
         active = self.duel.status == "active"
         self.attack_button.disabled = not active
-        self.skill_button.disabled = not active or (self.duel.training and not self.duel.technique_ready)
+        self.skill_button.disabled = not active or (
+            self.duel.training and not self.duel.technique_ready
+        )
         self.defend_button.disabled = not active
 
     async def accept(self, interaction: discord.Interaction) -> None:

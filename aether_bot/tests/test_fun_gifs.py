@@ -14,7 +14,9 @@ def test_every_reaction_has_20_distinct_local_gifs() -> None:
         assert len(clips) == 20, action
         assert all(path.stat().st_size < 8 * 1024 * 1024 for path in clips)
     all_gifs = list((config.BASE_DIR / "assets").rglob("*.gif"))
-    assert len({hashlib.sha256(path.read_bytes()).digest() for path in all_gifs}) == len(all_gifs)
+    assert len(
+        {hashlib.sha256(path.read_bytes()).digest() for path in all_gifs}
+    ) == len(all_gifs)
 
 
 def test_each_reaction_plays_each_clip_once_per_cycle() -> None:

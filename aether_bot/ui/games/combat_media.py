@@ -23,8 +23,14 @@ def next_clip(group: str, move: str, visible: set[str]) -> Path | None:
             queue[-1], queue[0] = queue[0], queue[-1]
     if not queue:
         return None
-    index = next((i for i in reversed(range(len(queue)))
-                  if queue[i].name not in visible and queue[i] != _last.get(key)), -1)
+    index = next(
+        (
+            i
+            for i in reversed(range(len(queue)))
+            if queue[i].name not in visible and queue[i] != _last.get(key)
+        ),
+        -1,
+    )
     path = queue.pop(index)
     _last[key] = path
     return path
@@ -39,12 +45,18 @@ async def show_move(
 ) -> None:
     message = interaction.message
     previous = {item.filename for item in message.attachments} if message else set()
-    path = next_clip(group, move, previous) if interaction.app_permissions.attach_files else None
+    path = (
+        next_clip(group, move, previous)
+        if interaction.app_permissions.attach_files
+        else None
+    )
     if path is not None:
         embed.set_image(url=f"attachment://{path.name}")
         with closing(discord.File(path)) as clip:
             try:
-                await interaction.edit_original_response(embed=embed, view=view, attachments=[clip])
+                await interaction.edit_original_response(
+                    embed=embed, view=view, attachments=[clip]
+                )
                 return
             except discord.HTTPException:
                 embed.set_image(url=None)
