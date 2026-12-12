@@ -21,6 +21,7 @@ from core.exceptions import (
 from repositories.log_repo import LogRepository
 from repositories.skill_repo import SkillRepository
 from repositories.user_repo import UserRepository
+from repositories.wager_repo import WagerRepository
 from services.games.adventure_service import AdventureService, load_dungeons
 from services.games.boss_service import BossService
 from services.games.duel_service import DuelService
@@ -142,7 +143,9 @@ async def test_boss_damage_cooldown_and_kill(db: Database) -> None:
 
     await users.get_or_create(2)
     await users.set_level_xp(2, 3, 0)
-    await service.logs.record_game("boss", 1, "win", detail={"boss": "chrome_wyrm", "next_hp": 100})
+    await service.logs.record_game(
+        "boss", 1, "win", detail={"boss": "chrome_wyrm", "next_hp": 100}
+    )
     assert (await BossService(db).status("CHROME_WYRM")).hp == 100
     kill = await service.attack(2, "chrome_wyrm")
     assert kill.killed is True
@@ -274,6 +277,7 @@ async def test_duel_accept_requires_funds(db: Database) -> None:
     with pytest.raises(InsufficientFundsError):
         await service.accept(state.duel_id, 2)
     assert (await users.get(1)).wallet == 500  # type: ignore[union-attr]
+    assert await WagerRepository(db).count_open() == 0
 
 
 async def test_burst_trades_success_chance_for_more_coins(db: Database) -> None:

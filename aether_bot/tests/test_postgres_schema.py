@@ -38,6 +38,17 @@ def test_baseline_schema_uses_postgresql_types_and_immutable_ledgers() -> None:
     assert "datetime('now')" not in schema
 
 
+def test_open_wager_migration_is_additive_and_restart_safe() -> None:
+    migration = (ROOT / "migrations" / "003_open_game_wagers.sql").read_text(
+        encoding="utf-8"
+    )
+    assert "CREATE TABLE open_game_wagers" in migration
+    assert "PRIMARY KEY (game_type, game_id, user_id)" in migration
+    assert "status IN ('open', 'settled', 'refunded')" in migration
+    assert "ENABLE ROW LEVEL SECURITY" in migration
+    assert "CREATE POLICY aether_bot_access" in migration
+
+
 def test_production_repositories_do_not_import_sqlite() -> None:
     source = "\n".join(
         path.read_text(encoding="utf-8")

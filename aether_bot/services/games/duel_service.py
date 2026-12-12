@@ -27,6 +27,7 @@ from core.exceptions import (
 from core.locks import multi_user_lock
 from repositories.log_repo import LogRepository
 from repositories.user_repo import UserRepository
+from repositories.wager_repo import WagerRepository
 from services.economy.wallet_service import WalletService
 from services.rpg.skill_service import SkillService
 from utils.validators import parse_quantity
@@ -96,6 +97,7 @@ class DuelService:
         self.users = users or UserRepository(db)
         self.logs = logs or LogRepository(db)
         self.wallet = wallet or WalletService(db, users=self.users, logs=self.logs)
+        self.wagers = WagerRepository(db)
         self.skills = skills or SkillService(db, user_repo=self.users)
         self.bus = event_bus
         self.rng = rng or random.Random()
@@ -122,7 +124,11 @@ class DuelService:
             wallet=duel.wallet,
             xp=duel.xp_winner,
             training=duel.training,
-            opponent_intent=TRAINING_PATTERN[duel.training_round % len(TRAINING_PATTERN)] if duel.training else "",
+            opponent_intent=TRAINING_PATTERN[
+                duel.training_round % len(TRAINING_PATTERN)
+            ]
+            if duel.training
+            else "",
             technique_ready=duel.technique_ready,
             message=message,
             log=tuple(duel.log[-3:]),
@@ -130,8 +136,13 @@ class DuelService:
 
     def train(self, user_id: int, trainer_id: int) -> DuelState:
         duel = _Duel(
-            duel_id=secrets.token_hex(8), challenger_id=user_id, opponent_id=trainer_id,
-            bet=0, training=True, status="active", turn_id=user_id,
+            duel_id=secrets.token_hex(8),
+            challenger_id=user_id,
+            opponent_id=trainer_id,
+            bet=0,
+            training=True,
+            status="active",
+            turn_id=user_id,
             hp={user_id: STARTING_HP, trainer_id: STARTING_HP},
             log=["Илдээ сугал. Багш эхний цохилтоо бэлдэж байна."],
         )
@@ -185,6 +196,7 @@ class DuelService:
             async with self.db.transaction():
                 for player in (duel.challenger_id, duel.opponent_id):
                     await self.wallet.lock_funds(player, duel.bet, source="duel_bet")
+                    await self.wagers.open("duel", duel.duel_id, player, duel.bet)
             duel.status = "active"
             duel.log.append("🔥 Duel эхэллээ.")
         return self._state(duel)
@@ -214,12 +226,27 @@ class DuelService:
             if duel.status == "active" and not duel.training:
                 async with self.db.transaction():
                     for uid in (duel.challenger_id, duel.opponent_id):
-                        await self.wallet.release(uid, duel.bet, source="duel_cancel", metadata={"duel_id": duel_id})
-                        other = duel.opponent_id if uid == duel.challenger_id else duel.challenger_id
+                        await self.wallet.release(
+                            uid,
+                            duel.bet,
+                            source="duel_cancel",
+                            metadata={"duel_id": duel_id},
+                        )
+                        other = (
+                            duel.opponent_id
+                            if uid == duel.challenger_id
+                            else duel.challenger_id
+                        )
                         await self.logs.record_game(
-                            "duel", uid, "flee", opponent_id=other,
+                            "duel",
+                            uid,
+                            "flee",
+                            opponent_id=other,
                             detail={"duel_id": duel_id, "bet": duel.bet},
                         )
+                    await self.wagers.close_game(
+                        "duel", duel_id, "refunded", expected_count=2
+                    )
             duel.status = "declined"
             duel.log.append("Тулаан цуцлагдлаа.")
             self._duels.pop(duel_id, None)
@@ -247,17 +274,25 @@ class DuelService:
             if next_turn.training:
                 if move == "skill":
                     if not next_turn.technique_ready:
-                        raise SkillNotUsableError("Одон хаалтаар цохилт хааж Аянгын ирээ цэнэглэнэ үү.")
+                        raise SkillNotUsableError(
+                            "Одон хаалтаар цохилт хааж Аянгын ирээ цэнэглэнэ үү."
+                        )
                     next_turn.technique_ready = False
                 self._move(next_turn, move)
                 if next_turn.winner_id is None:
-                    intent = TRAINING_PATTERN[next_turn.training_round % len(TRAINING_PATTERN)]
+                    intent = TRAINING_PATTERN[
+                        next_turn.training_round % len(TRAINING_PATTERN)
+                    ]
                     self._move(next_turn, intent)
                     next_turn.training_round += 1
             else:
                 async with self.db.transaction():
-                    if move == "skill" and not await self.skills.consume_charge(user_id, "critical_strike"):
-                        raise SkillNotUsableError("Аянгын ир цэнэггүй байна. Critical Strike чадвараа идэвхжүүлээрэй.")
+                    if move == "skill" and not await self.skills.consume_charge(
+                        user_id, "critical_strike"
+                    ):
+                        raise SkillNotUsableError(
+                            "Аянгын ир цэнэггүй байна. Critical Strike чадвараа идэвхжүүлээрэй."
+                        )
                     self._move(next_turn, move)
                     if next_turn.winner_id is not None:
                         await self._finish_locked(next_turn, next_turn.winner_id)
@@ -335,6 +370,7 @@ class DuelService:
             reward_xp=LOSE_XP,
             detail={"bet": duel.bet},
         )
+        await self.wagers.close_game("duel", duel.duel_id, "settled", expected_count=2)
 
     async def _award_xp(self, duel: _Duel) -> None:
         if self.bus is None or duel.winner_id is None:

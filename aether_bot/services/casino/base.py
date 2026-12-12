@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import random
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, cast
 
 import config
 from core.database import Database
@@ -23,6 +23,7 @@ from core.event_bus import EventBus, XPGained
 from core.locks import user_lock
 from repositories.log_repo import LogRepository
 from repositories.user_repo import UserRepository
+from repositories.wager_repo import GameType, WagerRepository
 from services.economy.wallet_service import WalletService
 from services.rpg.skill_service import Modifiers, SkillService
 from utils.validators import parse_bet
@@ -62,6 +63,7 @@ class CasinoService:
         self.logs = logs or LogRepository(db)
         self.skills = skills or SkillService(db, user_repo=self.users)
         self.wallet = wallet or WalletService(db, users=self.users, logs=self.logs)
+        self.wagers = WagerRepository(db)
         self.bus = event_bus
         self.rng = rng or random.Random()
 
@@ -76,6 +78,12 @@ class CasinoService:
     async def _lock(self, user_id: int, bet: int) -> None:
         await self.wallet.lock_funds(user_id, bet, source=f"casino_{self.game}_bet")
 
+    async def _open_wager(self, game_id: str, user_id: int, bet: int) -> None:
+        await self.wagers.open(cast(GameType, self.game), game_id, user_id, bet)
+
+    async def _increase_wager(self, game_id: str, user_id: int, amount: int) -> None:
+        await self.wagers.increase(cast(GameType, self.game), game_id, user_id, amount)
+
     async def _finish(
         self,
         user_id: int,
@@ -86,6 +94,7 @@ class CasinoService:
         *,
         cashback_eligible: bool = True,
         xp: int = 4,
+        wager_game_id: str | None = None,
     ) -> CasinoResult:
         """Хожил, cashback, casino_log, casino_net-ийг нэг дор бичнэ."""
         mods = await self.modifiers(user_id)
@@ -115,6 +124,13 @@ class CasinoService:
             outcome,
             {**detail, "cashback": cashback},
         )
+        if wager_game_id is not None:
+            await self.wagers.close_game(
+                cast(GameType, self.game),
+                wager_game_id,
+                "settled",
+                expected_count=1,
+            )
         return CasinoResult(
             game=self.game,
             bet=bet,

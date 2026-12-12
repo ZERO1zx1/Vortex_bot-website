@@ -37,6 +37,7 @@ from services.casino.slots_service import SlotsService
 from services.economy.crime_service import CrimeService
 from services.economy.income_service import IncomeService
 from services.economy.jail_service import JailService
+from services.economy.wager_recovery import WagerRecoveryService
 from services.economy.wallet_service import WalletService
 from services.games.adventure_service import AdventureService
 from services.games.boss_service import BossService
@@ -122,6 +123,9 @@ class AetherBot(commands.Bot):
 
         self.wallet = WalletService(
             self.db, users=self.user_repo, guilds=self.guild_repo, logs=self.logs
+        )
+        self.wager_recovery = WagerRecoveryService(
+            self.db, users=self.user_repo, wallet=self.wallet
         )
         self.levels = LevelService(
             self.db,
@@ -269,6 +273,12 @@ class AetherBot(commands.Bot):
     async def setup_hook(self) -> None:
         await self.db.connect()
         try:
+            refunded_wagers = await self.wager_recovery.recover_open_wagers()
+            if refunded_wagers:
+                log.warning(
+                    "Restart recovery: %s нээлттэй бооцоог буцаалаа",
+                    refunded_wagers,
+                )
             self.limiters = install_http_guard(
                 self,
                 max_rate=config.RATE_LIMIT_PER_SECOND,
