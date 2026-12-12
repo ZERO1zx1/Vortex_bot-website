@@ -53,12 +53,28 @@ async def test_fresh_supabase_schema_and_seed() -> None:
 
     async with Database(test_url, migrations_dir=config.MIGRATIONS_DIR, ssl=ssl) as db:
         assert await db.fetchval("SELECT COUNT(*) FROM shop_items") == 6
-        assert await db.fetchval("SELECT COUNT(*) FROM schema_migrations") == 3
+        assert await db.fetchval("SELECT COUNT(*) FROM schema_migrations") == 5
         assert await db.fetchval("SELECT COUNT(*) FROM open_game_wagers") == 0
-        assert await db.fetchval(
-            "SELECT relrowsecurity FROM pg_class "
-            "WHERE oid = 'open_game_wagers'::regclass"
-        ) is True
+        assert (
+            await db.fetchval(
+                "SELECT relrowsecurity FROM pg_class "
+                "WHERE oid = 'open_game_wagers'::regclass"
+            )
+            is True
+        )
+        for table in (
+            "character_profiles",
+            "player_discoveries",
+            "player_materials",
+            "world_encounters",
+        ):
+            assert (
+                await db.fetchval(
+                    "SELECT relrowsecurity FROM pg_class WHERE oid = ?::regclass",
+                    (table,),
+                )
+                is True
+            )
         assert (
             await db.fetchval(
                 "SELECT COUNT(*) FROM information_schema.tables "

@@ -37,6 +37,14 @@ CASES = {
             "crash",
             "lottery",
             "adventure",
+            "classes",
+            "character",
+            "world",
+            "discover",
+            "explore",
+            "npc",
+            "story",
+            "materials",
             "hunt",
             "fish",
             "boss",
@@ -95,6 +103,8 @@ CASES = {
         (PARTNER,),
     ),
     "giftchar": (PARTNER, "naruto"),
+    "start": ("vanguard",),
+    "travel": ("cyber-ruins",),
 }
 
 
@@ -128,6 +138,8 @@ async def test_registered_command_response(name, db, monkeypatch):
             await app.character_repo.add_copy(ACTOR.id, "naruto")
         if name == "bail":
             await app.jail.imprison(ACTOR.id, minutes=5, bail_cost=50)
+        if name in {"travel", "explore", "npc"}:
+            await app.world.start(ACTOR.id, "vanguard")
         guild = SimpleNamespace(id=33)
         reply = AsyncMock()
         if name.startswith("admin_"):

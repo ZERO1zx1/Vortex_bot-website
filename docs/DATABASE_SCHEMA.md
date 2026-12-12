@@ -17,11 +17,22 @@ Domain service transaction дотор ажиллах үед repository call-уу
 | Сервер | `guild_settings` | Prefix, татвар, log channel |
 | Collection | `character_collection`, `character_wishes`, `character_rolls`, `character_gifts` | Цуглуулга ба шилжүүлгийн түүх |
 | Restart recovery | `open_game_wagers` | Interactive тоглоомын held stake, төлөв, хаалтын цаг |
+| World | `character_profiles`, `player_discoveries`, `player_materials`, `world_encounters` | Сонгосон class, бүс/түүхийн нээлт, материал, exploration-ийн log |
 | Migration | `schema_migrations` | Version, нэр, SHA-256 checksum |
 
 `001_baseline.sql` нь суурь schema, seed, RLS болон immutable audit trigger;
-`002_anime_collection.sql` нь collection; `003_open_game_wagers.sql` нь шинэ
-wager ledger нэмнэ. Өмнө хэрэглэсэн migration засварлагдахгүй.
+`002_anime_collection.sql` нь collection; `003_open_game_wagers.sql` нь wager
+ledger; `004_world_profiles.sql` нь class/region profile ба discovery;
+`005_world_exploration.sql` нь encounter log, story/material progression
+нэмнэ. 004/005 нь хуучин users-д profile backfill хийхгүй; wallet, level, XP,
+skill ахиц хэвээр үлдэнэ. Өмнө хэрэглэсэн migration засварлагдахгүй.
+
+`character_profiles` нь users-тэй нэг-нэгийн холбоотой; class болон region нь
+сонголт хийсний дараа л үүснэ. `player_discoveries` нь бүс, байршил, story
+scene-ийг нэг удаа хадгалж, өсөх `discovery_order`-оор дарааллыг тогтооно.
+Шинэ хүснэгтүүдэд RLS асааж runtime role-оос бусад эрхийг цуцалсан.
+Exploration-ий материал, cooldown, encounter row нь нэг transaction-д
+хадгалагдана; Discord message ID-аар давхар боловсруулахгүй.
 
 ## `open_game_wagers`
 

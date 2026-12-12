@@ -22,10 +22,15 @@
    нээлттэй үлдсэн мөнгийг нэг тоглоомын бүлгээр атомик refund хийнэ.
 5. Prefix нь 30 секунд TTL, 4096-entry LRU cache; `set_prefix` амжилттай
    write хийсний дараа шууд шинэчлэгдэнэ.
-6. Hub entry нь existing help/profile view-ийг alias-аар дахин ашиглаж,
-   `a!cooldowns` олон key-г нэг query-д уншина.
+6. Hub entry нь existing help/profile view-ийг ашиглаж, `a!cooldowns` олон
+   key-г нэг query-д уншина.
 7. Казино in-memory state settle DB commit-аас өмнө устахгүй байх өөрчлөлт
    оруулсан.
+8. Additive `004_world_profiles.sql`, `005_world_exploration.sql` migration;
+   хуучин users-д profile/class оноохгүй.
+9. Зургаан JSON class, 10 түвшинтэй region, persistent travel/discovery,
+   NPC/story/hidden location, 20 enemy/resource definition, idempotent explore.
+10. `a!start` нь class сонгох onboarding; меню `a!menu`/`a!help` дээр хэвээр.
 
 ## Баталгаатай үлдсэн ажил
 
@@ -35,8 +40,8 @@
   root `docs/ARCHITECTURE.md`-г canonical баримт болгох.
 - Complete session persistence/restart resume болон олон replica leader
   fencing.
-- 6 class, 10 region, combat engine, quest, 8 profession/crafting, guild/party,
-  trade, collection 100+, achievements 60+.
+- Region enemy-г combat engine-тэй холбох; quest, 8 profession/crafting,
+  guild/party/trade, collection 100+, achievements 60+.
 - Performance report-д command latency, RAM, startup, Docker хэмжээ болон
   media compression benchmark нэмэх.
 - Draft PR нээж, review/CI-ийн хариуг баримтжуулах; merge/deploy хийхгүй.

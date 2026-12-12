@@ -77,6 +77,7 @@ class Profile(commands.Cog):
             ("fish", "Загас"),
             ("character_roll", "Дүр сугалах"),
             ("character_daily", "Өдрийн дүр"),
+            ("world_explore", "Ертөнц судлах"),
         )
         remaining = await self.bot.cooldowns.remaining_many(
             ctx.author.id, tuple(action for action, _ in action_names)

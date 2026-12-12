@@ -21,18 +21,22 @@ view нээнэ; profile view нь Inventory, Skills, Bio руу шилжинэ.
 
 ## Aether 2.0 зорилтот системүүд
 
-Доорх нь дизайн болон ажлын backlog; энэ branch-д хэрэгжсэн гэж тооцохгүй.
+Доорх хүснэгтэд эхний дөрвөн үе шатанд эхэлсэн суурь болон үлдсэн босгыг ялгав.
 
 | Систем | Дизайны чиглэл | Дуусгах босго |
 |---|---|---|
-| World | 10 бүс, unlock/travel/explore, NPC, encounter; JSON catalog validation | Бүсийн prerequisite, resource/enemy холбоос шалгах тест |
-| Character | Vanguard, Assassin, Arcanist, Guardian, Ranger, Technomancer; level 200 | Legacy users/skills хадгалсан additive migration, class balance test |
+| World | **Суурь ажиллана:** 10 JSON бүс, түвшний unlock, хадгалагдах travel, cooldown/idempotency-тэй explore, NPC/story, hidden location, 20 enemy ба 20 resource | Region enemy-үүдийг persistent combat session-тэй холбох, story-г quest chain-д үргэлжлүүлэх |
+| Character | **Суурь ажиллана:** 6 class JSON, stats, profile selection, level 200 cap; legacy profile backfill хийхгүй | Class ability, derived attributes, equipment, build, prestige, balance simulator |
 | Combat | UI-гүй deterministic engine, ability, status, enemy AI, log | Session persistence/restart, duplicate reward, turn permission tests |
 | Quests | Story/daily/weekly болон event-driven progress, chain, claim | 50 контент, duplicate claim concurrency test |
 | Profession | 8 profession, gathering, recipe, equipment, upgrade | Atomic inventory/currency, material/source/sink balance tests |
 | Social | Guild, party, raid, friendship, safe trade | Role/ownership, paired transaction, audit history tests |
 | Collection | 100+ licensed/original entries, filter, wishlist, showcase | Metadata source/license manifest, legacy copy preservation |
 | Achievement | 60+ category/milestone/title rewards | Exactly-once unlock, legacy state, cosmetic reward tests |
+
+`a!start <class_id> [region_id]` нь урьд help alias байсан `a!start`-ийн үүргийг
+onboarding болгон өөрчилсөн; менюний хуучин үүрэг `a!menu` болон `a!help`-д
+үлдсэн. Өмнөх wallet, level, XP, skill point-д onboarding хүрэхгүй.
 
 ## Economy guardrails
 

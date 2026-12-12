@@ -15,6 +15,7 @@ cogs → ui → services → repositories → core/database
 - `repositories/` — параметртэй SQL ба мөрийг domain хэлбэрт хувиргах.
 - `core/database.py` — asyncpg pool, shared transaction, migration checksum.
 - `migrations/` — өөрчлөгдөшгүй, дараалсан PostgreSQL schema migration.
+- `data/rpg/` — class ба region-ийн schema шалгалттай JSON catalog.
 
 ## Runtime эхлэх урсгал
 
@@ -47,6 +48,18 @@ Guild prefix санах ой нь LRU, 30 секундийн TTL, дээд та�
 амжилттай хадгалсны дараа cache-ийг шууд шинэчилнэ; гаднын DB update TTL
 дуусахад харагдана.
 
+## Character ба world-ийн суурь
+
+`character_profiles` хүснэгтэд тоглогч өөрөө сонгосон class болон одоогийн
+region хадгалагдана. Migration хуучин `users` мөрүүдэд profile нөхөж оруулахгүй;
+хуучин тоглогч `a!start <class_id>` гэж сонголтоо баталгаажуулах хүртэл class,
+region-гүй хэвээр байна. Шинэ profile үүсгэх нь users wallet, level, XP, SP-д
+өөрчлөлт оруулахгүй. Class болон level-ээр нээгдэх 10 region нь
+`data/rpg/classes.json`, `data/rpg/regions.json` дотор тодорхойлогдож,
+startup үед бүтэц ба ID давхардлыг шалгана. `a!travel` шинэ region-д анх очиход
+`player_discoveries`-д нэг л удаа бичиж, transaction commit-ын дараа
+`RegionDiscovered` event нийтэлнэ.
+
 ## Migration жагсаалт
 
 | Migration | Өөрчлөлт |
@@ -54,6 +67,8 @@ Guild prefix санах ой нь LRU, 30 секундийн TTL, дээд та�
 | `001_baseline.sql` | Одоогийн үндсэн schema, seed, RLS, append-only audit triggers |
 | `002_anime_collection.sql` | Collection, wish, roll, gift хүснэгтүүд |
 | `003_open_game_wagers.sql` | Interactive wager-ийн open/settled/refunded ledger |
+| `004_world_profiles.sql` | Сонгосон дүрийн class/region ба нээлтийн бүртгэл; хуучин дүрийг backfill хийхгүй |
+| `005_world_exploration.sql` | Encounter-ийн давталтын хамгаалалт, story, бүсийн материалын бүртгэл |
 
 Аль хэдийн хэрэглэсэн migration-ийг засахгүй. Сүүлийн өөрчлөлт нь additive,
 шинэ файл. `schema_migrations` checksum зөрвөл startup зориуд алдаа өгнө.

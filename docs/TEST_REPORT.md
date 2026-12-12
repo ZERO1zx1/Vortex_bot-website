@@ -9,11 +9,11 @@
 
 | Шалгалт | Үр дүн |
 |---|---|
-| `ruff format --check .` | Pass — 170 файл форматтай |
+| `ruff format --check .` | Pass — 174 файл форматтай |
 | `ruff check .` | Pass |
-| `mypy --ignore-missing-imports core utils services repositories ui cogs bot.py config.py tests` | Pass — 146 source files |
+| `mypy .` | Pass — 150 source files |
 | `python -m compileall` | Pass |
-| `pytest -q -W error` | 330 passed, 1 skipped |
+| `pytest -q -W error` | 350 passed, 1 skipped |
 | PostgreSQL fresh migration replay | CI workflow-д нэмсэн; remote run хүлээгдэж байна |
 
 Локал орчинд `initdb`, `pg_ctl`, `postgres` байхгүй бөгөөд Docker daemon-д

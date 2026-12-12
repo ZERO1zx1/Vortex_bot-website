@@ -1,0 +1,50 @@
+[
+  {
+    "id": "vanguard",
+    "name": "Vanguard",
+    "icon": "🛡️",
+    "role": "Frontline",
+    "description": "Тулааны эхний шугамд зогсож, хүчтэй цохилтыг даана.",
+    "stats": {"strength": 8, "agility": 4, "intelligence": 3, "defense": 7, "critical_chance_pct": 5, "resistance_pct": 5, "max_hp": 120, "max_mana": 40}
+  },
+  {
+    "id": "assassin",
+    "name": "Assassin",
+    "icon": "🗡️",
+    "role": "Striker",
+    "description": "Хурдан хөдөлгөөн, өндөр critical магадлалаар нэг байг онилно.",
+    "stats": {"strength": 5, "agility": 9, "intelligence": 4, "defense": 3, "critical_chance_pct": 15, "resistance_pct": 0, "max_hp": 95, "max_mana": 60}
+  },
+  {
+    "id": "arcanist",
+    "name": "Arcanist",
+    "icon": "🔮",
+    "role": "Caster",
+    "description": "Aether-ийн урсгалыг ашиглан хүчтэй шид болон хяналт үүсгэнэ.",
+    "stats": {"strength": 3, "agility": 4, "intelligence": 10, "defense": 3, "critical_chance_pct": 8, "resistance_pct": 5, "max_hp": 85, "max_mana": 120}
+  },
+  {
+    "id": "guardian",
+    "name": "Guardian",
+    "icon": "⚔️",
+    "role": "Defender",
+    "description": "Бат бөх хамгаалалт, эсэргүүцлээр багийн амьд үлдэх чадварыг нэмнэ.",
+    "stats": {"strength": 4, "agility": 4, "intelligence": 5, "defense": 10, "critical_chance_pct": 3, "resistance_pct": 15, "max_hp": 135, "max_mana": 55}
+  },
+  {
+    "id": "ranger",
+    "name": "Ranger",
+    "icon": "🏹",
+    "role": "Skirmisher",
+    "description": "Алсын зайнаас бай онох, мөрдөх, орчноо ашиглахад сайн.",
+    "stats": {"strength": 6, "agility": 8, "intelligence": 4, "defense": 5, "critical_chance_pct": 10, "resistance_pct": 5, "max_hp": 100, "max_mana": 70}
+  },
+  {
+    "id": "technomancer",
+    "name": "Technomancer",
+    "icon": "⚙️",
+    "role": "Controller",
+    "description": "Технологи ба Aether-ийг хослуулж, талбарыг удирдана.",
+    "stats": {"strength": 4, "agility": 5, "intelligence": 9, "defense": 5, "critical_chance_pct": 7, "resistance_pct": 8, "max_hp": 100, "max_mana": 100}
+  }
+]

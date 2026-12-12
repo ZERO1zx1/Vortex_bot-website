@@ -108,6 +108,35 @@ class QuestProgress(Event):
     increment: int = 1
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class RegionDiscovered(Event):
+    """Тоглогч шинэ бүсэд анх удаа нэвтрэхэд нийтэлнэ."""
+
+    user_id: int
+    region_id: str
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class WorldEncountered(Event):
+    user_id: int
+    region_id: str
+    encounter_type: str
+    encounter_id: str
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ResourceCollected(Event):
+    user_id: int
+    resource_id: str
+    amount: int
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class StoryDiscovered(Event):
+    user_id: int
+    region_id: str
+
+
 class EventBus:
     def __init__(self) -> None:
         self._handlers: dict[type[Event], list[Handler]] = defaultdict(list)

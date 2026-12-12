@@ -18,6 +18,7 @@ EXPECTED_COGS = {
     "Income",
     "Crime",
     "Profile",
+    "World",
     "Skills",
     "Characters",
     "Shop",
@@ -80,6 +81,16 @@ async def test_bot_loads_all_cogs(tmp_path: Path, monkeypatch) -> None:
             "collection",
             "wish",
             "giftchar",
+            "start",
+            "classes",
+            "character",
+            "world",
+            "travel",
+            "discover",
+            "explore",
+            "npc",
+            "story",
+            "materials",
         } <= names
         assert {
             "help",
@@ -94,7 +105,8 @@ async def test_bot_loads_all_cogs(tmp_path: Path, monkeypatch) -> None:
             "duel",
         } <= names
         assert app.get_command("menu") is app.get_command("help")
-        assert app.get_command("start") is app.get_command("help")
+        assert app.get_command("start") is not app.get_command("help")
+        assert app.get_command("class") is app.get_command("character")
         assert app.get_command("status") is app.get_command("profile")
         assert app.get_command("dashboard") is app.get_command("profile")
         for command in app.commands:

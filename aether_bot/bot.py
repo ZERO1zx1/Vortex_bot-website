@@ -27,6 +27,7 @@ from repositories.log_repo import LogRepository
 from repositories.shop_repo import ShopRepository
 from repositories.skill_repo import SkillRepository
 from repositories.user_repo import UserRepository
+from repositories.world_repo import WorldRepository
 from services.casino.blackjack_service import BlackjackService
 from services.casino.coinflip_service import CoinflipService
 from services.casino.crash_service import CrashService
@@ -48,6 +49,7 @@ from services.rpg.inventory_service import InventoryService
 from services.rpg.level_service import LevelService
 from services.rpg.shop_service import ShopService
 from services.rpg.skill_service import SkillService
+from services.rpg.world_service import WorldService
 
 log = logging.getLogger(__name__)
 
@@ -60,6 +62,7 @@ COGS = (
     "cogs.economy.income",
     "cogs.economy.crime",
     "cogs.rpg.profile",
+    "cogs.rpg.world",
     "cogs.rpg.skills",
     "cogs.rpg.shop",
     "cogs.rpg.inventory",
@@ -111,6 +114,14 @@ class AetherBot(commands.Bot):
         self.logs = LogRepository(self.db)
         self.cooldowns = CooldownRepository(self.db)
         self.character_repo = CharacterRepository(self.db)
+        self.world_repo = WorldRepository(self.db)
+        self.world = WorldService(
+            self.db,
+            users=self.user_repo,
+            world=self.world_repo,
+            cooldowns=self.cooldowns,
+            event_bus=self.event_bus,
+        )
         self.shop_repo = ShopRepository(self.db)
         self.skill_repo = SkillRepository(self.db)
         self.characters = CharacterService(

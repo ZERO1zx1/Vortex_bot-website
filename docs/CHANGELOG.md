@@ -11,8 +11,14 @@
   stake ledger болон startup-ийн exactly-once refund.
 - Guild prefix-д 30 сек TTL, 4096 entry LRU, per-guild miss coalescing,
   шууд prefix write refresh.
-- Player Hub alias (`a!menu`, `a!start`, `a!status`, `a!dashboard`) болон
+- Player Hub alias (`a!menu`, `a!status`, `a!dashboard`) болон
   `a!cooldowns` batch query команд.
+- Сонгож үүсгэдэг 6 class, level 200 cap, JSON-д шалгагддаг 10 бүс, хадгалагдах
+  `a!world`/`a!travel`/`a!discover` profile суурь; хуучин users-ийн progress-д
+  backfill хийхгүй, аяллын анхны нээлт `RegionDiscovered` event нийтэлнэ.
+- Бүс тус бүрийн NPC, story scene, 20 resource, 20 enemy definition, hidden
+  location; cooldown-той, message ID-аар давтагдахгүй `a!explore`, `a!npc`,
+  `a!story`, `a!materials`.
 - Үндсэн `docs/` deliverables ба research баримтууд.
 
 ### Зассан
@@ -24,5 +30,6 @@
 
 ### Хийгдээгүй
 
-World/class/quest/profession/guild/party/marketplace/achievement хөдөлгүүр,
-full combat session persistence, media optimization болон production rollout.
+Class-specific combat, quest/profession/guild/party/marketplace/achievement
+хөдөлгүүр, full combat session persistence, media optimization болон
+production rollout.
