@@ -84,6 +84,7 @@ async def test_bot_loads_all_cogs(tmp_path: Path, monkeypatch) -> None:
         assert {
             "help",
             "ping",
+            "cooldowns",
             "balance",
             "skills",
             "upgrade",
@@ -92,6 +93,10 @@ async def test_bot_loads_all_cogs(tmp_path: Path, monkeypatch) -> None:
             "blackjack",
             "duel",
         } <= names
+        assert app.get_command("menu") is app.get_command("help")
+        assert app.get_command("start") is app.get_command("help")
+        assert app.get_command("status") is app.get_command("profile")
+        assert app.get_command("dashboard") is app.get_command("profile")
         for command in app.commands:
             assert not isinstance(command, commands.HybridCommand)
         (group,) = app.tree.get_commands()

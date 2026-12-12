@@ -26,6 +26,23 @@ class CooldownRepository:
     async def remaining(self, user_id: int, action: str) -> int:
         return seconds_until(from_db(await self.get_expires_at(user_id, action)))
 
+    async def remaining_many(
+        self, user_id: int, actions: tuple[str, ...]
+    ) -> dict[str, int]:
+        if not actions:
+            return {}
+        placeholders = ",".join("?" for _ in actions)
+        rows = await self.db.fetchall(
+            "SELECT action_key, expires_at FROM cooldowns "
+            f"WHERE user_id = ? AND action_key IN ({placeholders})",
+            (user_id, *actions),
+        )
+        expiry_by_action = {str(row["action_key"]): row["expires_at"] for row in rows}
+        return {
+            action: seconds_until(from_db(expiry_by_action.get(action)))
+            for action in actions
+        }
+
     async def is_ready(self, user_id: int, action: str) -> bool:
         return await self.remaining(user_id, action) <= 0
 

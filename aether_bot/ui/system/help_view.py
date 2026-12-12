@@ -31,6 +31,9 @@ CATEGORY_TITLES: dict[str, str] = {
 
 CATEGORY_COMMANDS: dict[str, list[tuple[str, str]]] = {
     "start": [
+        ("a!menu", "Аяллын цэс нээх."),
+        ("a!status", "Түвшин, XP, зоос болон чадвараа харах."),
+        ("a!cooldowns", "Тоглох үйлдлүүдийн үлдсэн хугацааг харах."),
         ("a!profile", "Дүрийнхээ түвшин, XP-г хар."),
         ("a!daily", "Өдрийн шагналаа ав."),
         ("a!adventure", "Neon Cavern руу орж тулааны аргаа сонго."),

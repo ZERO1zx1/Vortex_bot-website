@@ -24,6 +24,7 @@ CASES = {
             "bail",
             "profile",
             "rank",
+            "cooldowns",
             "leaderboard",
             "skills",
             "shop",

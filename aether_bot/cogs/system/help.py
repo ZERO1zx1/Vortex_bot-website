@@ -20,7 +20,7 @@ class System(commands.Cog):
     def __init__(self, bot: commands.Bot) -> None:
         self.bot: AetherBotProtocol = bot  # type: ignore[assignment]
 
-    @commands.command(name="help", aliases=["h", "start", "эхлэх", "тусламж"])
+    @commands.command(name="help", aliases=["h", "menu", "start", "эхлэх", "тусламж"])
     async def help(self, ctx: commands.Context, category: str = "start") -> None:
         key = category.lower()
         if key not in CATEGORY_TITLES:
@@ -32,7 +32,9 @@ class System(commands.Cog):
     @commands.command(name="ping")
     async def ping(self, ctx: commands.Context) -> None:
         latency = self.bot.latency
-        reading = f"{round(latency * 1000)} ms" if math.isfinite(latency) else "Хэмжиж байна…"
+        reading = (
+            f"{round(latency * 1000)} ms" if math.isfinite(latency) else "Хэмжиж байна…"
+        )
         embed = base_embed(
             "⏱️ Aether Ping",
             f"Хариу өгөх хугацаа · {reading}",

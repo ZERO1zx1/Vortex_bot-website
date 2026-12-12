@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
+
 import discord
 from discord.ext import commands
 
+import config
 from cogs._bot_types import AetherBotProtocol
 from cogs._helpers import maybe_error, send_embed, send_view
 from core.exceptions import AetherError
@@ -15,13 +18,14 @@ from ui.embeds import (
     progress_bar,
 )
 from ui.rpg.profile_view import ProfileView
+from utils.time_utils import from_db, humanize_seconds, seconds_until
 
 
 class Profile(commands.Cog):
     def __init__(self, bot: commands.Bot) -> None:
         self.bot: AetherBotProtocol = bot  # type: ignore[assignment]
 
-    @commands.command(name="profile", aliases=["prof"])
+    @commands.command(name="profile", aliases=["prof", "status", "dashboard"])
     async def profile(
         self, ctx: commands.Context, member: discord.Member | None = None
     ) -> None:
@@ -59,6 +63,41 @@ class Profile(commands.Cog):
         )
         embed.add_field(name="🔐 SP", value=f"**{user.skill_points}**")
         await send_embed(ctx, embed)
+
+    @commands.command(name="cooldowns")
+    async def cooldowns(self, ctx: commands.Context) -> None:
+        user = await self.bot.wallet.balance(ctx.author.id)
+        action_names = (
+            ("work", "Ажил"),
+            ("crime", "Гэмт хэрэг"),
+            ("rob", "Дээрэм"),
+            ("adventure", "Адал явдал"),
+            ("boss", "Босс"),
+            ("hunt", "Ан"),
+            ("fish", "Загас"),
+            ("character_roll", "Дүр сугалах"),
+            ("character_daily", "Өдрийн дүр"),
+        )
+        remaining = await self.bot.cooldowns.remaining_many(
+            ctx.author.id, tuple(action for action, _ in action_names)
+        )
+        daily_at = from_db(user.last_daily_at)
+        daily_remaining = seconds_until(
+            daily_at + timedelta(seconds=config.DAILY_COOLDOWN_SEC)
+            if daily_at is not None
+            else None
+        )
+        lines = [
+            f"**Өдрийн шагнал** · {humanize_seconds(daily_remaining) if daily_remaining else 'Боломжтой'}",
+            *[
+                f"**{label}** · {humanize_seconds(remaining[action]) if remaining[action] else 'Боломжтой'}"
+                for action, label in action_names
+            ],
+        ]
+        await send_embed(
+            ctx,
+            base_embed("⏳ Aether Cooldowns", "\n".join(lines), color=0x5865F2),
+        )
 
     @commands.command(name="leaderboard", aliases=["lb"])
     async def leaderboard(self, ctx: commands.Context, category: str = "level") -> None:
