@@ -48,6 +48,7 @@ from services.games.hunt_fish_service import HuntFishService
 from services.rpg.character_service import CharacterService
 from services.rpg.inventory_service import InventoryService
 from services.rpg.level_service import LevelService
+from services.rpg.quest_service import QuestService
 from services.rpg.shop_service import ShopService
 from services.rpg.skill_service import SkillService
 from services.rpg.world_service import WorldService
@@ -59,6 +60,7 @@ COGS = (
     "cogs.system.fun",
     "cogs.system.events",
     "cogs.system.admin",
+    "cogs.system.hub",
     "cogs.economy.wallet",
     "cogs.economy.income",
     "cogs.economy.crime",
@@ -154,6 +156,11 @@ class AetherBot(commands.Bot):
             event_bus=self.event_bus,
         )
         self.levels.subscribe(self.event_bus)
+        self.quests = QuestService(
+            self.db,
+            levels=self.levels,
+            bus=self.event_bus,
+        )
         self.skills = SkillService(
             self.db,
             user_repo=self.user_repo,

@@ -25,7 +25,7 @@ class Profile(commands.Cog):
     def __init__(self, bot: commands.Bot) -> None:
         self.bot: AetherBotProtocol = bot  # type: ignore[assignment]
 
-    @commands.command(name="profile", aliases=["prof", "status", "dashboard"])
+    @commands.command(name="profile", aliases=["prof"])
     async def profile(
         self, ctx: commands.Context, member: discord.Member | None = None
     ) -> None:

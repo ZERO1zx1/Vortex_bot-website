@@ -37,6 +37,7 @@ from services.games.hunt_fish_service import HuntFishService
 from services.rpg.character_service import CharacterService
 from services.rpg.inventory_service import InventoryService
 from services.rpg.level_service import LevelService
+from services.rpg.quest_service import QuestService
 from services.rpg.shop_service import ShopService
 from services.rpg.skill_service import SkillService
 from services.rpg.world_service import WorldService
@@ -71,6 +72,8 @@ class AetherBotProtocol(Protocol):
     def wallet(self) -> WalletService: ...
     @property
     def levels(self) -> LevelService: ...
+    @property
+    def quests(self) -> QuestService: ...
     @property
     def skills(self) -> SkillService: ...
     @property

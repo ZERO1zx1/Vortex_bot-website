@@ -15,7 +15,7 @@ class Shop(commands.Cog):
     def __init__(self, bot: commands.Bot) -> None:
         self.bot: AetherBotProtocol = bot  # type: ignore[assignment]
 
-    @commands.command(name="shop", aliases=["st"])
+    @commands.command(name="shop")
     async def shop(self, ctx: commands.Context, category: str | None = None) -> None:
         try:
             items = await self.bot.shop.list_items(category)

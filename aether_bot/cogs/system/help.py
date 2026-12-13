@@ -20,7 +20,7 @@ class System(commands.Cog):
     def __init__(self, bot: commands.Bot) -> None:
         self.bot: AetherBotProtocol = bot  # type: ignore[assignment]
 
-    @commands.command(name="help", aliases=["h", "menu", "эхлэх", "тусламж"])
+    @commands.command(name="help", aliases=["h", "эхлэх", "тусламж"])
     async def help(self, ctx: commands.Context, category: str = "start") -> None:
         key = category.lower()
         if key not in CATEGORY_TITLES:

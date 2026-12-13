@@ -14,6 +14,7 @@ EXPECTED_COGS = {
     "Fun",
     "SystemEvents",
     "Admin",
+    "Hub",
     "Wallet",
     "Income",
     "Crime",
@@ -114,12 +115,15 @@ async def test_bot_loads_all_cogs(tmp_path: Path, monkeypatch) -> None:
             "slots",
             "blackjack",
             "duel",
+            "menu",
+            "dashboard",
         } <= names
-        assert app.get_command("menu") is app.get_command("help")
+        assert app.get_command("menu") is not app.get_command("help")
         assert app.get_command("start") is not app.get_command("help")
         assert app.get_command("class") is app.get_command("character")
-        assert app.get_command("status") is app.get_command("profile")
-        assert app.get_command("dashboard") is app.get_command("profile")
+        # status is no longer an alias of profile (moved to hub as separate command)
+        assert app.get_command("status") is not None
+        assert app.get_command("dashboard") is not None
         for command in app.commands:
             assert not isinstance(command, commands.HybridCommand)
         (group,) = app.tree.get_commands()

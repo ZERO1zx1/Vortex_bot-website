@@ -107,6 +107,7 @@ class UserReleased(Event):
 class QuestProgress(Event):
     user_id: int
     quest_key: str
+    idempotency_key: str | None = None
     increment: int = 1
 
 

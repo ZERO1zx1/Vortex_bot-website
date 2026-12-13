@@ -84,3 +84,23 @@ class CooldownRepository:
         return await self.db.execute(
             "DELETE FROM cooldowns WHERE expires_at <= CURRENT_TIMESTAMP"
         )
+
+    async def active(self, user_id: int) -> list[dict]:
+        """Return all active cooldowns for a user with remaining seconds."""
+        rows = await self.db.fetchall(
+            "SELECT action_key, expires_at FROM cooldowns "
+            "WHERE user_id = ? AND expires_at > CURRENT_TIMESTAMP",
+            (user_id,),
+        )
+        result = []
+        for row in rows:
+            remaining = await self.remaining(user_id, str(row["action_key"]))
+            if remaining > 0:
+                result.append(
+                    {
+                        "action_key": str(row["action_key"]),
+                        "expires_at": str(row["expires_at"]),
+                        "remaining_sec": remaining,
+                    }
+                )
+        return result
