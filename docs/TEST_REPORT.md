@@ -2,18 +2,18 @@
 
 ## Хүрээ
 
-2026-12-12-ны `codex/aether-nextgen` салбар, `origin/main`-ийн
+2026-12-13-ны `codex/aether-nextgen` салбар, `origin/main`-ийн
 `e368b4645b9bb7ae6a8cad68bb25f7ec89ff719c` суурь дээр.
 
 ## Локал шалгалт
 
 | Шалгалт | Үр дүн |
 |---|---|
-| `ruff format --check .` | Pass — 181 файл форматтай |
+| `ruff format --check .` | Pass — 187 файл форматтай |
 | `ruff check .` | Pass |
-| `mypy --ignore-missing-imports core utils services repositories ui cogs bot.py config.py tests` | Pass — 157 source files |
+| `mypy --ignore-missing-imports core utils services repositories ui cogs bot.py config.py tests` | Pass — 163 source files |
 | `python -m compileall` | Pass |
-| `pytest -q -W error` | 380 passed, 1 skipped |
+| `pytest -q -W error --basetemp=.pytest-tmp` | 390 passed, 1 skipped |
 | PostgreSQL fresh migration replay | CI workflow-д нэмсэн; remote run хүлээгдэж байна |
 
 Локал орчинд `initdb`, `pg_ctl`, `postgres` байхгүй бөгөөд Docker daemon-д
