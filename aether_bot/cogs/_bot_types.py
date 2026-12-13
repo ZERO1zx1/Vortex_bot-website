@@ -8,6 +8,9 @@ from __future__ import annotations
 
 from typing import Any, Protocol
 
+import discord
+from discord.ext import commands
+
 from core.database import Database
 from core.event_bus import EventBus
 from repositories.character_repo import CharacterRepository
@@ -116,6 +119,29 @@ class AetherBotProtocol(Protocol):
     @property
     def latency(self) -> float: ...
 
+    @property
+    def guilds(self) -> list[discord.Guild]: ...
+
+    @property
+    def users(self) -> list[discord.User]: ...
+
+    @property
+    def commands(self) -> list[commands.Command]: ...
+
+    @property
+    def maintenance_mode(self) -> bool: ...
+
+    @maintenance_mode.setter
+    def maintenance_mode(self, value: bool) -> None: ...
+
+    @property
+    def maintenance_message(self) -> str | None: ...
+
+    @maintenance_message.setter
+    def maintenance_message(self, value: str | None) -> None: ...
+
     def get_channel(self, channel_id: int | None) -> Any: ...
 
     def get_context(self, message: Any) -> Any: ...
+
+    async def reload_extension(self, name: str) -> None: ...

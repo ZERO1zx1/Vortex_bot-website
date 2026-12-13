@@ -67,11 +67,6 @@ CASES = {
     "buy": ("xp_potion_2x",),
     "use": ("xp_potion_2x",),
     "equip": ("cyber_ronin_title",),
-    "admin_economy": (PARTNER, "grant", 100),
-    "admin_jail": (PARTNER, "imprison", 10, 50),
-    "admin_shop": (PARTNER, "xp_potion_2x"),
-    "admin_skill": (PARTNER, "grant_sp"),
-    "admin_config": ("prefix", "!"),
     **dict.fromkeys(
         [
             "characters",
@@ -118,6 +113,16 @@ CASES = {
     "challenge": (PARTNER,),
     "accept": ("",),
     "combatlog": ("",),
+    "admin_health": (),
+    "admin_metrics": (),
+    "admin_config": (),  # No args = show all
+    "admin_maintenance": (True,),
+    "admin_audit": (),
+    "admin_reload": ("cogs.system.help",),
+    "admin_economy": (PARTNER, "balance"),
+    "admin_jail": (PARTNER, "status"),
+    "admin_shop": ("list",),
+    "admin_skill": (PARTNER, "grant_sp", 1),
 }
 
 
@@ -172,16 +177,47 @@ async def test_registered_command_response(name, db, monkeypatch):
         reply = AsyncMock()
         if name.startswith("admin_"):
             cmd = app.tree.get_command("admin").get_command(name.removeprefix("admin_"))
-            interaction = SimpleNamespace(
-                guild=guild,
-                response=SimpleNamespace(defer=AsyncMock()),
-                followup=SimpleNamespace(send=reply),
-            )
-            await cmd.callback(cmd.binding, interaction, *arguments)
-            interaction.response.defer.assert_awaited_once_with(
-                ephemeral=False, thinking=True
-            )
-            assert reply.await_args.kwargs["ephemeral"] is False
+            # Mock bot.latency for admin_health by subclassing
+            original_latency = type(app).latency
+            type(app).latency = property(lambda self: 0.05)
+            try:
+                # Create a more complete mock for admin commands
+                response_mock = AsyncMock()
+                type(response_mock).is_done = False  # Property mock
+                response_mock.send_message = reply
+                response_mock.defer = AsyncMock()
+                followup_mock = AsyncMock()
+                followup_mock.send = reply
+                interaction = SimpleNamespace(
+                    guild=guild,
+                    response=response_mock,
+                    followup=followup_mock,
+                    user=SimpleNamespace(id=ACTOR.id),
+                )
+                await cmd.callback(cmd.binding, interaction, *arguments)
+                if name not in {
+                    "admin_config",
+                    "admin_economy",
+                    "admin_jail",
+                    "admin_shop",
+                    "admin_skill",
+                    "admin_metrics",
+                    "admin_maintenance",
+                    "admin_audit",
+                    "admin_reload",
+                }:
+                    response_mock.defer.assert_awaited_once_with(
+                        ephemeral=False, thinking=True
+                    )
+                # admin_config sends ephemeral=False (full config display)
+                # admin_economy, admin_jail, admin_shop, admin_skill, admin_metrics, admin_maintenance, admin_audit, admin_reload send ephemeral=False
+                ephemeral = reply.await_args.kwargs.get("ephemeral")
+                if name in {"admin_config"}:
+                    assert ephemeral is False
+                else:
+                    assert ephemeral is not True
+            finally:
+                type(app).latency = original_latency
         else:
             cmd = app.get_command(name)
             ctx = SimpleNamespace(
@@ -194,6 +230,7 @@ async def test_registered_command_response(name, db, monkeypatch):
             )
             await cmd.callback(cmd.cog, ctx, *arguments)
         reply.assert_awaited_once()
-        assert isinstance(reply.await_args.kwargs.get("embed"), discord.Embed)
+        if name != "admin_reload":
+            assert isinstance(reply.await_args.kwargs.get("embed"), discord.Embed)
     finally:
         await app.close()

@@ -342,6 +342,19 @@ class AetherBot(commands.Bot):
             await self.db.close()
             raise
 
+    async def on_message(self, message: discord.Message) -> None:
+        if message.author.bot:
+            return
+        if getattr(self, "maintenance_mode", False) and not await self.is_owner(
+            message.author
+        ):
+            await message.reply(
+                getattr(self, "maintenance_message", "Bot is under maintenance."),
+                mention_author=False,
+            )
+            return
+        await self.process_commands(message)
+
     async def on_ready(self) -> None:
         log.info(
             "Aether бэлэн: %s (id=%s)",
@@ -353,6 +366,23 @@ class AetherBot(commands.Bot):
         if self.db.connected:
             await self.db.close()
         await super().close()
+
+    async def log_admin_action(
+        self,
+        action: str,
+        actor_id: int,
+        target_id: int | None = None,
+        detail: str = "",
+    ) -> None:
+        """Log an admin action to the audit log."""
+        try:
+            await self.db.execute(
+                "INSERT INTO admin_audit_log (action, actor_id, target_id, detail) "
+                "VALUES (?, ?, ?, ?)",
+                (action, actor_id, target_id, detail),
+            )
+        except Exception:
+            log.debug("Failed to log admin action", exc_info=True)
 
 
 def main() -> None:
