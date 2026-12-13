@@ -216,3 +216,27 @@ class RouletteNumberModal(_CallbackModal):
             )
             return
         await self._invoke(interaction, value=self.amount.value, number=int(number))
+
+
+class SearchModal(_CallbackModal):
+    """Search modal for help system."""
+
+    def __init__(
+        self,
+        *,
+        title: str,
+        placeholder: str,
+        on_submit: Callable[[discord.Interaction, str], Awaitable[None]],
+    ) -> None:
+        super().__init__(title=title)
+        self._on_submit = on_submit
+        self.query: discord.ui.TextInput[Any] = discord.ui.TextInput(
+            label="Search",
+            placeholder=placeholder,
+            min_length=1,
+            max_length=100,
+        )
+        self.add_item(self.query)
+
+    async def on_submit(self, interaction: discord.Interaction) -> None:
+        await self._on_submit(interaction, str(self.query.value))
