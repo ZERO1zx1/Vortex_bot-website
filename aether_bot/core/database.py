@@ -22,6 +22,10 @@ _LEAKED_TX_MESSAGE = (
     "DB транзакц өөр task руу тархсан байна — transaction() дотор "
     "create_task хийхгүй байх."
 )
+_CREATE_TABLE_RE = re.compile(
+    r"\bCREATE\s+TABLE(?:\s+IF\s+NOT\s+EXISTS)?\s+([A-Za-z_][A-Za-z0-9_]*)",
+    re.IGNORECASE,
+)
 
 
 class DatabaseTimestamp(str):
@@ -278,7 +282,18 @@ class Database:
                 "SELECT relrowsecurity FROM pg_class "
                 "WHERE oid = to_regclass('schema_migrations')"
             )
+            legacy_schema = False
             if rls_enabled is None:
+                # Older Aether databases predate the migration ledger. If the
+                # baseline users table already exists, adopt only migrations
+                # whose complete table set is present. This preserves player
+                # data while still refusing partial migrations.
+                legacy_schema = (
+                    await connection.fetchval(
+                        "SELECT to_regclass('public.users')"
+                    )
+                    is not None
+                )
                 await connection.execute(
                     """
                     CREATE TABLE IF NOT EXISTS schema_migrations (
@@ -323,6 +338,17 @@ class Database:
                     if applied[version][1] != digest:
                         raise RuntimeError(f"Migration {path.name} өөрчлөгдсөн байна.")
                     continue
+                if legacy_schema and await self._legacy_migration_is_complete(
+                    connection, path
+                ):
+                    await connection.execute(
+                        "INSERT INTO schema_migrations (version, name, checksum) "
+                        "VALUES ($1, $2, $3)",
+                        version,
+                        name,
+                        digest,
+                    )
+                    continue
                 await connection.execute(path.read_text(encoding="utf-8"))
                 await connection.execute(
                     "INSERT INTO schema_migrations (version, name, checksum) "
@@ -331,3 +357,19 @@ class Database:
                     name,
                     digest,
                 )
+
+    @staticmethod
+    async def _legacy_migration_is_complete(connection: Any, path: Path) -> bool:
+        """Return true only when every table declared by a legacy migration exists."""
+        tables = _CREATE_TABLE_RE.findall(path.read_text(encoding="utf-8"))
+        if not tables:
+            return False
+        for table in tables:
+            if (
+                await connection.fetchval(
+                    "SELECT to_regclass(?)", f"public.{table}"
+                )
+                is None
+            ):
+                return False
+        return True
