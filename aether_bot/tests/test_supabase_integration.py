@@ -53,7 +53,7 @@ async def test_fresh_supabase_schema_and_seed() -> None:
 
     async with Database(test_url, migrations_dir=config.MIGRATIONS_DIR, ssl=ssl) as db:
         assert await db.fetchval("SELECT COUNT(*) FROM shop_items") == 6
-        assert await db.fetchval("SELECT COUNT(*) FROM schema_migrations") == 6
+        assert await db.fetchval("SELECT COUNT(*) FROM schema_migrations") == 11
         assert await db.fetchval("SELECT COUNT(*) FROM open_game_wagers") == 0
         assert (
             await db.fetchval(
