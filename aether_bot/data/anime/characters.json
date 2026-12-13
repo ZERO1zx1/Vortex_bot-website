@@ -1,32 +1,852 @@
 [
-  {"id":"naruto","name":"Naruto Uzumaki","series":"Naruto","rarity":"common","icon":"🍥"},
-  {"id":"sakura","name":"Sakura Haruno","series":"Naruto","rarity":"common","icon":"🌸"},
-  {"id":"kakashi","name":"Kakashi Hatake","series":"Naruto","rarity":"rare","icon":"⚡"},
-  {"id":"itachi","name":"Itachi Uchiha","series":"Naruto","rarity":"epic","icon":"🐦‍⬛"},
-  {"id":"luffy","name":"Monkey D. Luffy","series":"One Piece","rarity":"common","icon":"🏴‍☠️"},
-  {"id":"nami","name":"Nami","series":"One Piece","rarity":"common","icon":"🌩️"},
-  {"id":"zoro","name":"Roronoa Zoro","series":"One Piece","rarity":"rare","icon":"⚔️"},
-  {"id":"shanks","name":"Shanks","series":"One Piece","rarity":"legendary","icon":"🔴"},
-  {"id":"ichigo","name":"Ichigo Kurosaki","series":"Bleach","rarity":"rare","icon":"🗡️"},
-  {"id":"rukia","name":"Rukia Kuchiki","series":"Bleach","rarity":"common","icon":"❄️"},
-  {"id":"aizen","name":"Sosuke Aizen","series":"Bleach","rarity":"epic","icon":"🌀"},
-  {"id":"tanjiro","name":"Tanjiro Kamado","series":"Demon Slayer","rarity":"common","icon":"🌊"},
-  {"id":"nezuko","name":"Nezuko Kamado","series":"Demon Slayer","rarity":"rare","icon":"🎋"},
-  {"id":"rengoku","name":"Kyojuro Rengoku","series":"Demon Slayer","rarity":"epic","icon":"🔥"},
-  {"id":"yuji","name":"Yuji Itadori","series":"Jujutsu Kaisen","rarity":"common","icon":"👊"},
-  {"id":"megumi","name":"Megumi Fushiguro","series":"Jujutsu Kaisen","rarity":"rare","icon":"🐺"},
-  {"id":"gojo","name":"Satoru Gojo","series":"Jujutsu Kaisen","rarity":"legendary","icon":"🔵"},
-  {"id":"eren","name":"Eren Yeager","series":"Attack on Titan","rarity":"rare","icon":"🪽"},
-  {"id":"mikasa","name":"Mikasa Ackerman","series":"Attack on Titan","rarity":"rare","icon":"🧣"},
-  {"id":"levi","name":"Levi Ackerman","series":"Attack on Titan","rarity":"epic","icon":"🗡️"},
-  {"id":"frieren","name":"Frieren","series":"Frieren","rarity":"epic","icon":"✨"},
-  {"id":"fern","name":"Fern","series":"Frieren","rarity":"common","icon":"🪄"},
-  {"id":"anya","name":"Anya Forger","series":"Spy x Family","rarity":"common","icon":"🥜"},
-  {"id":"yor","name":"Yor Forger","series":"Spy x Family","rarity":"rare","icon":"🌹"},
-  {"id":"deku","name":"Izuku Midoriya","series":"My Hero Academia","rarity":"common","icon":"💚"},
-  {"id":"bakugo","name":"Katsuki Bakugo","series":"My Hero Academia","rarity":"rare","icon":"💥"},
-  {"id":"denji","name":"Denji","series":"Chainsaw Man","rarity":"common","icon":"🪚"},
-  {"id":"power","name":"Power","series":"Chainsaw Man","rarity":"rare","icon":"🩸"},
-  {"id":"light","name":"Light Yagami","series":"Death Note","rarity":"epic","icon":"📓"},
-  {"id":"goku","name":"Son Goku","series":"Dragon Ball","rarity":"legendary","icon":"🐉"}
+  {
+    "id": "naruto",
+    "name": "Naruto Uzumaki",
+    "series": "Naruto",
+    "rarity": "common",
+    "icon": "🍥"
+  },
+  {
+    "id": "sakura",
+    "name": "Sakura Haruno",
+    "series": "Naruto",
+    "rarity": "common",
+    "icon": "🌸"
+  },
+  {
+    "id": "kakashi",
+    "name": "Kakashi Hatake",
+    "series": "Naruto",
+    "rarity": "rare",
+    "icon": "⚡"
+  },
+  {
+    "id": "itachi",
+    "name": "Itachi Uchiha",
+    "series": "Naruto",
+    "rarity": "epic",
+    "icon": "🐦‍⬛"
+  },
+  {
+    "id": "luffy",
+    "name": "Monkey D. Luffy",
+    "series": "One Piece",
+    "rarity": "common",
+    "icon": "🏴‍☠️"
+  },
+  {
+    "id": "nami",
+    "name": "Nami",
+    "series": "One Piece",
+    "rarity": "common",
+    "icon": "🌩️"
+  },
+  {
+    "id": "zoro",
+    "name": "Roronoa Zoro",
+    "series": "One Piece",
+    "rarity": "rare",
+    "icon": "⚔️"
+  },
+  {
+    "id": "shanks",
+    "name": "Shanks",
+    "series": "One Piece",
+    "rarity": "legendary",
+    "icon": "🔴"
+  },
+  {
+    "id": "ichigo",
+    "name": "Ichigo Kurosaki",
+    "series": "Bleach",
+    "rarity": "rare",
+    "icon": "🗡️"
+  },
+  {
+    "id": "rukia",
+    "name": "Rukia Kuchiki",
+    "series": "Bleach",
+    "rarity": "common",
+    "icon": "❄️"
+  },
+  {
+    "id": "aizen",
+    "name": "Sosuke Aizen",
+    "series": "Bleach",
+    "rarity": "epic",
+    "icon": "🌀"
+  },
+  {
+    "id": "tanjiro",
+    "name": "Tanjiro Kamado",
+    "series": "Demon Slayer",
+    "rarity": "common",
+    "icon": "🌊"
+  },
+  {
+    "id": "nezuko",
+    "name": "Nezuko Kamado",
+    "series": "Demon Slayer",
+    "rarity": "rare",
+    "icon": "🎋"
+  },
+  {
+    "id": "rengoku",
+    "name": "Kyojuro Rengoku",
+    "series": "Demon Slayer",
+    "rarity": "epic",
+    "icon": "🔥"
+  },
+  {
+    "id": "yuji",
+    "name": "Yuji Itadori",
+    "series": "Jujutsu Kaisen",
+    "rarity": "common",
+    "icon": "👊"
+  },
+  {
+    "id": "megumi",
+    "name": "Megumi Fushiguro",
+    "series": "Jujutsu Kaisen",
+    "rarity": "rare",
+    "icon": "🐺"
+  },
+  {
+    "id": "gojo",
+    "name": "Satoru Gojo",
+    "series": "Jujutsu Kaisen",
+    "rarity": "legendary",
+    "icon": "🔵"
+  },
+  {
+    "id": "eren",
+    "name": "Eren Yeager",
+    "series": "Attack on Titan",
+    "rarity": "rare",
+    "icon": "🪽"
+  },
+  {
+    "id": "mikasa",
+    "name": "Mikasa Ackerman",
+    "series": "Attack on Titan",
+    "rarity": "rare",
+    "icon": "🧣"
+  },
+  {
+    "id": "levi",
+    "name": "Levi Ackerman",
+    "series": "Attack on Titan",
+    "rarity": "epic",
+    "icon": "🗡️"
+  },
+  {
+    "id": "frieren",
+    "name": "Frieren",
+    "series": "Frieren",
+    "rarity": "epic",
+    "icon": "✨"
+  },
+  {
+    "id": "fern",
+    "name": "Fern",
+    "series": "Frieren",
+    "rarity": "common",
+    "icon": "🪄"
+  },
+  {
+    "id": "anya",
+    "name": "Anya Forger",
+    "series": "Spy x Family",
+    "rarity": "common",
+    "icon": "🥜"
+  },
+  {
+    "id": "yor",
+    "name": "Yor Forger",
+    "series": "Spy x Family",
+    "rarity": "rare",
+    "icon": "🌹"
+  },
+  {
+    "id": "deku",
+    "name": "Izuku Midoriya",
+    "series": "My Hero Academia",
+    "rarity": "common",
+    "icon": "💚"
+  },
+  {
+    "id": "bakugo",
+    "name": "Katsuki Bakugo",
+    "series": "My Hero Academia",
+    "rarity": "rare",
+    "icon": "💥"
+  },
+  {
+    "id": "denji",
+    "name": "Denji",
+    "series": "Chainsaw Man",
+    "rarity": "common",
+    "icon": "🪚"
+  },
+  {
+    "id": "power",
+    "name": "Power",
+    "series": "Chainsaw Man",
+    "rarity": "rare",
+    "icon": "🩸"
+  },
+  {
+    "id": "light",
+    "name": "Light Yagami",
+    "series": "Death Note",
+    "rarity": "epic",
+    "icon": "📓"
+  },
+  {
+    "id": "goku",
+    "name": "Son Goku",
+    "series": "Dragon Ball",
+    "rarity": "legendary",
+    "icon": "🐉"
+  },
+  {
+    "id": "aila",
+    "name": "Aila",
+    "series": "Glasswater Atlas",
+    "rarity": "common",
+    "icon": "🧭",
+    "bio": "Aila бол шилэн нуурын мөсөн дор мартагдсан замыг хайдаг газрын зурагч."
+  },
+  {
+    "id": "ruun",
+    "name": "Ruun",
+    "series": "Glasswater Atlas",
+    "rarity": "common",
+    "icon": "🧭",
+    "bio": "Ruun бол шилэн нуурын мөсөн дор мартагдсан замыг хайдаг дуучин."
+  },
+  {
+    "id": "tavi",
+    "name": "Tavi",
+    "series": "Glasswater Atlas",
+    "rarity": "rare",
+    "icon": "🧭",
+    "bio": "Tavi бол шилэн нуурын мөсөн дор мартагдсан замыг хайдаг сийлбэрч."
+  },
+  {
+    "id": "eska",
+    "name": "Eska",
+    "series": "Glasswater Atlas",
+    "rarity": "common",
+    "icon": "🧭",
+    "bio": "Eska бол шилэн нуурын мөсөн дор мартагдсан замыг хайдаг орчуулагч."
+  },
+  {
+    "id": "mori",
+    "name": "Mori",
+    "series": "Glasswater Atlas",
+    "rarity": "rare",
+    "icon": "🧭",
+    "bio": "Mori бол шилэн нуурын мөсөн дор мартагдсан замыг хайдаг архивч."
+  },
+  {
+    "id": "zela",
+    "name": "Zela",
+    "series": "Glasswater Atlas",
+    "rarity": "rare",
+    "icon": "🧭",
+    "bio": "Zela бол шилэн нуурын мөсөн дор мартагдсан замыг хайдаг манаач."
+  },
+  {
+    "id": "suvi",
+    "name": "Suvi",
+    "series": "Glasswater Atlas",
+    "rarity": "epic",
+    "icon": "🧭",
+    "bio": "Suvi бол шилэн нуурын мөсөн дор мартагдсан замыг хайдаг цаг засварчин."
+  },
+  {
+    "id": "renna",
+    "name": "Renna",
+    "series": "Glasswater Atlas",
+    "rarity": "common",
+    "icon": "🧭",
+    "bio": "Renna бол шилэн нуурын мөсөн дор мартагдсан замыг хайдаг дархан."
+  },
+  {
+    "id": "oshi",
+    "name": "Oshi",
+    "series": "Glasswater Atlas",
+    "rarity": "epic",
+    "icon": "🧭",
+    "bio": "Oshi бол шилэн нуурын мөсөн дор мартагдсан замыг хайдаг завьчин."
+  },
+  {
+    "id": "ketu",
+    "name": "Ketu",
+    "series": "Glasswater Atlas",
+    "rarity": "legendary",
+    "icon": "🧭",
+    "bio": "Ketu бол шилэн нуурын мөсөн дор мартагдсан замыг хайдаг багш."
+  },
+  {
+    "id": "vesha",
+    "name": "Vesha",
+    "series": "Emberloom Caravan",
+    "rarity": "common",
+    "icon": "🧵",
+    "bio": "Vesha бол галт уулын бэл дэх нүүдлийн урчуудтай аялдаг газрын зурагч."
+  },
+  {
+    "id": "orun",
+    "name": "Orun",
+    "series": "Emberloom Caravan",
+    "rarity": "common",
+    "icon": "🧵",
+    "bio": "Orun бол галт уулын бэл дэх нүүдлийн урчуудтай аялдаг дуучин."
+  },
+  {
+    "id": "nima",
+    "name": "Nima",
+    "series": "Emberloom Caravan",
+    "rarity": "rare",
+    "icon": "🧵",
+    "bio": "Nima бол галт уулын бэл дэх нүүдлийн урчуудтай аялдаг сийлбэрч."
+  },
+  {
+    "id": "kulen",
+    "name": "Kulen",
+    "series": "Emberloom Caravan",
+    "rarity": "common",
+    "icon": "🧵",
+    "bio": "Kulen бол галт уулын бэл дэх нүүдлийн урчуудтай аялдаг орчуулагч."
+  },
+  {
+    "id": "arri",
+    "name": "Arri",
+    "series": "Emberloom Caravan",
+    "rarity": "rare",
+    "icon": "🧵",
+    "bio": "Arri бол галт уулын бэл дэх нүүдлийн урчуудтай аялдаг архивч."
+  },
+  {
+    "id": "yavo",
+    "name": "Yavo",
+    "series": "Emberloom Caravan",
+    "rarity": "rare",
+    "icon": "🧵",
+    "bio": "Yavo бол галт уулын бэл дэх нүүдлийн урчуудтай аялдаг манаач."
+  },
+  {
+    "id": "ilka",
+    "name": "Ilka",
+    "series": "Emberloom Caravan",
+    "rarity": "epic",
+    "icon": "🧵",
+    "bio": "Ilka бол галт уулын бэл дэх нүүдлийн урчуудтай аялдаг цаг засварчин."
+  },
+  {
+    "id": "maavi",
+    "name": "Maavi",
+    "series": "Emberloom Caravan",
+    "rarity": "common",
+    "icon": "🧵",
+    "bio": "Maavi бол галт уулын бэл дэх нүүдлийн урчуудтай аялдаг дархан."
+  },
+  {
+    "id": "brenu",
+    "name": "Brenu",
+    "series": "Emberloom Caravan",
+    "rarity": "epic",
+    "icon": "🧵",
+    "bio": "Brenu бол галт уулын бэл дэх нүүдлийн урчуудтай аялдаг завьчин."
+  },
+  {
+    "id": "lusha",
+    "name": "Lusha",
+    "series": "Emberloom Caravan",
+    "rarity": "legendary",
+    "icon": "🧵",
+    "bio": "Lusha бол галт уулын бэл дэх нүүдлийн урчуудтай аялдаг багш."
+  },
+  {
+    "id": "satra",
+    "name": "Satra",
+    "series": "Observatory Nine",
+    "rarity": "common",
+    "icon": "🔭",
+    "bio": "Satra бол алга болсон одны гэрлийг мөшгөдөг газрын зурагч."
+  },
+  {
+    "id": "ello",
+    "name": "Ello",
+    "series": "Observatory Nine",
+    "rarity": "common",
+    "icon": "🔭",
+    "bio": "Ello бол алга болсон одны гэрлийг мөшгөдөг дуучин."
+  },
+  {
+    "id": "kiri",
+    "name": "Kiri",
+    "series": "Observatory Nine",
+    "rarity": "rare",
+    "icon": "🔭",
+    "bio": "Kiri бол алга болсон одны гэрлийг мөшгөдөг сийлбэрч."
+  },
+  {
+    "id": "pavo",
+    "name": "Pavo",
+    "series": "Observatory Nine",
+    "rarity": "common",
+    "icon": "🔭",
+    "bio": "Pavo бол алга болсон одны гэрлийг мөшгөдөг орчуулагч."
+  },
+  {
+    "id": "denna",
+    "name": "Denna",
+    "series": "Observatory Nine",
+    "rarity": "rare",
+    "icon": "🔭",
+    "bio": "Denna бол алга болсон одны гэрлийг мөшгөдөг архивч."
+  },
+  {
+    "id": "luvo",
+    "name": "Luvo",
+    "series": "Observatory Nine",
+    "rarity": "rare",
+    "icon": "🔭",
+    "bio": "Luvo бол алга болсон одны гэрлийг мөшгөдөг манаач."
+  },
+  {
+    "id": "orli",
+    "name": "Orli",
+    "series": "Observatory Nine",
+    "rarity": "epic",
+    "icon": "🔭",
+    "bio": "Orli бол алга болсон одны гэрлийг мөшгөдөг цаг засварчин."
+  },
+  {
+    "id": "eshen",
+    "name": "Eshen",
+    "series": "Observatory Nine",
+    "rarity": "common",
+    "icon": "🔭",
+    "bio": "Eshen бол алга болсон одны гэрлийг мөшгөдөг дархан."
+  },
+  {
+    "id": "vika",
+    "name": "Vika",
+    "series": "Observatory Nine",
+    "rarity": "epic",
+    "icon": "🔭",
+    "bio": "Vika бол алга болсон одны гэрлийг мөшгөдөг завьчин."
+  },
+  {
+    "id": "toru",
+    "name": "Toru",
+    "series": "Observatory Nine",
+    "rarity": "legendary",
+    "icon": "🔭",
+    "bio": "Toru бол алга болсон одны гэрлийг мөшгөдөг багш."
+  },
+  {
+    "id": "melli",
+    "name": "Melli",
+    "series": "Rainbell Harbor",
+    "rarity": "common",
+    "icon": "🔔",
+    "bio": "Melli бол далайн мананд төөрсөн завийг боомтод чиглүүлдэг газрын зурагч."
+  },
+  {
+    "id": "ravo",
+    "name": "Ravo",
+    "series": "Rainbell Harbor",
+    "rarity": "common",
+    "icon": "🔔",
+    "bio": "Ravo бол далайн мананд төөрсөн завийг боомтод чиглүүлдэг дуучин."
+  },
+  {
+    "id": "usen",
+    "name": "Usen",
+    "series": "Rainbell Harbor",
+    "rarity": "rare",
+    "icon": "🔔",
+    "bio": "Usen бол далайн мананд төөрсөн завийг боомтод чиглүүлдэг сийлбэрч."
+  },
+  {
+    "id": "anka",
+    "name": "Anka",
+    "series": "Rainbell Harbor",
+    "rarity": "common",
+    "icon": "🔔",
+    "bio": "Anka бол далайн мананд төөрсөн завийг боомтод чиглүүлдэг орчуулагч."
+  },
+  {
+    "id": "veshi",
+    "name": "Veshi",
+    "series": "Rainbell Harbor",
+    "rarity": "rare",
+    "icon": "🔔",
+    "bio": "Veshi бол далайн мананд төөрсөн завийг боомтод чиглүүлдэг архивч."
+  },
+  {
+    "id": "eru",
+    "name": "Eru",
+    "series": "Rainbell Harbor",
+    "rarity": "rare",
+    "icon": "🔔",
+    "bio": "Eru бол далайн мананд төөрсөн завийг боомтод чиглүүлдэг манаач."
+  },
+  {
+    "id": "solvi",
+    "name": "Solvi",
+    "series": "Rainbell Harbor",
+    "rarity": "epic",
+    "icon": "🔔",
+    "bio": "Solvi бол далайн мананд төөрсөн завийг боомтод чиглүүлдэг цаг засварчин."
+  },
+  {
+    "id": "naelo",
+    "name": "Naelo",
+    "series": "Rainbell Harbor",
+    "rarity": "common",
+    "icon": "🔔",
+    "bio": "Naelo бол далайн мананд төөрсөн завийг боомтод чиглүүлдэг дархан."
+  },
+  {
+    "id": "kessa",
+    "name": "Kessa",
+    "series": "Rainbell Harbor",
+    "rarity": "epic",
+    "icon": "🔔",
+    "bio": "Kessa бол далайн мананд төөрсөн завийг боомтод чиглүүлдэг завьчин."
+  },
+  {
+    "id": "davin",
+    "name": "Davin",
+    "series": "Rainbell Harbor",
+    "rarity": "legendary",
+    "icon": "🔔",
+    "bio": "Davin бол далайн мананд төөрсөн завийг боомтод чиглүүлдэг багш."
+  },
+  {
+    "id": "piri",
+    "name": "Piri",
+    "series": "Paperwing Post",
+    "rarity": "common",
+    "icon": "🪶",
+    "bio": "Piri бол уулын тосгодод цаасан шувуугаар захиа хүргэдэг газрын зурагч."
+  },
+  {
+    "id": "luma",
+    "name": "Luma",
+    "series": "Paperwing Post",
+    "rarity": "common",
+    "icon": "🪶",
+    "bio": "Luma бол уулын тосгодод цаасан шувуугаар захиа хүргэдэг дуучин."
+  },
+  {
+    "id": "kavi",
+    "name": "Kavi",
+    "series": "Paperwing Post",
+    "rarity": "rare",
+    "icon": "🪶",
+    "bio": "Kavi бол уулын тосгодод цаасан шувуугаар захиа хүргэдэг сийлбэрч."
+  },
+  {
+    "id": "yuna",
+    "name": "Yuna",
+    "series": "Paperwing Post",
+    "rarity": "common",
+    "icon": "🪶",
+    "bio": "Yuna бол уулын тосгодод цаасан шувуугаар захиа хүргэдэг орчуулагч."
+  },
+  {
+    "id": "sovin",
+    "name": "Sovin",
+    "series": "Paperwing Post",
+    "rarity": "rare",
+    "icon": "🪶",
+    "bio": "Sovin бол уулын тосгодод цаасан шувуугаар захиа хүргэдэг архивч."
+  },
+  {
+    "id": "elda",
+    "name": "Elda",
+    "series": "Paperwing Post",
+    "rarity": "rare",
+    "icon": "🪶",
+    "bio": "Elda бол уулын тосгодод цаасан шувуугаар захиа хүргэдэг манаач."
+  },
+  {
+    "id": "miru",
+    "name": "Miru",
+    "series": "Paperwing Post",
+    "rarity": "epic",
+    "icon": "🪶",
+    "bio": "Miru бол уулын тосгодод цаасан шувуугаар захиа хүргэдэг цаг засварчин."
+  },
+  {
+    "id": "evin",
+    "name": "Evin",
+    "series": "Paperwing Post",
+    "rarity": "common",
+    "icon": "🪶",
+    "bio": "Evin бол уулын тосгодод цаасан шувуугаар захиа хүргэдэг дархан."
+  },
+  {
+    "id": "naro",
+    "name": "Naro",
+    "series": "Paperwing Post",
+    "rarity": "epic",
+    "icon": "🪶",
+    "bio": "Naro бол уулын тосгодод цаасан шувуугаар захиа хүргэдэг завьчин."
+  },
+  {
+    "id": "sela",
+    "name": "Sela",
+    "series": "Paperwing Post",
+    "rarity": "legendary",
+    "icon": "🪶",
+    "bio": "Sela бол уулын тосгодод цаасан шувуугаар захиа хүргэдэг багш."
+  },
+  {
+    "id": "jorri",
+    "name": "Jorri",
+    "series": "Copper Orchard",
+    "rarity": "common",
+    "icon": "🌱",
+    "bio": "Jorri бол зэс моддын дундаас эмчилгээний үр цуглуулдаг газрын зурагч."
+  },
+  {
+    "id": "tella",
+    "name": "Tella",
+    "series": "Copper Orchard",
+    "rarity": "common",
+    "icon": "🌱",
+    "bio": "Tella бол зэс моддын дундаас эмчилгээний үр цуглуулдаг дуучин."
+  },
+  {
+    "id": "bram",
+    "name": "Bram",
+    "series": "Copper Orchard",
+    "rarity": "rare",
+    "icon": "🌱",
+    "bio": "Bram бол зэс моддын дундаас эмчилгээний үр цуглуулдаг сийлбэрч."
+  },
+  {
+    "id": "silen",
+    "name": "Silen",
+    "series": "Copper Orchard",
+    "rarity": "common",
+    "icon": "🌱",
+    "bio": "Silen бол зэс моддын дундаас эмчилгээний үр цуглуулдаг орчуулагч."
+  },
+  {
+    "id": "meri",
+    "name": "Meri",
+    "series": "Copper Orchard",
+    "rarity": "rare",
+    "icon": "🌱",
+    "bio": "Meri бол зэс моддын дундаас эмчилгээний үр цуглуулдаг архивч."
+  },
+  {
+    "id": "yulan",
+    "name": "Yulan",
+    "series": "Copper Orchard",
+    "rarity": "rare",
+    "icon": "🌱",
+    "bio": "Yulan бол зэс моддын дундаас эмчилгээний үр цуглуулдаг манаач."
+  },
+  {
+    "id": "viri",
+    "name": "Viri",
+    "series": "Copper Orchard",
+    "rarity": "epic",
+    "icon": "🌱",
+    "bio": "Viri бол зэс моддын дундаас эмчилгээний үр цуглуулдаг цаг засварчин."
+  },
+  {
+    "id": "hessa",
+    "name": "Hessa",
+    "series": "Copper Orchard",
+    "rarity": "common",
+    "icon": "🌱",
+    "bio": "Hessa бол зэс моддын дундаас эмчилгээний үр цуглуулдаг дархан."
+  },
+  {
+    "id": "corda",
+    "name": "Corda",
+    "series": "Copper Orchard",
+    "rarity": "epic",
+    "icon": "🌱",
+    "bio": "Corda бол зэс моддын дундаас эмчилгээний үр цуглуулдаг завьчин."
+  },
+  {
+    "id": "ulla",
+    "name": "Ulla",
+    "series": "Copper Orchard",
+    "rarity": "legendary",
+    "icon": "🌱",
+    "bio": "Ulla бол зэс моддын дундаас эмчилгээний үр цуглуулдаг багш."
+  },
+  {
+    "id": "ressa",
+    "name": "Ressa",
+    "series": "Moonchalk Theatre",
+    "rarity": "common",
+    "icon": "🎭",
+    "bio": "Ressa бол сарны гэрлээр сүүдрийн жүжиг бүтээдэг газрын зурагч."
+  },
+  {
+    "id": "avi",
+    "name": "Avi",
+    "series": "Moonchalk Theatre",
+    "rarity": "common",
+    "icon": "🎭",
+    "bio": "Avi бол сарны гэрлээр сүүдрийн жүжиг бүтээдэг дуучин."
+  },
+  {
+    "id": "garen",
+    "name": "Garen",
+    "series": "Moonchalk Theatre",
+    "rarity": "rare",
+    "icon": "🎭",
+    "bio": "Garen бол сарны гэрлээр сүүдрийн жүжиг бүтээдэг сийлбэрч."
+  },
+  {
+    "id": "imra",
+    "name": "Imra",
+    "series": "Moonchalk Theatre",
+    "rarity": "common",
+    "icon": "🎭",
+    "bio": "Imra бол сарны гэрлээр сүүдрийн жүжиг бүтээдэг орчуулагч."
+  },
+  {
+    "id": "vanu",
+    "name": "Vanu",
+    "series": "Moonchalk Theatre",
+    "rarity": "rare",
+    "icon": "🎭",
+    "bio": "Vanu бол сарны гэрлээр сүүдрийн жүжиг бүтээдэг архивч."
+  },
+  {
+    "id": "rhea",
+    "name": "Rhea",
+    "series": "Moonchalk Theatre",
+    "rarity": "rare",
+    "icon": "🎭",
+    "bio": "Rhea бол сарны гэрлээр сүүдрийн жүжиг бүтээдэг манаач."
+  },
+  {
+    "id": "zori",
+    "name": "Zori",
+    "series": "Moonchalk Theatre",
+    "rarity": "epic",
+    "icon": "🎭",
+    "bio": "Zori бол сарны гэрлээр сүүдрийн жүжиг бүтээдэг цаг засварчин."
+  },
+  {
+    "id": "temi",
+    "name": "Temi",
+    "series": "Moonchalk Theatre",
+    "rarity": "common",
+    "icon": "🎭",
+    "bio": "Temi бол сарны гэрлээр сүүдрийн жүжиг бүтээдэг дархан."
+  },
+  {
+    "id": "sora",
+    "name": "Sora",
+    "series": "Moonchalk Theatre",
+    "rarity": "epic",
+    "icon": "🎭",
+    "bio": "Sora бол сарны гэрлээр сүүдрийн жүжиг бүтээдэг завьчин."
+  },
+  {
+    "id": "jeni",
+    "name": "Jeni",
+    "series": "Moonchalk Theatre",
+    "rarity": "legendary",
+    "icon": "🎭",
+    "bio": "Jeni бол сарны гэрлээр сүүдрийн жүжиг бүтээдэг багш."
+  },
+  {
+    "id": "korra",
+    "name": "Korra",
+    "series": "Frostkey Archive",
+    "rarity": "common",
+    "icon": "🗝️",
+    "bio": "Korra бол мөсөн архивын алдагдсан түүхийг сэргээдэг газрын зурагч."
+  },
+  {
+    "id": "leni",
+    "name": "Leni",
+    "series": "Frostkey Archive",
+    "rarity": "common",
+    "icon": "🗝️",
+    "bio": "Leni бол мөсөн архивын алдагдсан түүхийг сэргээдэг дуучин."
+  },
+  {
+    "id": "hanu",
+    "name": "Hanu",
+    "series": "Frostkey Archive",
+    "rarity": "rare",
+    "icon": "🗝️",
+    "bio": "Hanu бол мөсөн архивын алдагдсан түүхийг сэргээдэг сийлбэрч."
+  },
+  {
+    "id": "iska",
+    "name": "Iska",
+    "series": "Frostkey Archive",
+    "rarity": "common",
+    "icon": "🗝️",
+    "bio": "Iska бол мөсөн архивын алдагдсан түүхийг сэргээдэг орчуулагч."
+  },
+  {
+    "id": "mura",
+    "name": "Mura",
+    "series": "Frostkey Archive",
+    "rarity": "rare",
+    "icon": "🗝️",
+    "bio": "Mura бол мөсөн архивын алдагдсан түүхийг сэргээдэг архивч."
+  },
+  {
+    "id": "toven",
+    "name": "Toven",
+    "series": "Frostkey Archive",
+    "rarity": "rare",
+    "icon": "🗝️",
+    "bio": "Toven бол мөсөн архивын алдагдсан түүхийг сэргээдэг манаач."
+  },
+  {
+    "id": "dali",
+    "name": "Dali",
+    "series": "Frostkey Archive",
+    "rarity": "epic",
+    "icon": "🗝️",
+    "bio": "Dali бол мөсөн архивын алдагдсан түүхийг сэргээдэг цаг засварчин."
+  },
+  {
+    "id": "ervi",
+    "name": "Ervi",
+    "series": "Frostkey Archive",
+    "rarity": "common",
+    "icon": "🗝️",
+    "bio": "Ervi бол мөсөн архивын алдагдсан түүхийг сэргээдэг дархан."
+  },
+  {
+    "id": "liori",
+    "name": "Liori",
+    "series": "Frostkey Archive",
+    "rarity": "epic",
+    "icon": "🗝️",
+    "bio": "Liori бол мөсөн архивын алдагдсан түүхийг сэргээдэг завьчин."
+  },
+  {
+    "id": "fenna",
+    "name": "Fenna",
+    "series": "Frostkey Archive",
+    "rarity": "legendary",
+    "icon": "🗝️",
+    "bio": "Fenna бол мөсөн архивын алдагдсан түүхийг сэргээдэг багш."
+  }
 ]
