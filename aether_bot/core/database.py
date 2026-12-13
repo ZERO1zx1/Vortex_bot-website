@@ -361,7 +361,7 @@ class Database:
             return False
         for table in tables:
             if (
-                await connection.fetchval("SELECT to_regclass(?)", f"public.{table}")
+                await connection.fetchval("SELECT to_regclass($1)", f"public.{table}")
                 is None
             ):
                 return False
