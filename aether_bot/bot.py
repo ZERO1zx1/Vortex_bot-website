@@ -27,6 +27,7 @@ from repositories.log_repo import LogRepository
 from repositories.shop_repo import ShopRepository
 from repositories.skill_repo import SkillRepository
 from repositories.user_repo import UserRepository
+from repositories.world_repo import WorldRepository
 from services.casino.blackjack_service import BlackjackService
 from services.casino.coinflip_service import CoinflipService
 from services.casino.crash_service import CrashService
@@ -37,16 +38,20 @@ from services.casino.slots_service import SlotsService
 from services.economy.crime_service import CrimeService
 from services.economy.income_service import IncomeService
 from services.economy.jail_service import JailService
+from services.economy.wager_recovery import WagerRecoveryService
 from services.economy.wallet_service import WalletService
 from services.games.adventure_service import AdventureService
 from services.games.boss_service import BossService
+from services.games.combat_service import CombatService
 from services.games.duel_service import DuelService
 from services.games.hunt_fish_service import HuntFishService
 from services.rpg.character_service import CharacterService
 from services.rpg.inventory_service import InventoryService
 from services.rpg.level_service import LevelService
+from services.rpg.quest_service import QuestService
 from services.rpg.shop_service import ShopService
 from services.rpg.skill_service import SkillService
+from services.rpg.world_service import WorldService
 
 log = logging.getLogger(__name__)
 
@@ -55,10 +60,12 @@ COGS = (
     "cogs.system.fun",
     "cogs.system.events",
     "cogs.system.admin",
+    "cogs.system.hub",
     "cogs.economy.wallet",
     "cogs.economy.income",
     "cogs.economy.crime",
     "cogs.rpg.profile",
+    "cogs.rpg.world",
     "cogs.rpg.skills",
     "cogs.rpg.shop",
     "cogs.rpg.inventory",
@@ -74,6 +81,7 @@ COGS = (
     "cogs.games.adventure",
     "cogs.games.hunt_fish",
     "cogs.games.boss",
+    "cogs.games.combat",
 )
 
 
@@ -110,6 +118,20 @@ class AetherBot(commands.Bot):
         self.logs = LogRepository(self.db)
         self.cooldowns = CooldownRepository(self.db)
         self.character_repo = CharacterRepository(self.db)
+        self.world_repo = WorldRepository(self.db)
+        self.world = WorldService(
+            self.db,
+            users=self.user_repo,
+            world=self.world_repo,
+            cooldowns=self.cooldowns,
+            event_bus=self.event_bus,
+        )
+        self.combat = CombatService(
+            self.db,
+            world=self.world,
+            users=self.user_repo,
+            event_bus=self.event_bus,
+        )
         self.shop_repo = ShopRepository(self.db)
         self.skill_repo = SkillRepository(self.db)
         self.characters = CharacterService(
@@ -123,6 +145,9 @@ class AetherBot(commands.Bot):
         self.wallet = WalletService(
             self.db, users=self.user_repo, guilds=self.guild_repo, logs=self.logs
         )
+        self.wager_recovery = WagerRecoveryService(
+            self.db, users=self.user_repo, wallet=self.wallet
+        )
         self.levels = LevelService(
             self.db,
             users=self.user_repo,
@@ -131,6 +156,11 @@ class AetherBot(commands.Bot):
             event_bus=self.event_bus,
         )
         self.levels.subscribe(self.event_bus)
+        self.quests = QuestService(
+            self.db,
+            levels=self.levels,
+            bus=self.event_bus,
+        )
         self.skills = SkillService(
             self.db,
             user_repo=self.user_repo,
@@ -269,6 +299,24 @@ class AetherBot(commands.Bot):
     async def setup_hook(self) -> None:
         await self.db.connect()
         try:
+            expired_combats = await self.combat.recover_expired()
+            if expired_combats:
+                log.warning(
+                    "Restart recovery: %s combat session хугацаа дууссан",
+                    expired_combats,
+                )
+            recovered_world_xp = await self.world.recover_pending_experience()
+            if recovered_world_xp:
+                log.warning(
+                    "Restart recovery: %s exploration XP event-ийг боловсрууллаа",
+                    recovered_world_xp,
+                )
+            refunded_wagers = await self.wager_recovery.recover_open_wagers()
+            if refunded_wagers:
+                log.warning(
+                    "Restart recovery: %s нээлттэй бооцоог буцаалаа",
+                    refunded_wagers,
+                )
             self.limiters = install_http_guard(
                 self,
                 max_rate=config.RATE_LIMIT_PER_SECOND,
@@ -294,6 +342,19 @@ class AetherBot(commands.Bot):
             await self.db.close()
             raise
 
+    async def on_message(self, message: discord.Message) -> None:
+        if message.author.bot:
+            return
+        if getattr(self, "maintenance_mode", False) and not await self.is_owner(
+            message.author
+        ):
+            await message.reply(
+                getattr(self, "maintenance_message", "Bot is under maintenance."),
+                mention_author=False,
+            )
+            return
+        await self.process_commands(message)
+
     async def on_ready(self) -> None:
         log.info(
             "Aether бэлэн: %s (id=%s)",
@@ -305,6 +366,23 @@ class AetherBot(commands.Bot):
         if self.db.connected:
             await self.db.close()
         await super().close()
+
+    async def log_admin_action(
+        self,
+        action: str,
+        actor_id: int,
+        target_id: int | None = None,
+        detail: str = "",
+    ) -> None:
+        """Log an admin action to the audit log."""
+        try:
+            await self.db.execute(
+                "INSERT INTO admin_audit_log (action, actor_id, target_id, detail) "
+                "VALUES (?, ?, ?, ?)",
+                (action, actor_id, target_id, detail),
+            )
+        except Exception:
+            log.debug("Failed to log admin action", exc_info=True)
 
 
 def main() -> None:

@@ -41,6 +41,7 @@ class XPGained(Event):
     amount: int
     source: str  # 'chat' | 'work' | 'daily' | 'casino' | 'duel' | 'adventure'
     multiplier: float = 1.0
+    idempotency_key: str | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -50,6 +51,7 @@ class LevelUp(Event):
     new_level: int
     skill_points_awarded: int
     coins_awarded: int
+    idempotency_key: str | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -105,7 +107,37 @@ class UserReleased(Event):
 class QuestProgress(Event):
     user_id: int
     quest_key: str
+    idempotency_key: str | None = None
     increment: int = 1
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class RegionDiscovered(Event):
+    """Тоглогч шинэ бүсэд анх удаа нэвтрэхэд нийтэлнэ."""
+
+    user_id: int
+    region_id: str
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class WorldEncountered(Event):
+    user_id: int
+    region_id: str
+    encounter_type: str
+    encounter_id: str
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ResourceCollected(Event):
+    user_id: int
+    resource_id: str
+    amount: int
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class StoryDiscovered(Event):
+    user_id: int
+    region_id: str
 
 
 class EventBus:

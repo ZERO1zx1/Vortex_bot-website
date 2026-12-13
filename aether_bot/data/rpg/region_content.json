@@ -1,0 +1,552 @@
+[
+  {
+    "region_id": "neon-district",
+    "environment": "Бороо орсон неон гудамж, цахилгаан соронзон манан.",
+    "story_scene": "Хуучин метроны хананд Aether-ийн зургаан тэмдэг сүүлийн үеийнх биш гэдгийг сануулсан бичээс байна.",
+    "npc": {
+      "id": "nia-vox",
+      "name": "Nia Vox",
+      "greeting": "Эндхийн гэрэл хотынх биш. Хэн нэгэн доороос нь тэжээж байна.",
+      "clue": "Метроны буудлын доод тавцанг ажигла."
+    },
+    "resources": [
+      {
+        "id": "neon-shard",
+        "name": "Неон хэлтэрхий",
+        "icon": "🔹"
+      },
+      {
+        "id": "street-scrap",
+        "name": "Хотын хаягдал төмөр",
+        "icon": "🔩"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "street-drone",
+        "name": "Харуул дрон",
+        "threat": "low"
+      },
+      {
+        "id": "glitch-hound",
+        "name": "Гажсан мөрч нохой",
+        "threat": "low"
+      },
+      {
+        "id": "cable-mite",
+        "name": "Кабелийн мэрэгч",
+        "threat": "low"
+      },
+      {
+        "id": "lumen-scout",
+        "name": "Гэрлийн тандагч",
+        "threat": "low"
+      },
+      {
+        "id": "static-swarm",
+        "name": "Статикийн бөөгнөрөл",
+        "threat": "low"
+      }
+    ],
+    "hidden_location": {
+      "id": "sealed-platform",
+      "name": "Битүүмжилсэн тавцан",
+      "description": "Метроны доод шатанд хуучин Aether дохио илрэв."
+    }
+  },
+  {
+    "region_id": "cyber-ruins",
+    "environment": "Хагарсан серверийн танхимд тогтворгүй цахилгаан нум үсэрнэ.",
+    "story_scene": "Балгасын төв цөм нэгэн цагт хотуудын хооронд аюулгүй зам нээдэг байжээ.",
+    "npc": {
+      "id": "unit-7",
+      "name": "Unit-7",
+      "greeting": "Хадгалсан газрын зураг 41 хувийн алдагдалтай.",
+      "clue": "Цөмийн хөргөлтийн хоолойн цаана өгөгдлийн сан үлдсэн."
+    },
+    "resources": [
+      {
+        "id": "circuit-scrap",
+        "name": "Хэлхээний хаягдал",
+        "icon": "🧩"
+      },
+      {
+        "id": "carbon-fiber",
+        "name": "Нүүрстөрөгчийн ширхэг",
+        "icon": "🧵"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "scrap-sentinel",
+        "name": "Хаягдал хамгаалагч",
+        "threat": "low"
+      },
+      {
+        "id": "data-leech",
+        "name": "Өгөгдөл сорогч",
+        "threat": "low"
+      },
+      {
+        "id": "coolant-stalker",
+        "name": "Хөргөлтийн мөрч",
+        "threat": "low"
+      },
+      {
+        "id": "cipher-wraith",
+        "name": "Шифрийн хий үзэгдэл",
+        "threat": "low"
+      },
+      {
+        "id": "core-breach",
+        "name": "Цөмийн цөмлөгч",
+        "threat": "low"
+      }
+    ],
+    "hidden_location": {
+      "id": "archive-zero",
+      "name": "Тэг архив",
+      "description": "Устсан гэж тэмдэглэсэн дурсамжийн архивыг оллоо."
+    }
+  },
+  {
+    "region_id": "astral-forest",
+    "environment": "Оддын тоос, амьд ургамлын Aether гэрэл ой дундуур тархана.",
+    "story_scene": "Ойн төвд буй мод хотын эхний дохионоос ч өмнө ургаж байсныг хуучин тэмдэглэл өгүүлнэ.",
+    "npc": {
+      "id": "sela-branch",
+      "name": "Sela Branch",
+      "greeting": "Модод ирээдүйг хэлдэггүй. Харин худлыг чинь таньдаг.",
+      "clue": "Гурван их үндэс нийлсэн газрыг хай."
+    },
+    "resources": [
+      {
+        "id": "astral-bloom",
+        "name": "Оддын цэцэг",
+        "icon": "🌸"
+      },
+      {
+        "id": "living-bark",
+        "name": "Амьд холтос",
+        "icon": "🌿"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "thorn-wisp",
+        "name": "Өргөст хий үзэгдэл",
+        "threat": "medium"
+      },
+      {
+        "id": "lumen-stag",
+        "name": "Гэрэлт буга",
+        "threat": "medium"
+      },
+      {
+        "id": "bark-specter",
+        "name": "Холтосны хий үзэгдэл",
+        "threat": "medium"
+      },
+      {
+        "id": "starling-pack",
+        "name": "Оддын сүрэг",
+        "threat": "medium"
+      },
+      {
+        "id": "vine-sentinel",
+        "name": "Ороонгын харуул",
+        "threat": "medium"
+      }
+    ],
+    "hidden_location": {
+      "id": "root-observatory",
+      "name": "Үндэсний ажиглалтын цэг",
+      "description": "Моддын үндэсний завсарт оддыг харах хуучин танхим бий."
+    }
+  },
+  {
+    "region_id": "phantom-city",
+    "environment": "Манан ойрын зайг гажуудуулж, дуу чимээг хойноос чинь дагуулна.",
+    "story_scene": "Хотын хоосон төв талбайд хүмүүсийн нэр бус амлалтууд сийлсэн байв.",
+    "npc": {
+      "id": "ivo-lantern",
+      "name": "Ivo Lantern",
+      "greeting": "Төөрсөн хүмүүс гэрлээ хайдаг. Төөрсөн хот өөрийн гэрлийг хайдаг.",
+      "clue": "Цагийн цамхгийн сүүдэр буруу тийш унах мөчийг хүлээ."
+    },
+    "resources": [
+      {
+        "id": "echo-glass",
+        "name": "Цуурай шил",
+        "icon": "🪞"
+      },
+      {
+        "id": "mist-thread",
+        "name": "Манан утас",
+        "icon": "🧶"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "hollow-watch",
+        "name": "Хөндий харуул",
+        "threat": "medium"
+      },
+      {
+        "id": "echo-mimic",
+        "name": "Цуурай дуурайгч",
+        "threat": "medium"
+      },
+      {
+        "id": "lost-courier",
+        "name": "Алга болсон элч",
+        "threat": "medium"
+      },
+      {
+        "id": "glass-doppelganger",
+        "name": "Шилэн хуулбар",
+        "threat": "medium"
+      },
+      {
+        "id": "fog-bailiff",
+        "name": "Манангийн заргач",
+        "threat": "medium"
+      }
+    ],
+    "hidden_location": {
+      "id": "backward-square",
+      "name": "Буцах талбай",
+      "description": "Газрын зурагт байгаагүй талбай нэг хормын турш үзэгдэв."
+    }
+  },
+  {
+    "region_id": "frost-citadel",
+    "environment": "Хүйтэн салхи дууг хөлдөөж, мөсөн шал үе үе хагарна.",
+    "story_scene": "Цайзын хаалган дээр дайнд ялагчид бус, буцаж ирсэн хүмүүсийн нэрийг сийлжээ.",
+    "npc": {
+      "id": "oren-iceward",
+      "name": "Oren Iceward",
+      "greeting": "Дулаан хувцаснаас илүү замаа мэддэг байх хэрэгтэй.",
+      "clue": "Баруун хэрмийн мөсөн доорх хонгилыг шалга."
+    },
+    "resources": [
+      {
+        "id": "frost-crystal",
+        "name": "Хярууны болор",
+        "icon": "🧊"
+      },
+      {
+        "id": "blue-iron",
+        "name": "Хөх төмөр",
+        "icon": "🔷"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "icebound-guard",
+        "name": "Мөсөн харуул",
+        "threat": "medium"
+      },
+      {
+        "id": "snow-veil",
+        "name": "Цасан бүрхүүл",
+        "threat": "medium"
+      },
+      {
+        "id": "icicle-hunter",
+        "name": "Мөсний зүүт ангууч",
+        "threat": "medium"
+      },
+      {
+        "id": "frostbound-scribe",
+        "name": "Хяруунд хүлэгдсэн бичээч",
+        "threat": "medium"
+      },
+      {
+        "id": "ice-engine",
+        "name": "Мөсөн хөдөлгүүр",
+        "threat": "medium"
+      }
+    ],
+    "hidden_location": {
+      "id": "warm-vault",
+      "name": "Дулаан сан",
+      "description": "Цайзын доор Aether-ээр дулаацдаг жижиг хоргодох байр олдов."
+    }
+  },
+  {
+    "region_id": "crimson-desert",
+    "environment": "Улаан элсний шуурга замын тэмдэг, мөрийг хэдхэн минутад булна.",
+    "story_scene": "Манханд олдсон газрын зураг нь одоогийн хаант улсуудыг байгуулахаас өмнөх хилүүдийг харуулжээ.",
+    "npc": {
+      "id": "tari-dune",
+      "name": "Tari Dune",
+      "greeting": "Элс ус нуудаг шиг хүмүүс зорилгоо нууж явдаг.",
+      "clue": "Нар жаргах үед элсэнд үлдэх хүйтэн мөрийг дага."
+    },
+    "resources": [
+      {
+        "id": "sun-glass",
+        "name": "Нарны шил",
+        "icon": "☀️"
+      },
+      {
+        "id": "red-salt",
+        "name": "Улаан давс",
+        "icon": "🧂"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "dune-stalker",
+        "name": "Манхны мөрч",
+        "threat": "high"
+      },
+      {
+        "id": "cinder-scarab",
+        "name": "Үнсэн цох",
+        "threat": "high"
+      },
+      {
+        "id": "sandglass-raider",
+        "name": "Элсэн цагийн дээрэмчин",
+        "threat": "high"
+      },
+      {
+        "id": "ember-snake",
+        "name": "Цогт могой",
+        "threat": "high"
+      },
+      {
+        "id": "salt-marauder",
+        "name": "Давсны тэнүүлчин",
+        "threat": "high"
+      }
+    ],
+    "hidden_location": {
+      "id": "buried-waystation",
+      "name": "Булсан өртөө",
+      "description": "Шуурга намдахад хуучин аялагчдын өртөө ил гарав."
+    }
+  },
+  {
+    "region_id": "shadow-realm",
+    "environment": "Гэрлийн эх үүсвэр харагдахгүй ч сүүдэр бүр өөрийн хөдөлгөөнтэй.",
+    "story_scene": "Хил дээрх бичээс сүүдрийг дайсан гэж бус, орхисон сонголт гэж нэрлэжээ.",
+    "npc": {
+      "id": "vey-shadow",
+      "name": "Vey Shadow",
+      "greeting": "Харагдахгүй байна гэдэг байхгүй гэсэн үг биш.",
+      "clue": "Өөрийн сүүдрээс асууж зүрхлэх замыг хай."
+    },
+    "resources": [
+      {
+        "id": "shade-ore",
+        "name": "Сүүдрийн хүдэр",
+        "icon": "🌘"
+      },
+      {
+        "id": "night-moss",
+        "name": "Шөнийн хөвд",
+        "icon": "🍃"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "shade-harrier",
+        "name": "Сүүдрийн ангууч",
+        "threat": "high"
+      },
+      {
+        "id": "veil-binder",
+        "name": "Манан зангидагч",
+        "threat": "high"
+      },
+      {
+        "id": "shadow-keeper",
+        "name": "Сүүдрийн сахиул",
+        "threat": "high"
+      },
+      {
+        "id": "veil-harrier",
+        "name": "Бүрхүүлийн ангууч",
+        "threat": "high"
+      },
+      {
+        "id": "night-archivist",
+        "name": "Шөнийн архивч",
+        "threat": "high"
+      }
+    ],
+    "hidden_location": {
+      "id": "unlit-garden",
+      "name": "Гэрэлгүй цэцэрлэг",
+      "description": "Сүүдэрт ургадаг ургамлын жижиг цэцэрлэгийг илрүүлэв."
+    }
+  },
+  {
+    "region_id": "aether-nexus",
+    "environment": "Хүчний урсгалууд огтлолцож, таталцал бага зэрэг хэлбэлзэнэ.",
+    "story_scene": "Зангилааны төвд бүх бүсийн тэмдэг нэг тойрог үүсгэн холбогджээ.",
+    "npc": {
+      "id": "lyra-current",
+      "name": "Lyra Current",
+      "greeting": "Урсгал бүр чиглэлтэй. Зангилаа бүр сонголттой.",
+      "clue": "Тогтвортой цэг нь хоёр цуурай давхцахад танигдана."
+    },
+    "resources": [
+      {
+        "id": "aether-glass",
+        "name": "Aether шил",
+        "icon": "💠"
+      },
+      {
+        "id": "flux-dust",
+        "name": "Урсгалын тоос",
+        "icon": "✨"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "flux-echo",
+        "name": "Урсгалын цуурай",
+        "threat": "high"
+      },
+      {
+        "id": "nexus-sentinel",
+        "name": "Зангилааны сахиул",
+        "threat": "high"
+      },
+      {
+        "id": "phase-stag",
+        "name": "Үе давхаргын буга",
+        "threat": "high"
+      },
+      {
+        "id": "folded-warden",
+        "name": "Нугалаасын харуул",
+        "threat": "high"
+      },
+      {
+        "id": "aether-splice",
+        "name": "Aether огтлолцол",
+        "threat": "high"
+      }
+    ],
+    "hidden_location": {
+      "id": "quiet-node",
+      "name": "Нам гүм зангилаа",
+      "description": "Хүчний урсгал хүрдэггүй тайван цэгийг оллоо."
+    }
+  },
+  {
+    "region_id": "void-abyss",
+    "environment": "Хоосон орон дууг залгиж, чиглэл мэдрэхэд саад болно.",
+    "story_scene": "Ангалын ирмэг дэх тэмдэглэлд ертөнцийн хил бол хаалга болохоос төгсгөл биш гэжээ.",
+    "npc": {
+      "id": "mae-orbit",
+      "name": "Mae Orbit",
+      "greeting": "Чимээгүйг тэвч. Ангал эхэлж яривал худлаа хэлнэ.",
+      "clue": "Таталцал өөрчлөгдөхөөс өмнө гэрлийн зангуу тавь."
+    },
+    "resources": [
+      {
+        "id": "void-salt",
+        "name": "Хоосон орны давс",
+        "icon": "⚫"
+      },
+      {
+        "id": "null-crystal",
+        "name": "Тэг болор",
+        "icon": "🔮"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "null-grazer",
+        "name": "Тэгийг бэлчигч",
+        "threat": "extreme"
+      },
+      {
+        "id": "rift-moth",
+        "name": "Завсрын эрвээхэй",
+        "threat": "extreme"
+      },
+      {
+        "id": "empty-knight",
+        "name": "Хоосон орны баатар",
+        "threat": "extreme"
+      },
+      {
+        "id": "quiet-devourer",
+        "name": "Чимээгүй залгиур",
+        "threat": "extreme"
+      },
+      {
+        "id": "rift-hound",
+        "name": "Завсрын мөрч",
+        "threat": "extreme"
+      }
+    ],
+    "hidden_location": {
+      "id": "last-beacon",
+      "name": "Сүүлчийн гэрэлт цамхаг",
+      "description": "Ангалын цаанаас хуучин дохио буцаж ирж байгааг баталлаа."
+    }
+  },
+  {
+    "region_id": "celestial-kingdom",
+    "environment": "Тэнгэрийн өндөрлөгт Aether гэрэл, таталцал хоёр ээлжилнэ.",
+    "story_scene": "Эртний танхимд class-ийн зургаан тэмдэг нэг багийн гэрээгээр холбогдсон байна.",
+    "npc": {
+      "id": "solenne-vale",
+      "name": "Solenne Vale",
+      "greeting": "Энд хүрсэн хүн хүчтэйдээ бус, хамтдаа сонгосондоо ирдэг.",
+      "clue": "Хаант улсын гол хаалга нэг хүний түлхүүрийг хүлээдэггүй."
+    },
+    "resources": [
+      {
+        "id": "celestial-silk",
+        "name": "Тэнгэрийн торго",
+        "icon": "🪡"
+      },
+      {
+        "id": "dawn-ore",
+        "name": "Үүрийн хүдэр",
+        "icon": "🌅"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "skybound-arbiter",
+        "name": "Тэнгэрийн шүүгч",
+        "threat": "extreme"
+      },
+      {
+        "id": "dawn-colossus",
+        "name": "Үүрийн аварга",
+        "threat": "extreme"
+      },
+      {
+        "id": "halo-revenant",
+        "name": "Титэмт сүнс",
+        "threat": "extreme"
+      },
+      {
+        "id": "sunward-judge",
+        "name": "Нар өөд харсан шүүгч",
+        "threat": "extreme"
+      },
+      {
+        "id": "crownless-colossus",
+        "name": "Титэмгүй аварга",
+        "threat": "extreme"
+      }
+    ],
+    "hidden_location": {
+      "id": "first-workshop",
+      "name": "Анхны урлан",
+      "description": "Зургаан class хамтран байгуулсан домогт урланг илрүүлэв."
+    }
+  }
+]

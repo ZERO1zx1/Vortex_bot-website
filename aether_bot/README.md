@@ -5,8 +5,10 @@ Anime / cyber-fantasy RPG & economy bot for Discord, written in Python 3.13 with
 
 > **Status:** the layered infrastructure, economy, jail, RPG, shop, casino,
 > games, interactive UI, prefix player commands, and slash-only admin commands
-> are implemented and covered by the offline test suite. Live Supabase schema
-> validation remains opt-in and requires a disposable database URL.
+> are implemented and covered by the offline test suite. The Aether 2.0 branch
+> adds a first Player Hub slice, bounded prefix caching, and restart refunds for
+> interactive wagers. World, class, quest, profession, and social engines remain
+> planned work.
 
 ## Requirements
 
@@ -53,9 +55,9 @@ Player commands are prefix-only. Admin commands are slash-only.
 
 | Group | Commands |
 | :--- | :--- |
-| System | `a!help`, `a!ping`, `a!settings` |
+| System | `a!help`, `a!menu`, `a!start`, `a!ping`, `a!settings` |
 | Economy | `a!balance`, `a!deposit`, `a!withdraw`, `a!transfer`, `a!daily`, `a!work`, `a!crime`, `a!rob`, `a!jail`, `a!bail` |
-| RPG | `a!profile`, `a!rank`, `a!leaderboard`, `a!skills`, `a!upgrade`, `a!activate`, `a!shop`, `a!buy`, `a!inventory`, `a!use`, `a!equip` |
+| RPG | `a!profile`, `a!status`, `a!dashboard`, `a!cooldowns`, `a!rank`, `a!leaderboard`, `a!skills`, `a!upgrade`, `a!activate`, `a!shop`, `a!buy`, `a!inventory`, `a!use`, `a!equip` |
 | Anime collection | `a!characters`, `a!roll`, `a!dailyroll`, `a!collection`, `a!wish`, `a!giftchar`, `a!collectiontop` |
 | Anime reactions | `a!kill`, `a!hug`, `a!pat`, `a!slap`, `a!punch`, `a!kiss`, `a!cuddle`, `a!blush`, `a!cry`, `a!dance`, `a!smile`, `a!smug`, `a!wave`, `a!scared`, `a!sleep`, `a!stare`, `a!bite`, `a!mad`, `a!pout`, `a!wink` |
 | Casino | `a!slots`, `a!blackjack`, `a!roulette`, `a!minefield`, `a!coinflip`, `a!crash`, `a!lottery` |
@@ -114,6 +116,11 @@ nested repository calls share the same connection and roll back together.
 Migrations are ordered files in `migrations/`:
 
 - `001_baseline.sql` — schema + initial shop seed
+- `002_anime_collection.sql` — collection, wishlist, roll, and gift records
+- `003_open_game_wagers.sql` — restart-safe settlement/refund ledger for active interactive wagers
+
+The GitHub Actions workflow uses a disposable PostgreSQL 16 service and replays
+all migrations on a fresh database. Unit tests still use the SQLite test double.
 The fresh baseline creates all tables, indexes, RLS protection, immutable audit
 triggers, and the initial shop catalog.
 

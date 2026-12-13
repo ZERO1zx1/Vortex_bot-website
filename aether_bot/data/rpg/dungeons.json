@@ -43,6 +43,182 @@
       "min_reward": 1800,
       "max_reward": 3500,
       "xp": 140
+    },
+    {
+      "dungeon_id": "phantom_subway",
+      "name": "Phantom Subway",
+      "icon": "🚇",
+      "description": "Манан дундуур алга болсон галт тэрэгний буудлуудыг судал.",
+      "min_level": 20,
+      "danger": 0.28,
+      "min_reward": 1800,
+      "max_reward": 2800,
+      "xp": 180
+    },
+    {
+      "dungeon_id": "frost_crypt",
+      "name": "Frost Crypt",
+      "icon": "🧊",
+      "description": "Мөсөн цайзын доорх мартагдсан криптийг нээ.",
+      "min_level": 25,
+      "danger": 0.31,
+      "min_reward": 2200,
+      "max_reward": 3400,
+      "xp": 220
+    },
+    {
+      "dungeon_id": "crimson_sink",
+      "name": "Crimson Sink",
+      "icon": "🏜️",
+      "description": "Улаан манхан доошлон суухын өмнө газрын зургийг ол.",
+      "min_level": 30,
+      "danger": 0.34,
+      "min_reward": 2700,
+      "max_reward": 4100,
+      "xp": 260
+    },
+    {
+      "dungeon_id": "shadow_theatre",
+      "name": "Shadow Theatre",
+      "icon": "🎭",
+      "description": "Сүүдрийн жүжигчдийн давтагддаг үзэгдлээс гарах зам хай.",
+      "min_level": 35,
+      "danger": 0.36,
+      "min_reward": 3200,
+      "max_reward": 4900,
+      "xp": 300
+    },
+    {
+      "dungeon_id": "nexus_archive",
+      "name": "Nexus Archive",
+      "icon": "📚",
+      "description": "Олон ертөнцийн архивын эвдэрсэн тэмдэглэлүүдийг цуглуул.",
+      "min_level": 40,
+      "danger": 0.39,
+      "min_reward": 3800,
+      "max_reward": 5800,
+      "xp": 360
+    },
+    {
+      "dungeon_id": "starfall_foundry",
+      "name": "Starfall Foundry",
+      "icon": "⚒️",
+      "description": "Оддын төмөрлөг цутгадаг унтарсан зуухыг дахин асаа.",
+      "min_level": 45,
+      "danger": 0.41,
+      "min_reward": 4400,
+      "max_reward": 6600,
+      "xp": 420
+    },
+    {
+      "dungeon_id": "umbral_reef",
+      "name": "Umbral Reef",
+      "icon": "🪸",
+      "description": "Харанхуй усны ёроолд живсэн дохиоллын цамхагт хүр.",
+      "min_level": 55,
+      "danger": 0.44,
+      "min_reward": 5200,
+      "max_reward": 7800,
+      "xp": 500
+    },
+    {
+      "dungeon_id": "mirrored_metro",
+      "name": "Mirrored Metro",
+      "icon": "🪞",
+      "description": "Тусгал бүр өөр зам заадаг метроны зангилааг туул.",
+      "min_level": 65,
+      "danger": 0.46,
+      "min_reward": 6200,
+      "max_reward": 9000,
+      "xp": 580
+    },
+    {
+      "dungeon_id": "chrono_vault",
+      "name": "Chrono Vault",
+      "icon": "⏳",
+      "description": "Цагийн зөрүүтэй хаалгуудын цаадах сейфийг ол.",
+      "min_level": 70,
+      "danger": 0.48,
+      "min_reward": 7000,
+      "max_reward": 10200,
+      "xp": 650
+    },
+    {
+      "dungeon_id": "ash_crown",
+      "name": "Ash Crown",
+      "icon": "🌋",
+      "description": "Үнсэн титмийн тогоон дундуур аюулгүй гарц нээ.",
+      "min_level": 80,
+      "danger": 0.50,
+      "min_reward": 8000,
+      "max_reward": 11600,
+      "xp": 740
+    },
+    {
+      "dungeon_id": "leviathan_dock",
+      "name": "Leviathan Dock",
+      "icon": "⚓",
+      "description": "Хоосон далайн түрлэг солигдохоос өмнө боомтод хүр.",
+      "min_level": 90,
+      "danger": 0.52,
+      "min_reward": 9200,
+      "max_reward": 13200,
+      "xp": 840
+    },
+    {
+      "dungeon_id": "aether_cathedral",
+      "name": "Aether Cathedral",
+      "icon": "⛪",
+      "description": "Эвдэрсэн дууллыг сэргээж, гол танхимын дохиог тайл.",
+      "min_level": 100,
+      "danger": 0.54,
+      "min_reward": 10600,
+      "max_reward": 15000,
+      "xp": 960
+    },
+    {
+      "dungeon_id": "void_observatory",
+      "name": "Void Observatory",
+      "icon": "🔭",
+      "description": "Хоосон огторгуйн цэгүүдийг ажиглан буцах чиглэлээ тогтоо.",
+      "min_level": 120,
+      "danger": 0.57,
+      "min_reward": 12600,
+      "max_reward": 17800,
+      "xp": 1100
+    },
+    {
+      "dungeon_id": "celestial_forge",
+      "name": "Celestial Forge",
+      "icon": "✨",
+      "description": "Тэнгэрийн хайлшийг хөрөхөөс нь өмнө цуглуул.",
+      "min_level": 140,
+      "danger": 0.59,
+      "min_reward": 14800,
+      "max_reward": 20800,
+      "xp": 1240
+    },
+    {
+      "dungeon_id": "final_horizon",
+      "name": "Final Horizon",
+      "icon": "🌅",
+      "description": "Хаант улсын захад буй сүүлчийн дохионы эх үүсвэрт хүр.",
+      "min_level": 160,
+      "danger": 0.62,
+      "min_reward": 17400,
+      "max_reward": 24200,
+      "xp": 1400
+    },
+    {
+      "dungeon_id": "origin_engine",
+      "name": "Origin Engine",
+      "icon": "🌀",
+      "description": "Aether-ийн анхны хөдөлгүүрийн горимыг аюулгүй тогтворжуул.",
+      "min_level": 180,
+      "danger": 0.65,
+      "min_reward": 20400,
+      "max_reward": 28200,
+      "xp": 1580
     }
   ]
 }

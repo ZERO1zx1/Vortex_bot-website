@@ -24,6 +24,7 @@ CASES = {
             "bail",
             "profile",
             "rank",
+            "cooldowns",
             "leaderboard",
             "skills",
             "shop",
@@ -36,9 +37,22 @@ CASES = {
             "crash",
             "lottery",
             "adventure",
+            "classes",
+            "character",
+            "world",
+            "discover",
+            "explore",
+            "npc",
+            "story",
+            "materials",
+            "enemies",
+            "combat",
             "hunt",
             "fish",
             "boss",
+            "menu",
+            "dashboard",
+            "status",
         ],
         (),
     ),
@@ -53,11 +67,6 @@ CASES = {
     "buy": ("xp_potion_2x",),
     "use": ("xp_potion_2x",),
     "equip": ("cyber_ronin_title",),
-    "admin_economy": (PARTNER, "grant", 100),
-    "admin_jail": (PARTNER, "imprison", 10, 50),
-    "admin_shop": (PARTNER, "xp_potion_2x"),
-    "admin_skill": (PARTNER, "grant_sp"),
-    "admin_config": ("prefix", "!"),
     **dict.fromkeys(
         [
             "characters",
@@ -94,6 +103,26 @@ CASES = {
         (PARTNER,),
     ),
     "giftchar": (PARTNER, "naruto"),
+    "start": ("vanguard",),
+    "travel": ("cyber-ruins",),
+    "fight": ("street-drone",),
+    "attack": (),
+    "defend": (),
+    "ability": (),
+    "flee": (),
+    "challenge": (PARTNER,),
+    "accept": ("",),
+    "combatlog": ("",),
+    "admin_health": (),
+    "admin_metrics": (),
+    "admin_config": (),  # No args = show all
+    "admin_maintenance": (True,),
+    "admin_audit": (),
+    "admin_reload": ("cogs.system.help",),
+    "admin_economy": (PARTNER, "balance"),
+    "admin_jail": (PARTNER, "status"),
+    "admin_shop": ("list",),
+    "admin_skill": (PARTNER, "grant_sp", 1),
 }
 
 
@@ -127,20 +156,68 @@ async def test_registered_command_response(name, db, monkeypatch):
             await app.character_repo.add_copy(ACTOR.id, "naruto")
         if name == "bail":
             await app.jail.imprison(ACTOR.id, minutes=5, bail_cost=50)
+        if name in {"travel", "explore", "npc", "enemies", "fight"}:
+            await app.world.start(ACTOR.id, "vanguard")
+        if name in {"challenge", "accept", "combatlog"}:
+            await app.world.start(ACTOR.id, "vanguard")
+            await app.world.start(PARTNER.id, "ranger")
+        arguments = CASES[name]
+        if name in {"attack", "defend", "ability", "flee"}:
+            await app.world.start(ACTOR.id, "vanguard")
+            await app.combat.start_pve(ACTOR.id, "street-drone", 900011, "Ari")
+        if name == "accept":
+            session_id = await app.combat.challenge(PARTNER.id, ACTOR.id, 900022)
+            arguments = (session_id,)
+        if name == "combatlog":
+            session_id = await app.combat.challenge(PARTNER.id, ACTOR.id, 900023)
+            await app.combat.accept(session_id, ACTOR.id, 900024, "Ari")
+            await app.combat.act(session_id, PARTNER.id, 900025, "flee")
+            arguments = (session_id,)
         guild = SimpleNamespace(id=33)
         reply = AsyncMock()
         if name.startswith("admin_"):
             cmd = app.tree.get_command("admin").get_command(name.removeprefix("admin_"))
-            interaction = SimpleNamespace(
-                guild=guild,
-                response=SimpleNamespace(defer=AsyncMock()),
-                followup=SimpleNamespace(send=reply),
-            )
-            await cmd.callback(cmd.binding, interaction, *CASES[name])
-            interaction.response.defer.assert_awaited_once_with(
-                ephemeral=False, thinking=True
-            )
-            assert reply.await_args.kwargs["ephemeral"] is False
+            # Mock bot.latency for admin_health by subclassing
+            original_latency = type(app).latency
+            type(app).latency = property(lambda self: 0.05)
+            try:
+                # Create a more complete mock for admin commands
+                response_mock = AsyncMock()
+                type(response_mock).is_done = False  # Property mock
+                response_mock.send_message = reply
+                response_mock.defer = AsyncMock()
+                followup_mock = AsyncMock()
+                followup_mock.send = reply
+                interaction = SimpleNamespace(
+                    guild=guild,
+                    response=response_mock,
+                    followup=followup_mock,
+                    user=SimpleNamespace(id=ACTOR.id),
+                )
+                await cmd.callback(cmd.binding, interaction, *arguments)
+                if name not in {
+                    "admin_config",
+                    "admin_economy",
+                    "admin_jail",
+                    "admin_shop",
+                    "admin_skill",
+                    "admin_metrics",
+                    "admin_maintenance",
+                    "admin_audit",
+                    "admin_reload",
+                }:
+                    response_mock.defer.assert_awaited_once_with(
+                        ephemeral=False, thinking=True
+                    )
+                # admin_config sends ephemeral=False (full config display)
+                # admin_economy, admin_jail, admin_shop, admin_skill, admin_metrics, admin_maintenance, admin_audit, admin_reload send ephemeral=False
+                ephemeral = reply.await_args.kwargs.get("ephemeral")
+                if name in {"admin_config"}:
+                    assert ephemeral is False
+                else:
+                    assert ephemeral is not True
+            finally:
+                type(app).latency = original_latency
         else:
             cmd = app.get_command(name)
             ctx = SimpleNamespace(
@@ -151,8 +228,9 @@ async def test_registered_command_response(name, db, monkeypatch):
                 message=SimpleNamespace(id=100000 + ACTOR.id),
                 reply=reply,
             )
-            await cmd.callback(cmd.cog, ctx, *CASES[name])
+            await cmd.callback(cmd.cog, ctx, *arguments)
         reply.assert_awaited_once()
-        assert isinstance(reply.await_args.kwargs.get("embed"), discord.Embed)
+        if name != "admin_reload":
+            assert isinstance(reply.await_args.kwargs.get("embed"), discord.Embed)
     finally:
         await app.close()

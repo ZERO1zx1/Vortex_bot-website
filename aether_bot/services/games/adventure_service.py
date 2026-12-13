@@ -7,6 +7,7 @@ Dungeon бүр `min_level`, `danger` (бүтэлгүйтэх магадлал) �
 from __future__ import annotations
 
 import random
+import re
 from dataclasses import dataclass
 from typing import Any
 
@@ -50,9 +51,26 @@ class DungeonDef:
 
 
 def load_dungeons() -> list[DungeonDef]:
-    return [
+    dungeons = [
         DungeonDef.from_dict(row) for row in load_dict("rpg/dungeons.json")["dungeons"]
     ]
+    identifiers = [item.dungeon_id for item in dungeons]
+    if len(identifiers) != len(set(identifiers)):
+        raise ValueError("Dungeon IDs must be unique")
+    for dungeon in dungeons:
+        if (
+            re.fullmatch(r"[a-z0-9]+(?:_[a-z0-9]+)*", dungeon.dungeon_id) is None
+            or not dungeon.name.strip()
+            or not dungeon.icon.strip()
+            or dungeon.min_level < 1
+            or dungeon.min_level > config.MAX_LEVEL
+            or not 0 <= dungeon.danger < 1
+            or dungeon.min_reward < 0
+            or dungeon.max_reward < dungeon.min_reward
+            or dungeon.xp < 0
+        ):
+            raise ValueError(f"Dungeon definition is invalid: {dungeon.dungeon_id}")
+    return dungeons
 
 
 @dataclass(frozen=True, slots=True)
@@ -90,7 +108,9 @@ class AdventureService:
     def dungeons_for(level: int) -> list[DungeonDef]:
         return [dungeon for dungeon in load_dungeons() if level >= dungeon.min_level]
 
-    async def explore(self, user_id: int, dungeon_id: str, *, burst: bool = False) -> AdventureResult:
+    async def explore(
+        self, user_id: int, dungeon_id: str, *, burst: bool = False
+    ) -> AdventureResult:
         dungeon = next(
             (item for item in load_dungeons() if item.dungeon_id == dungeon_id.lower()),
             None,

@@ -67,7 +67,9 @@ class RouletteView(AetherView):
             view=self,
         )
 
-    async def _play_number(self, interaction: discord.Interaction, value: str, number: int) -> None:
+    async def _play_number(
+        self, interaction: discord.Interaction, value: str, number: int
+    ) -> None:
         result = await self.service.play(
             interaction.user.id, value, "number", number=number
         )

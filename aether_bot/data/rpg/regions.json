@@ -1,0 +1,12 @@
+[
+  {"id": "neon-district", "name": "Neon District", "icon": "🌃", "min_level": 1, "recommended_level": 1, "theme": "Цахилгаан хот", "description": "Неон гэрэлтэй гудамжинд Aether-ийн анхны ул мөрийг хай."},
+  {"id": "cyber-ruins", "name": "Cyber Ruins", "icon": "🏚️", "min_level": 10, "recommended_level": 12, "theme": "Эвдэрсэн сүлжээ", "description": "Хуучин сүлжээний балгас дотор ашиглагдаагүй технологи нуугдана."},
+  {"id": "astral-forest", "name": "Astral Forest", "icon": "🌲", "min_level": 20, "recommended_level": 22, "theme": "Оддын ой", "description": "Одны гэрэл шингээсэн модод замыг чинь ажиглана."},
+  {"id": "phantom-city", "name": "Phantom City", "icon": "🌆", "min_level": 30, "recommended_level": 32, "theme": "Манан хот", "description": "Хуучин хотын дуу хоолой манан дундуур цуурайтна."},
+  {"id": "frost-citadel", "name": "Frost Citadel", "icon": "❄️", "min_level": 40, "recommended_level": 42, "theme": "Мөсөн хэрэм", "description": "Хүйтэн Aether-ээр хамгаалагдсан өндөр цайз."},
+  {"id": "crimson-desert", "name": "Crimson Desert", "icon": "🏜️", "min_level": 55, "recommended_level": 58, "theme": "Улаан манхан", "description": "Улаан элсний шуурга эртний замуудыг байнга өөрчилнө."},
+  {"id": "shadow-realm", "name": "Shadow Realm", "icon": "🌑", "min_level": 70, "recommended_level": 72, "theme": "Сүүдрийн хязгаар", "description": "Сүүдрийн биетүүдийн мөртэй, чиглэлээ алдахад амар хил."},
+  {"id": "aether-nexus", "name": "Aether Nexus", "icon": "💠", "min_level": 90, "recommended_level": 92, "theme": "Aether зангилаа", "description": "Олон ертөнцийн урсгал нэг цэгт огтлолцоно."},
+  {"id": "void-abyss", "name": "Void Abyss", "icon": "🕳️", "min_level": 120, "recommended_level": 125, "theme": "Хоосон орон", "description": "Хоосон орон зайд дуу чимээ ч алс холоос ирнэ."},
+  {"id": "celestial-kingdom", "name": "Celestial Kingdom", "icon": "✨", "min_level": 160, "recommended_level": 170, "theme": "Тэнгэрийн хаант улс", "description": "Aether-ийн хамгийн өндөр урсгалын дэргэдэх төгсгөлийн бүс."}
+]

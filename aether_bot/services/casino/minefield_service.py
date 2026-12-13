@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 import secrets
+from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -101,7 +102,8 @@ class MinefieldService(CasinoService):
                 bet=bet,
                 mines=bombs,
             )
-            self._games[game.game_id] = game
+            await self._open_wager(game.game_id, user_id, bet)
+        self._games[game.game_id] = game
         return self._state(game)
 
     async def reveal(self, user_id: int, game_id: str, tile: int) -> MinefieldState:
@@ -110,7 +112,7 @@ class MinefieldService(CasinoService):
             raise ValidationError("✦ Tile нь **0–15** хооронд байх ёстой.")
 
         async with user_lock(user_id), self.db.transaction():
-            game = self._require_game(user_id, game_id)
+            game = deepcopy(self._require_game(user_id, game_id))
             if tile in game.revealed:
                 raise ValidationError("✦ Энэ tile аль хэдийн нээгдсэн.")
             if tile in game.mines:
@@ -121,9 +123,14 @@ class MinefieldService(CasinoService):
                     "revealed": sorted(game.revealed),
                 }
                 result = await self._finish(
-                    user_id, game.bet, payout, "loss", detail, xp=2
+                    user_id,
+                    game.bet,
+                    payout,
+                    "loss",
+                    detail,
+                    xp=2,
+                    wager_game_id=game.game_id,
                 )
-                self._games.pop(game_id, None)
                 state = MinefieldState(
                     game_id=game_id,
                     bet=game.bet,
@@ -144,21 +151,23 @@ class MinefieldService(CasinoService):
                 safe = TILES - len(game.mines)
                 if len(game.revealed) >= safe:
                     result = await self._cashout_transaction(game, tile=tile)
-                    self._games.pop(game_id, None)
                     state = self._state_from_result(game, result, auto=True, tile=tile)
                 else:
                     state = self._state(game)
 
         if not state.active:
+            self._games.pop(game_id, None)
             await self._award_xp(user_id, state.xp)
+        else:
+            self._games[game_id] = game
         return state
 
     async def cashout(self, user_id: int, game_id: str) -> MinefieldState:
         async with user_lock(user_id), self.db.transaction():
             game = self._require_game(user_id, game_id)
             result = await self._cashout_transaction(game)
-            self._games.pop(game_id, None)
             state = self._state_from_result(game, result, auto=False)
+        self._games.pop(game_id, None)
         await self._award_xp(user_id, state.xp)
         return state
 
@@ -178,7 +187,15 @@ class MinefieldService(CasinoService):
         }
         if tile is not None:
             detail["auto_tile"] = tile
-        return await self._finish(game.user_id, game.bet, payout, "win", detail, xp=4)
+        return await self._finish(
+            game.user_id,
+            game.bet,
+            payout,
+            "win",
+            detail,
+            xp=4,
+            wager_game_id=game.game_id,
+        )
 
     def _state_from_result(
         self,

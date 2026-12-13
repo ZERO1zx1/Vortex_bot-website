@@ -8,6 +8,9 @@ from __future__ import annotations
 
 from typing import Any, Protocol
 
+import discord
+from discord.ext import commands
+
 from core.database import Database
 from core.event_bus import EventBus
 from repositories.character_repo import CharacterRepository
@@ -17,6 +20,7 @@ from repositories.log_repo import LogRepository
 from repositories.shop_repo import ShopRepository
 from repositories.skill_repo import SkillRepository
 from repositories.user_repo import UserRepository
+from repositories.world_repo import WorldRepository
 from services.casino.blackjack_service import BlackjackService
 from services.casino.coinflip_service import CoinflipService
 from services.casino.crash_service import CrashService
@@ -30,13 +34,16 @@ from services.economy.jail_service import JailService
 from services.economy.wallet_service import WalletService
 from services.games.adventure_service import AdventureService
 from services.games.boss_service import BossService
+from services.games.combat_service import CombatService
 from services.games.duel_service import DuelService
 from services.games.hunt_fish_service import HuntFishService
 from services.rpg.character_service import CharacterService
 from services.rpg.inventory_service import InventoryService
 from services.rpg.level_service import LevelService
+from services.rpg.quest_service import QuestService
 from services.rpg.shop_service import ShopService
 from services.rpg.skill_service import SkillService
+from services.rpg.world_service import WorldService
 
 
 class AetherBotProtocol(Protocol):
@@ -55,6 +62,10 @@ class AetherBotProtocol(Protocol):
     @property
     def character_repo(self) -> CharacterRepository: ...
     @property
+    def world_repo(self) -> WorldRepository: ...
+    @property
+    def world(self) -> WorldService: ...
+    @property
     def characters(self) -> CharacterService: ...
     @property
     def shop_repo(self) -> ShopRepository: ...
@@ -64,6 +75,8 @@ class AetherBotProtocol(Protocol):
     def wallet(self) -> WalletService: ...
     @property
     def levels(self) -> LevelService: ...
+    @property
+    def quests(self) -> QuestService: ...
     @property
     def skills(self) -> SkillService: ...
     @property
@@ -98,12 +111,37 @@ class AetherBotProtocol(Protocol):
     def huntfish(self) -> HuntFishService: ...
     @property
     def boss(self) -> BossService: ...
+    @property
+    def combat(self) -> CombatService: ...
 
     @property
     def tree(self) -> Any: ...
     @property
     def latency(self) -> float: ...
 
+    @property
+    def guilds(self) -> list[discord.Guild]: ...
+
+    @property
+    def users(self) -> list[discord.User]: ...
+
+    @property
+    def commands(self) -> list[commands.Command]: ...
+
+    @property
+    def maintenance_mode(self) -> bool: ...
+
+    @maintenance_mode.setter
+    def maintenance_mode(self, value: bool) -> None: ...
+
+    @property
+    def maintenance_message(self) -> str | None: ...
+
+    @maintenance_message.setter
+    def maintenance_message(self, value: str | None) -> None: ...
+
     def get_channel(self, channel_id: int | None) -> Any: ...
 
     def get_context(self, message: Any) -> Any: ...
+
+    async def reload_extension(self, name: str) -> None: ...

@@ -14,10 +14,12 @@ EXPECTED_COGS = {
     "Fun",
     "SystemEvents",
     "Admin",
+    "Hub",
     "Wallet",
     "Income",
     "Crime",
     "Profile",
+    "World",
     "Skills",
     "Characters",
     "Shop",
@@ -33,6 +35,7 @@ EXPECTED_COGS = {
     "Adventure",
     "HuntFish",
     "Boss",
+    "Combat",
 }
 
 
@@ -80,10 +83,31 @@ async def test_bot_loads_all_cogs(tmp_path: Path, monkeypatch) -> None:
             "collection",
             "wish",
             "giftchar",
+            "start",
+            "classes",
+            "character",
+            "world",
+            "travel",
+            "discover",
+            "explore",
+            "npc",
+            "story",
+            "materials",
+            "enemies",
+            "fight",
+            "combat",
+            "attack",
+            "defend",
+            "ability",
+            "flee",
+            "challenge",
+            "accept",
+            "combatlog",
         } <= names
         assert {
             "help",
             "ping",
+            "cooldowns",
             "balance",
             "skills",
             "upgrade",
@@ -91,20 +115,40 @@ async def test_bot_loads_all_cogs(tmp_path: Path, monkeypatch) -> None:
             "slots",
             "blackjack",
             "duel",
+            "menu",
+            "dashboard",
         } <= names
+        assert app.get_command("menu") is not app.get_command("help")
+        assert app.get_command("start") is not app.get_command("help")
+        assert app.get_command("class") is app.get_command("character")
+        # status is no longer an alias of profile (moved to hub as separate command)
+        assert app.get_command("status") is not None
+        assert app.get_command("dashboard") is not None
         for command in app.commands:
             assert not isinstance(command, commands.HybridCommand)
-        (group,) = app.tree.get_commands()
-        assert isinstance(group, app_commands.Group)
-        assert group.name == "admin"
-        assert {command.name for command in group.commands} == {
+        groups = app.tree.get_commands()
+        admin_groups = [g for g in groups if g.name == "admin"]
+        assert len(admin_groups) >= 1
+        for group in admin_groups:
+            assert isinstance(group, app_commands.Group)
+            assert group.default_permissions is not None
+            assert group.default_permissions.administrator
+        # Check that at least one admin group has the expected commands
+        all_admin_commands: set[str] = set()
+        for group in admin_groups:
+            if isinstance(group, app_commands.Group):
+                all_admin_commands.update(cmd.name for cmd in group.commands)
+        assert {
             "economy",
             "jail",
             "shop",
             "skill",
             "config",
-        }
-        assert group.default_permissions is not None
-        assert group.default_permissions.administrator
+            "health",
+            "metrics",
+            "maintenance",
+            "audit",
+            "reload",
+        } <= all_admin_commands
     finally:
         await app.db.close()

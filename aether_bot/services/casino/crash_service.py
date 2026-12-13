@@ -82,7 +82,8 @@ class CrashService(CasinoService):
                 crash_point=crash_point_from_roll(self.rng.random()),
                 started_at=time.monotonic(),
             )
-            self._games[game.game_id] = game
+            await self._open_wager(game.game_id, user_id, bet)
+        self._games[game.game_id] = game
         return CrashState(
             game_id=game.game_id,
             bet=bet,
@@ -123,7 +124,15 @@ class CrashService(CasinoService):
                     "crash_point": round(game.crash_point, 4),
                     "elapsed_sec": round(elapsed, 2),
                 }
-                result = await self._finish(user_id, game.bet, 0, "loss", detail, xp=2)
+                result = await self._finish(
+                    user_id,
+                    game.bet,
+                    0,
+                    "loss",
+                    detail,
+                    xp=2,
+                    wager_game_id=game.game_id,
+                )
             else:
                 payout = max(
                     0,
@@ -137,10 +146,16 @@ class CrashService(CasinoService):
                     "elapsed_sec": round(elapsed, 2),
                 }
                 result = await self._finish(
-                    user_id, game.bet, payout, "cashout", detail, xp=4
+                    user_id,
+                    game.bet,
+                    payout,
+                    "cashout",
+                    detail,
+                    xp=4,
+                    wager_game_id=game.game_id,
                 )
-            self._games.pop(game_id, None)
 
+        self._games.pop(game_id, None)
         await self._award_xp(user_id, result.xp)
         return CrashState(
             game_id=game_id,

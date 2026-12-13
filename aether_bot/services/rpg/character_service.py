@@ -29,6 +29,7 @@ class Character:
     series: str
     rarity: str
     icon: str
+    bio: str = ""
 
 
 def catalog() -> tuple[Character, ...]:

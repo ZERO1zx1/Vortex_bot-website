@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import random
+import re
 from dataclasses import dataclass
 from typing import Any
 
@@ -56,7 +57,24 @@ class BossDef:
 
 
 def load_bosses() -> list[BossDef]:
-    return [BossDef.from_dict(row) for row in load_dict("rpg/bosses.json")["bosses"]]
+    bosses = [BossDef.from_dict(row) for row in load_dict("rpg/bosses.json")["bosses"]]
+    identifiers = [item.boss_id for item in bosses]
+    if len(identifiers) != len(set(identifiers)):
+        raise ValueError("Boss IDs must be unique")
+    for boss in bosses:
+        if (
+            re.fullmatch(r"[a-z0-9]+(?:_[a-z0-9]+)*", boss.boss_id) is None
+            or not boss.name.strip()
+            or not boss.icon.strip()
+            or boss.min_level < 1
+            or boss.min_level > config.MAX_LEVEL
+            or boss.hp <= 0
+            or boss.attack <= 0
+            or boss.coin_reward < 0
+            or boss.xp_reward < 0
+        ):
+            raise ValueError(f"Boss reward or definition is invalid: {boss.boss_id}")
+    return bosses
 
 
 @dataclass(frozen=True, slots=True)
@@ -122,7 +140,12 @@ class BossService:
         return BossStatus(boss=boss, hp=hp, max_hp=boss.hp)
 
     async def attack(
-        self, user_id: int, boss_id: str, *, use_skill: bool = False, defend: bool = False
+        self,
+        user_id: int,
+        boss_id: str,
+        *,
+        use_skill: bool = False,
+        defend: bool = False,
     ) -> BossAttack:
         async with user_lock("boss"), user_lock(user_id), self.db.transaction():
             user = await self.users.get_or_create(user_id)
@@ -144,7 +167,9 @@ class BossService:
 
             if defend:
                 damage //= 2
-            cooldown = config.BOSS_COOLDOWN_SEC // 2 if defend else config.BOSS_COOLDOWN_SEC
+            cooldown = (
+                config.BOSS_COOLDOWN_SEC // 2 if defend else config.BOSS_COOLDOWN_SEC
+            )
             hp = await self.logs.boss_hp(boss.boss_id, boss.hp)
             if hp * 2 <= boss.hp:
                 damage += damage // 4  # Cracked armour during the second phase.
@@ -177,7 +202,6 @@ class BossService:
                     "next_hp": boss.hp if killed else remaining_hp,
                 },
             )
-
 
         if self.bus is not None:
             await self.bus.publish(XPGained(user_id=user_id, amount=xp, source="boss"))

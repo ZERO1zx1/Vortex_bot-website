@@ -6,9 +6,10 @@ import random
 from contextlib import closing
 from pathlib import Path
 
-import config
 import discord
 from discord.ext import commands
+
+import config
 
 REACTION_TEXT = {
     "kill": "⚔️ тулаанд дуудав",

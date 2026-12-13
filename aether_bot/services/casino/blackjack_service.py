@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import secrets
+from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -147,6 +148,7 @@ class BlackjackService(CasinoService):
                 bet=bet,
                 deck=self._new_deck(),
             )
+            await self._open_wager(game.game_id, user_id, bet)
             game.player = [game.draw(), game.draw()]
             game.dealer = [game.draw(), game.draw()]
 
@@ -158,10 +160,11 @@ class BlackjackService(CasinoService):
                 finished = await self._settle_game(game, "blackjack", payout)
             elif is_blackjack(game.dealer):
                 finished = await self._settle_game(game, "loss", 0)
-            else:
-                self._games[game.game_id] = game
-
+        if finished is None:
+            self._games[game.game_id] = game
         if finished is not None:
+            game.active = False
+            self._games.pop(game.game_id, None)
             await self._award_xp(user_id, finished.xp)
             return self._finished_state(game, finished)
         return self._state(game)
@@ -169,7 +172,7 @@ class BlackjackService(CasinoService):
     async def hit(self, user_id: int, game_id: str) -> BlackjackState:
         finished: CasinoResult | None = None
         async with user_lock(user_id), self.db.transaction():
-            game = self._require_game(user_id, game_id)
+            game = deepcopy(self._require_game(user_id, game_id))
             game.player.append(game.draw())
             total = hand_total(game.player)
             if total > 21:
@@ -177,25 +180,31 @@ class BlackjackService(CasinoService):
             elif total == 21:
                 finished = await self._stand_locked(game)
         if finished is not None:
+            game.active = False
+            self._games.pop(game.game_id, None)
             await self._award_xp(user_id, finished.xp)
             return self._finished_state(game, finished)
+        self._games[game.game_id] = game
         return self._state(game)
 
     async def stand(self, user_id: int, game_id: str) -> BlackjackState:
         async with user_lock(user_id), self.db.transaction():
-            game = self._require_game(user_id, game_id)
+            game = deepcopy(self._require_game(user_id, game_id))
             result = await self._stand_locked(game)
+        game.active = False
+        self._games.pop(game.game_id, None)
         await self._award_xp(user_id, result.xp)
         return self._finished_state(game, result)
 
     async def double(self, user_id: int, game_id: str) -> BlackjackState:
         finished: CasinoResult | None = None
         async with user_lock(user_id), self.db.transaction():
-            game = self._require_game(user_id, game_id)
+            game = deepcopy(self._require_game(user_id, game_id))
             if len(game.player) != 2:
                 raise ValidationError("✦ Double зөвхөн эхний 2 карттай үед боломжтой.")
             bet = await self._prepare(user_id, game.bet)
             await self._lock(user_id, bet)
+            await self._increase_wager(game.game_id, user_id, bet)
             game.bet += bet
             game.doubled = True
             game.player.append(game.draw())
@@ -204,8 +213,11 @@ class BlackjackService(CasinoService):
             else:
                 finished = await self._stand_locked(game)
         if finished is not None:
+            game.active = False
+            self._games.pop(game.game_id, None)
             await self._award_xp(user_id, finished.xp)
             return self._finished_state(game, finished)
+        self._games[game.game_id] = game
         return self._state(game)
 
     async def _stand_locked(self, game: _Game) -> CasinoResult:
@@ -223,8 +235,6 @@ class BlackjackService(CasinoService):
     async def _settle_game(
         self, game: _Game, outcome: str, payout: int
     ) -> CasinoResult:
-        game.active = False
-        self._games.pop(game.game_id, None)
         detail = {
             "player": list(game.player),
             "dealer": list(game.dealer),
@@ -236,5 +246,11 @@ class BlackjackService(CasinoService):
         log_outcome = {"blackjack": "win", "bust": "loss"}.get(outcome, outcome)
         xp = 4 if payout > 0 else 2
         return await self._finish(
-            game.user_id, game.bet, payout, log_outcome, detail, xp=xp
+            game.user_id,
+            game.bet,
+            payout,
+            log_outcome,
+            detail,
+            xp=xp,
+            wager_game_id=game.game_id,
         )

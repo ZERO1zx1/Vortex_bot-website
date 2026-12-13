@@ -145,6 +145,10 @@ async def test_cooldown_repository(db: Database) -> None:
     assert await cooldowns.is_ready(1, "work") is False
     assert await cooldowns.remaining(1, "work") > 0
     await cooldowns.set_for(1, "rob", 60)
+    batch = await cooldowns.remaining_many(1, ("work", "rob", "boss"))
+    assert batch["work"] > 0
+    assert batch["rob"] > 0
+    assert batch["boss"] == 0
     assert await cooldowns.clear_many(1, ("work", "rob")) == 2
     assert await cooldowns.is_ready(1, "work") is True
 
@@ -163,6 +167,48 @@ async def test_guild_repository(db: Database) -> None:
     assert row and row.log_channel_id == 123  # type: ignore[union-attr]
     assert await guilds.prefix(10) == "?"
     assert await guilds.tax_pct(10) == pytest.approx(0.05)
+
+
+async def test_guild_prefix_cache_ttl_bound_and_write_invalidation(
+    db: Database, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    now = [0.0]
+    fetches = 0
+    original_fetchone = db.fetchone
+
+    async def counted_fetchone(sql: str, params=()):
+        nonlocal fetches
+        fetches += 1
+        return await original_fetchone(sql, params)
+
+    monkeypatch.setattr(db, "fetchone", counted_fetchone)
+    guilds = GuildRepository(
+        db, prefix_cache_ttl=5.0, prefix_cache_max_entries=1, clock=lambda: now[0]
+    )
+    await guilds.get_or_create(10)
+    await guilds.get_or_create(11)
+    fetches = 0
+
+    assert await guilds.prefix(10) == "a!"
+    assert await guilds.prefix(10) == "a!"
+    assert fetches == 1
+
+    now[0] = 4.0
+    assert await guilds.prefix(10) == "a!"
+    assert fetches == 1
+
+    assert await guilds.prefix(11) == "a!"
+    assert fetches == 2
+    assert await guilds.prefix(10) == "a!"
+    assert fetches == 3
+
+    await guilds.set_prefix(10, "?")
+    assert await guilds.prefix(10) == "?"
+    assert fetches == 3
+
+    now[0] = 10.0
+    assert await guilds.prefix(10) == "?"
+    assert fetches == 4
 
 
 async def test_log_repository_records_and_reads(db: Database) -> None:

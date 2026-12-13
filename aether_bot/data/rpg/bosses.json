@@ -32,6 +32,138 @@
       "attack": 550,
       "coin_reward": 12000,
       "xp_reward": 600
+    },
+    {
+      "boss_id": "phantom_conductor",
+      "name": "Phantom Conductor",
+      "icon": "🚇",
+      "description": "Алга болсон галт тэрэгнүүдийг манан дундаас жолооддог сүнс.",
+      "min_level": 20,
+      "hp": 24000,
+      "attack": 320,
+      "coin_reward": 16000,
+      "xp_reward": 280
+    },
+    {
+      "boss_id": "glacier_matriarch",
+      "name": "Glacier Matriarch",
+      "icon": "🧊",
+      "description": "Мөсөн цайзыг хамгаалдаг эртний аварга биет.",
+      "min_level": 30,
+      "hp": 38000,
+      "attack": 460,
+      "coin_reward": 20000,
+      "xp_reward": 380
+    },
+    {
+      "boss_id": "crimson_colossus",
+      "name": "Crimson Colossus",
+      "icon": "🏜️",
+      "description": "Улаан манхны доорх чулуулгаас боссон аварга.",
+      "min_level": 40,
+      "hp": 56000,
+      "attack": 620,
+      "coin_reward": 24000,
+      "xp_reward": 500
+    },
+    {
+      "boss_id": "shadow_archivist",
+      "name": "Shadow Archivist",
+      "icon": "📚",
+      "description": "Мартагдсан нэрсийг харанхуй номонд хорьдог сахиул.",
+      "min_level": 55,
+      "hp": 80000,
+      "attack": 800,
+      "coin_reward": 29000,
+      "xp_reward": 650
+    },
+    {
+      "boss_id": "starwell_leviathan",
+      "name": "Starwell Leviathan",
+      "icon": "🐋",
+      "description": "Оддын худгаас урсгал сордог аварга амьтан.",
+      "min_level": 70,
+      "hp": 108000,
+      "attack": 980,
+      "coin_reward": 35000,
+      "xp_reward": 800
+    },
+    {
+      "boss_id": "nexus_gatekeeper",
+      "name": "Nexus Gatekeeper",
+      "icon": "💠",
+      "description": "Олон ертөнцийн огтлолцлыг хамгаалдаг харуул.",
+      "min_level": 90,
+      "hp": 140000,
+      "attack": 1200,
+      "coin_reward": 42000,
+      "xp_reward": 1000
+    },
+    {
+      "boss_id": "clockwork_seraph",
+      "name": "Clockwork Seraph",
+      "icon": "⚙️",
+      "description": "Зогссон цагийн механизм дотор нисдэг металл сахиусан.",
+      "min_level": 100,
+      "hp": 176000,
+      "attack": 1450,
+      "coin_reward": 50000,
+      "xp_reward": 1200
+    },
+    {
+      "boss_id": "violet_devourer",
+      "name": "Violet Devourer",
+      "icon": "🟣",
+      "description": "Нил ягаан хагарлаас гарч ирсэн Aether залгигч.",
+      "min_level": 120,
+      "hp": 218000,
+      "attack": 1750,
+      "coin_reward": 60000,
+      "xp_reward": 1450
+    },
+    {
+      "boss_id": "cinder_sovereign",
+      "name": "Cinder Sovereign",
+      "icon": "🔥",
+      "description": "Үнсэн титмийн галт цөмийг эзэмшдэг захирагч.",
+      "min_level": 130,
+      "hp": 266000,
+      "attack": 2100,
+      "coin_reward": 72000,
+      "xp_reward": 1700
+    },
+    {
+      "boss_id": "frostbound_judge",
+      "name": "Frostbound Judge",
+      "icon": "❄️",
+      "description": "Хүйтэн хаант улсын хуучин хуулийг сахиулдаг шүүгч.",
+      "min_level": 140,
+      "hp": 320000,
+      "attack": 2450,
+      "coin_reward": 85000,
+      "xp_reward": 2000
+    },
+    {
+      "boss_id": "nullstar_regent",
+      "name": "Nullstar Regent",
+      "icon": "🌑",
+      "description": "Гэрэлгүй одны тойрог замыг эзэлсэн регент.",
+      "min_level": 150,
+      "hp": 390000,
+      "attack": 2900,
+      "coin_reward": 100000,
+      "xp_reward": 2350
+    },
+    {
+      "boss_id": "celestial_architect",
+      "name": "Celestial Architect",
+      "icon": "🏛️",
+      "description": "Тэнгэрийн хаант улсын хэлбэрийг анх зурсан бүтээгч.",
+      "min_level": 160,
+      "hp": 480000,
+      "attack": 3400,
+      "coin_reward": 120000,
+      "xp_reward": 2800
     }
   ]
 }
