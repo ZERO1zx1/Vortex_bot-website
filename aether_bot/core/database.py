@@ -282,16 +282,7 @@ class Database:
                 "SELECT relrowsecurity FROM pg_class "
                 "WHERE oid = to_regclass('schema_migrations')"
             )
-            legacy_schema = False
             if rls_enabled is None:
-                # Older Aether databases predate the migration ledger. If the
-                # baseline users table already exists, adopt only migrations
-                # whose complete table set is present. This preserves player
-                # data while still refusing partial migrations.
-                legacy_schema = (
-                    await connection.fetchval("SELECT to_regclass('public.users')")
-                    is not None
-                )
                 await connection.execute(
                     """
                     CREATE TABLE IF NOT EXISTS schema_migrations (
@@ -312,6 +303,12 @@ class Database:
                     "SELECT version, name, checksum FROM schema_migrations"
                 )
             }
+            # A failed first boot may have created an empty ledger before the
+            # legacy schema was adopted. Treat that state like a pre-ledger
+            # database so restart does not replay CREATE TABLE users.
+            legacy_schema = not applied and (
+                await connection.fetchval("SELECT to_regclass('public.users')")
+            ) is not None
             available_versions = {
                 int(match.group(1))
                 for path in files
