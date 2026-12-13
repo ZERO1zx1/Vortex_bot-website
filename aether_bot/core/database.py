@@ -363,6 +363,9 @@ class Database:
         if not tables:
             return False
         for table in tables:
-            if await connection.fetchval("SELECT to_regclass(?)", f"public.{table}") is None:
+            if (
+                await connection.fetchval("SELECT to_regclass(?)", f"public.{table}")
+                is None
+            ):
                 return False
         return True
