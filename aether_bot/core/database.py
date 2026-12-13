@@ -289,9 +289,7 @@ class Database:
                 # whose complete table set is present. This preserves player
                 # data while still refusing partial migrations.
                 legacy_schema = (
-                    await connection.fetchval(
-                        "SELECT to_regclass('public.users')"
-                    )
+                    await connection.fetchval("SELECT to_regclass('public.users')")
                     is not None
                 )
                 await connection.execute(
@@ -365,11 +363,6 @@ class Database:
         if not tables:
             return False
         for table in tables:
-            if (
-                await connection.fetchval(
-                    "SELECT to_regclass(?)", f"public.{table}"
-                )
-                is None
-            ):
+            if await connection.fetchval("SELECT to_regclass(?)", f"public.{table}") is None:
                 return False
         return True
