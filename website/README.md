@@ -1,16 +1,19 @@
-## Aether player website
+# Aether — React frontend
 
-Run `python3 -m http.server 8080 --directory website` and visit
-http://localhost:8080. Publish only the website directory as static files.
-Run `python3 website/sync.py` after changing RPG classes or regions.
-The Mongolian guide copies commands for use in Discord. No bot credentials are needed.
+Use Node.js 22.12+ or Node.js 24. From this directory run:
 
-## Firebase Hosting
-Static frontend only. No database, Functions, Firebase SDK or login is required for visitors.
-From the repository root, use the Firebase CLI with a dedicated Spark project.
-Check the target before deploying because Hosting replaces its current release.
+    npm ci
+    npm run dev
 
-    firebase login
-    firebase projects:list
+Run `npm run build` and `npm run preview` to test the production bundle.
+Only the static output in `website/dist` is served. No backend or private keys are needed.
+
+Run `python3 sync.py` after editing the bot's class or region JSON. Commit the regenerated catalog.js.
+Update the Discord invite in app.js before it expires. Public counts refresh every two minutes while visible.
+
+For Firebase Hosting, build first, then run from the repository root:
+
     firebase emulators:start --only hosting --project demo-aether
-    firebase deploy --only hosting --project YOUR_PROJECT_ID
+
+To publish an approved build use `firebase deploy --only hosting --project aether-c1915`.
+The site is explicitly set to aether-bot.
