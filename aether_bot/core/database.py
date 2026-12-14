@@ -330,23 +330,18 @@ class Database:
                 if version in disk_versions:
                     raise RuntimeError(f"давхардсан migration version: {version}")
                 disk_versions.add(version)
-                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                payload = await asyncio.to_thread(path.read_bytes)
+                digest = hashlib.sha256(payload).hexdigest()
                 if version in applied:
                     if applied[version][1] != digest:
                         raise RuntimeError(f"Migration {path.name} өөрчлөгдсөн байна.")
                     continue
-                if legacy_schema and await self._legacy_migration_is_complete(
-                    connection, path
+                # Execute the exact snapshot recorded in the migration ledger.
+                sql = payload.decode("utf-8")
+                if not legacy_schema or not await self._legacy_migration_is_complete(
+                    connection, sql
                 ):
-                    await connection.execute(
-                        "INSERT INTO schema_migrations (version, name, checksum) "
-                        "VALUES ($1, $2, $3)",
-                        version,
-                        name,
-                        digest,
-                    )
-                    continue
-                await connection.execute(path.read_text(encoding="utf-8"))
+                    await connection.execute(sql)
                 await connection.execute(
                     "INSERT INTO schema_migrations (version, name, checksum) "
                     "VALUES ($1, $2, $3)",
@@ -356,9 +351,9 @@ class Database:
                 )
 
     @staticmethod
-    async def _legacy_migration_is_complete(connection: Any, path: Path) -> bool:
+    async def _legacy_migration_is_complete(connection: Any, sql: str) -> bool:
         """Return true only when every table declared by a legacy migration exists."""
-        tables = _CREATE_TABLE_RE.findall(path.read_text(encoding="utf-8"))
+        tables = _CREATE_TABLE_RE.findall(sql)
         if not tables:
             return False
         for table in tables:
