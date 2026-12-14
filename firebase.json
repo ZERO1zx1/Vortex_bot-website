@@ -1,13 +1,7 @@
 {
   "hosting": {
-    "public": "website",
-    "ignore": [
-      "**/.*",
-      "**/*.py",
-      "**/*.md",
-      "city.js",
-      "**/node_modules/**"
-    ],
-    "site": "aether-bot"
+    "site": "aether-bot",
+    "public": "website/dist",
+    "ignore": ["**/.*", "**/node_modules/**"]
   }
 }
