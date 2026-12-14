@@ -1,0 +1,6 @@
+{
+  "hosting": {
+    "public": "website",
+    "ignore": ["**/.*", "**/*.py", "**/*.md", "city.js", "**/node_modules/**"]
+  }
+}
