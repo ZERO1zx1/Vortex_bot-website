@@ -1,4 +1,4 @@
-name: Publish Aether static site
+name: Retire legacy Aether page
 on:
   push:
     branches: [feat/aether-web]
@@ -21,6 +21,12 @@ jobs:
       - run: |
           test -s website/index.html
           test "$(jq -r .hosting.site firebase.json)" = "aether-bot"
+      - name: Replace the legacy landing page with a redirect only
+        run: |
+          curl -fsS https://aether-bot.web.app/ -o /tmp/landing.html
+          cmp /tmp/landing.html website/index.html
+          mkdir retired
+          echo '{"hosting":{"site":"aether-c1915","public":"retired","redirects":[{"source":"**","destination":"https://aether-bot.web.app/","type":302}]}}' > firebase.json
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_AETHER_C1915 }}"
