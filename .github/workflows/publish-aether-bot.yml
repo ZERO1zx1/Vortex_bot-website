@@ -1,0 +1,28 @@
+name: Publish Aether static site
+on:
+  push:
+    branches: [feat/aether-web]
+    paths: [.github/workflows/publish-aether-bot.yml]
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'ZERO1zx1/Vortex_bot-website'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1fdb565d243d66fa9f4790c61a55d14bd6b211fc
+          persist-credentials: false
+          sparse-checkout: |
+            website
+            firebase.json
+          sparse-checkout-cone-mode: false
+      - run: |
+          test -s website/index.html
+          test "$(jq -r .hosting.site firebase.json)" = "aether-bot"
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_AETHER_C1915 }}"
+          projectId: aether-c1915
+          channelId: live
