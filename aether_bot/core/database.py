@@ -306,9 +306,11 @@ class Database:
             # A failed first boot may have created an empty ledger before the
             # legacy schema was adopted. Treat that state like a pre-ledger
             # database so restart does not replay CREATE TABLE users.
-            legacy_schema = not applied and (
-                await connection.fetchval("SELECT to_regclass('public.users')")
-            ) is not None
+            legacy_schema = (
+                not applied
+                and (await connection.fetchval("SELECT to_regclass('public.users')"))
+                is not None
+            )
             available_versions = {
                 int(match.group(1))
                 for path in files
