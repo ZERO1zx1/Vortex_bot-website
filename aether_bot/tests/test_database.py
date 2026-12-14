@@ -196,3 +196,29 @@ async def test_applied_migration_missing_from_disk_is_rejected(
     )
     with pytest.raises(RuntimeError, match="файл нь байхгүй"):
         await db.connect()
+
+
+async def test_migration_executes_checksummed_snapshot(
+    monkeypatch: pytest.MonkeyPatch, pool: FakePool, tmp_path: Path
+) -> None:
+    import hashlib
+
+    path = tmp_path / "001_snapshot.sql"
+    path.write_bytes(b"SELECT 1;")
+    read = Path.read_bytes
+
+    def change_after_read(file: Path) -> bytes:
+        data = read(file)
+        if file == path:
+            file.write_bytes(b"SELECT 2;")
+        return data
+
+    async def create_pool(**_: Any) -> FakePool:
+        return pool
+
+    monkeypatch.setattr(Path, "read_bytes", change_after_read)
+    monkeypatch.setattr("core.database.asyncpg.create_pool", create_pool)
+    async with Database("postgresql://localhost/test", migrations_dir=tmp_path):
+        assert "execute:SELECT 1;:()" in pool.connection.events
+        digest = hashlib.sha256(b"SELECT 1;").hexdigest()
+        assert any(digest in event for event in pool.connection.events)

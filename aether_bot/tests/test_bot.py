@@ -152,3 +152,57 @@ async def test_bot_loads_all_cogs(tmp_path: Path, monkeypatch) -> None:
         } <= all_admin_commands
     finally:
         await app.db.close()
+
+
+async def test_maintenance_only_replies_to_commands() -> None:
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    msg: Any = SimpleNamespace(author=SimpleNamespace(bot=False), reply=AsyncMock())
+    ctx = SimpleNamespace(valid=False)
+    app: Any = SimpleNamespace(
+        maintenance_mode=True,
+        maintenance_message="Back soon",
+        get_context=AsyncMock(return_value=ctx),
+        is_owner=AsyncMock(return_value=False),
+        invoke=AsyncMock(),
+        process_commands=AsyncMock(),
+    )
+    receive = bot_module.AetherBot.on_message
+    await receive(app, msg)
+    msg.reply.assert_not_awaited()
+    app.is_owner.assert_not_awaited()
+    ctx.valid = True
+    await receive(app, msg)
+    msg.reply.assert_awaited_once_with("Back soon", mention_author=False)
+    app.invoke.assert_not_awaited()
+    app.is_owner.return_value = True
+    await receive(app, msg)
+    app.invoke.assert_awaited_once_with(ctx)
+    app.process_commands.assert_not_awaited()
+    app.maintenance_mode = False
+    await receive(app, msg)
+    app.process_commands.assert_awaited_once_with(msg)
+    msg.author.bot = True
+    await receive(app, msg)
+    app.process_commands.assert_awaited_once_with(msg)
+
+
+async def test_discord_closed_when_database_close_fails() -> None:
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock, patch
+
+    import pytest
+
+    db = SimpleNamespace(
+        connected=True, close=AsyncMock(side_effect=RuntimeError("disconnect"))
+    )
+    with patch.object(bot_module.config, "DATABASE_URL", "postgresql://localhost/test"):
+        app = bot_module.AetherBot()
+    with (
+        patch.object(app, "db", db),
+        patch.object(commands.Bot, "close", new_callable=AsyncMock) as close,
+    ):
+        with pytest.raises(RuntimeError, match="disconnect"):
+            await app.close()
+        close.assert_awaited_once()

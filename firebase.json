@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "site": "aether-bot",
+    "public": "website/dist",
+    "ignore": ["**/.*", "**/node_modules/**"]
+  }
+}
