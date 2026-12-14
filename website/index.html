@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="mn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aether — Discord MMORPG</title>
+<link rel="stylesheet" href="style.css">
+<header><nav><a class="brand" href="#">◈ AETHER</a><a href="#classes">Дүрүүд</a><a href="#world">Бүсүүд</a><a href="#commands">Командууд</a></nav></header>
+<main>
+<div class="hero">
+<canvas width="640" height="290" aria-hidden="true"></canvas>
+<section>
+<small>✦ &nbsp; DISCORD MMORPG</small>
+<h1>AETHER</h1>
+<p>Discord дээр дүрээ бүтээж, Неон хотоос аяллаа эхлүүл. Найзуудтайгаа тулалдаж, шинэ бүсүүдийг нээгээрэй.</p>
+<a class="btn" href="#classes">Дүрээ сонгох &nbsp; ↓</a>
+<a class="more" href="#commands">Команд хайх ↗</a>
+</section></div>
+<section id="classes">
+<small>01 / CLASS SELECT</small>
+<h2>Дүрээ сонго</h2>
+<div id="choices"></div>
+<article id="detail" aria-live="polite"></article>
+<p>Бэлэн бол командаа хуулж, Aether ажилладаг Discord сувагт илгээнэ. Дүрийг нэг удаа үүсгэнэ.</p>
+</section>
+<section id="world"><small>02 / WORLD MAP</small><h2>Аяллын бүсүүд</h2>
+<div id="regions"></div></section>
+<section id="commands"><small>03 / COMMANDS</small><h2>Командын лавлах</h2>
+<p>Серверийн админ угтварыг өөрчилсөн бол энд солиорой.</p>
+<div class="inputs"><label>Угтвар<input id="prefix" value="a!" maxlength="16"></label><label>Хайлт<input type="search" id="search" placeholder="Жишээ нь explore, аялал"></label></div>
+<div id="results"></div></section>
+</main>
+<footer>◈ AETHER &nbsp; / &nbsp; DISCORD MMORPG <a href="#">Дээш ↑</a></footer>
+<output hidden></output>
+<script src="city.js"></script><script src="catalog.js"></script><script src="app.js"></script>
+</html>
