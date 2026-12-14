@@ -1,4 +1,4 @@
-const catalog = {
+export const catalog = {
   "classes": [
     {
       "id": "vanguard",
