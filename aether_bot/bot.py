@@ -345,15 +345,20 @@ class AetherBot(commands.Bot):
     async def on_message(self, message: discord.Message) -> None:
         if message.author.bot:
             return
-        if getattr(self, "maintenance_mode", False) and not await self.is_owner(
-            message.author
-        ):
-            await message.reply(
-                getattr(self, "maintenance_message", "Bot is under maintenance."),
-                mention_author=False,
-            )
+        if not getattr(self, "maintenance_mode", False):
+            await self.process_commands(message)
             return
-        await self.process_commands(message)
+        # Parse once so normal chat never gets a maintenance reply.
+        ctx = await self.get_context(message)
+        if not ctx.valid:
+            return
+        if await self.is_owner(message.author):
+            await self.invoke(ctx)
+            return
+        await message.reply(
+            getattr(self, "maintenance_message", None) or "Bot is under maintenance.",
+            mention_author=False,
+        )
 
     async def on_ready(self) -> None:
         log.info(
@@ -363,9 +368,11 @@ class AetherBot(commands.Bot):
         )
 
     async def close(self) -> None:
-        if self.db.connected:
-            await self.db.close()
-        await super().close()
+        try:
+            if self.db.connected:
+                await self.db.close()
+        finally:
+            await super().close()
 
     async def log_admin_action(
         self,
