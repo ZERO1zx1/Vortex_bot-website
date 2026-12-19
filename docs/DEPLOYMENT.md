@@ -28,31 +28,21 @@ job ажиллана.
 
 Bot нэг Discord gateway runtime гэсэн deployment загвартай. Олон replica/rolling
 overlap-д leader lock/fencing хэрэгжүүлсний дараа л runtime-ыг scale хийнэ.
-Railway production deploy нь GitHub-ийн protected `production` environment болон
-шаардлагатай secrets-ээр хянагдана.
-# Railway CI/CD
 
-GitHub Actions validates every pull request and push to `main`. The Railway
-deployment job runs only after validation succeeds on `main` or when started
-manually with `workflow_dispatch`. It targets the protected `production`
-environment and uses the repository root `Dockerfile`.
+## Railway CI/CD
 
-Configure these GitHub Actions secrets before enabling deployment:
+GitHub Actions нь pull request, `main` руу хийсэн push болон гараар эхлүүлсэн
+`workflow_dispatch` бүрд код, PostgreSQL migration болон тестүүдийг шалгана.
+Шалгалтыг дахин ажиллуулахад deploy эхлэхгүй. GitHub Actions-д Railway token
+тохируулах шаардлагагүй.
 
-| Secret | Value |
-|---|---|
-| `RAILWAY_TOKEN` | Railway project token scoped to the target environment |
-| `RAILWAY_PROJECT_ID` | Railway project ID |
-| `RAILWAY_ENVIRONMENT_ID` | Railway production environment ID |
-| `RAILWAY_SERVICE_ID` | Railway bot service ID |
+Production deploy-ийг зөвхөн Railway-ийн GitHub холболт хариуцна. Эх үүсвэр нь
+`main` салбар, build файл нь төслийн үндсэн хавтас дахь `Dockerfile`.
+Нэг commit хоёр удаа deploy болохоос сэргийлж GitHub Actions-д тусдаа deploy
+алхам нэмж болохгүй. Шалгалт дуусахаас өмнө Railway build эхэлж болдог тул
+GitHub Actions болон Railway-ийн төлөвийг тухайн commit-ийн SHA-аар тулгаж шалгана.
 
-The workflow installs the Railway CLI and runs `railway up --ci` with explicit
-project, environment, and service IDs. It does not create a project implicitly.
-Railway service variables must contain `DISCORD_TOKEN`, `DATABASE_URL`, and the
-other values listed in `aether_bot/.env.example`. Keep the Discord token and
-database URL in Railway Variables, never in the repository or workflow file.
-
-Use a protected GitHub `production` environment with required reviewers when a
-manual approval gate is desired. Do not point the secrets at a production
-database until the migration replay has passed in a disposable PostgreSQL
-environment and staging runtime checks are complete.
+`DISCORD_TOKEN`, `DATABASE_URL` болон `aether_bot/.env.example`-д заасан бусад
+тохиргоог Railway Variables-д хадгална. Нууц утгыг репозитор эсвэл workflow
+файлд оруулахгүй. Production өгөгдлийн санд migration хийхийн өмнө түр
+PostgreSQL орчинд migration болон staging орчинд ботын ажиллагааг шалгана.
