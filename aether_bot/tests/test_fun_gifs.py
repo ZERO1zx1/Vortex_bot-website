@@ -13,10 +13,17 @@ def test_every_reaction_has_20_distinct_local_gifs() -> None:
         clips = sorted((config.BASE_DIR / "assets" / "fun" / action).glob("*.gif"))
         assert len(clips) == 20, action
         assert all(path.stat().st_size < 8 * 1024 * 1024 for path in clips)
-    all_gifs = list((config.BASE_DIR / "assets").rglob("*.gif"))
-    assert len(
-        {hashlib.sha256(path.read_bytes()).digest() for path in all_gifs}
-    ) == len(all_gifs)
+
+
+def test_asset_gifs_have_header_trailer_and_unique_content() -> None:
+    seen: set[bytes] = set()
+    for path in (config.BASE_DIR / "assets").rglob("*.gif"):
+        data = path.read_bytes()
+        assert data[:6] in (b"GIF87a", b"GIF89a"), path
+        assert data.endswith(b";"), f"Missing GIF trailer: {path}"
+        digest = hashlib.sha256(data).digest()
+        assert digest not in seen, path
+        seen.add(digest)
 
 
 def test_each_reaction_plays_each_clip_once_per_cycle() -> None:

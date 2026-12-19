@@ -51,8 +51,16 @@ async def show_move(
         else None
     )
     if path is not None:
+        try:
+            upload = discord.File(path)
+        except OSError:
+            # A queued clip may have disappeared since the last shuffle.
+            await interaction.edit_original_response(
+                embed=embed, view=view, attachments=[]
+            )
+            return
         embed.set_image(url=f"attachment://{path.name}")
-        with closing(discord.File(path)) as clip:
+        with closing(upload) as clip:
             try:
                 await interaction.edit_original_response(
                     embed=embed, view=view, attachments=[clip]

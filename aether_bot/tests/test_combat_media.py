@@ -52,3 +52,22 @@ def test_combat_library_is_unique():
     clips = list(root.rglob("*.gif"))
     assert len(clips) == 120
     assert len({hashlib.sha256(path.read_bytes()).digest() for path in clips}) == 120
+
+
+async def test_missing_queued_clip_still_updates_panel(monkeypatch, tmp_path):
+    from ui.games import combat_media
+
+    monkeypatch.setattr(combat_media, "next_clip", lambda *_: tmp_path / "gone.gif")
+    interaction = SimpleNamespace(
+        message=None,
+        app_permissions=discord.Permissions(attach_files=True),
+        edit_original_response=AsyncMock(),
+    )
+    embed, view = discord.Embed(), discord.ui.View()
+    await show_move(
+        cast(discord.Interaction, interaction), "boss", "attack", embed, view
+    )
+    interaction.edit_original_response.assert_awaited_once_with(
+        embed=embed, view=view, attachments=[]
+    )
+    assert embed.image.url is None
