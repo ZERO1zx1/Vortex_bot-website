@@ -39,8 +39,12 @@ GitHub Actions нь pull request, `main` руу хийсэн push болон г�
 Production deploy-ийг зөвхөн Railway-ийн GitHub холболт хариуцна. Эх үүсвэр нь
 `main` салбар, build файл нь төслийн үндсэн хавтас дахь `Dockerfile`.
 Нэг commit хоёр удаа deploy болохоос сэргийлж GitHub Actions-д тусдаа deploy
-алхам нэмж болохгүй. Шалгалт дуусахаас өмнө Railway build эхэлж болдог тул
-GitHub Actions болон Railway-ийн төлөвийг тухайн commit-ийн SHA-аар тулгаж шалгана.
+алхам нэмж болохгүй.
+
+Railway-ийн production service дээр **Wait for CI** тохиргоог асаалттай байлгана.
+Railway тухайн commit-ийн GitHub Actions шалгалтууд амжилттай дууссаны дараа
+build эхлүүлнэ. Шалгалт амжилтгүй бол өмнөх хувилбар ажилласаар байна.
+GitHub Actions болон Railway-ийн төлөвийг commit-ийн SHA-аар тулгаж шалгана.
 
 `DISCORD_TOKEN`, `DATABASE_URL` болон `aether_bot/.env.example`-д заасан бусад
 тохиргоог Railway Variables-д хадгална. Нууц утгыг репозитор эсвэл workflow
